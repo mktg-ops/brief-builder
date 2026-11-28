@@ -7,20 +7,24 @@ Site: https://mktg-ops.github.io/brief-builder/
 ## How it works
 
 - `index.html` is the whole site: one self-contained file (HTML, CSS and the tools).
+- `v1/index.html` is the previous chapter-based training guide, kept live at /v1/.
 - GitHub is the master copy. Edits are made here and go live on push.
 - Do not push to this repository from Figma Make. Make's push overwrites the repository.
 
 ## What's inside
 
-1. How a brief works
-2. Field guide
-3. Insight builder
-4. Objectives
-5. Timeline and studio (calculator skips weekends and major holidays)
-6. Ready to send
-7. Giving feedback
-8. Examples
-9. Brief Coach and AI (Copilot, Claude and Gemini)
-10. Glossary
+- **My turn:** pick your role and the stage. One card: your job, what to bring, up to 3 steps, done when, and the mistake to avoid.
+- **Write the brief:** the MSM fills out the brief one field at a time, with an example and checks for each. The timing field works out the dates.
+- **Reference:** the rules, Brief Coach links and terms, out of the main path.
 
-Items still being confirmed are marked Proposed.
+## Reverting
+
+The previous version is tagged `v1-training-guide`. To put it back as the home page:
+
+```
+git checkout v1-training-guide -- index.html
+git commit -m "Revert to the v1 training guide"
+git push
+```
+
+It is also still live at /v1/.
