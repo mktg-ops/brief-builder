@@ -167,3 +167,4 @@ body:not([data-view="write"]) #checkdraft,body:not([data-view="write"]) .prog{di
 @media (max-width:760px){.dtiles{grid-template-columns:1fr 1fr}}
 .chiplab{font-size:12px;font-weight:500;color:var(--sub);margin-top:12px}
 .chips{margin-top:2px}
+@media (max-width:1100px){.prog .track{display:none}.prog .long{display:none}.bar{gap:14px}.side .sd .vh{position:fixed}}
