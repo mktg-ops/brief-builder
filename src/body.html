@@ -1,0 +1,46 @@
+<body data-view="write">
+<a class="skip" href="#pname">Skip to the brief</a>
+<header><div class="bar">
+  <a class="logo" href="./"><img src="LOGO_SRC" alt="H-E-B"><span class="t">Brief Builder</span></a>
+  <nav role="tablist" aria-label="Sections">
+    <button role="tab" id="t-write" aria-selected="true" aria-controls="v-write">Write</button>
+    <button role="tab" id="t-check" aria-selected="false" aria-controls="v-check" tabindex="-1">Check a brief</button>
+    <button role="tab" id="t-ref" aria-selected="false" aria-controls="v-ref" tabindex="-1">Reference</button>
+  </nav>
+  <span class="spacer"></span>
+  <span class="prog hidem"><span class="track"><i id="progbar" style="width:0"></i></span><span><b id="progn">0</b> of <span id="progt">11</span> required fields done</span></span>
+  <button class="btn primary" id="checkdraft">Check my draft</button>
+</div></header>
+
+<main>
+<section class="view on" id="v-write" role="tabpanel" aria-labelledby="t-write">
+  <div class="wgrid" id="wgrid">
+    <div class="card side" id="side" role="navigation" aria-label="Brief fields"></div>
+    <div class="card doc" id="doc"></div>
+    <aside class="coach" id="coach" aria-label="Coach" aria-live="polite"></aside>
+  </div>
+</section>
+
+<section class="view" id="v-check" role="tabpanel" aria-labelledby="t-check">
+  <div style="margin-bottom:18px"><h1>Check a brief</h1><p style="color:var(--sub);margin:6px 0 0;max-width:660px">Drop in a filled 2027 brief PDF or paste the text. You get a score and the top three fixes. Use it on your own draft, or on one someone sent you before kickoff. Nothing is uploaded.</p></div>
+  <div class="cgrid">
+    <div>
+      <div class="drop" id="drop"><input type="file" id="pdfin" accept="application/pdf,.pdf" hidden><b>Drop the brief PDF here</b><button class="btn out" id="pickpdf" type="button">Choose a PDF</button></div>
+      <div class="or">or paste the text</div>
+      <textarea id="paste" class="paste" aria-label="Paste the brief text" placeholder="Paste the brief, headings included: Desired consumer behavior, Background, Business objectives..."></textarea>
+      <div class="acts" style="margin-top:10px"><button class="btn primary" id="run">Check the text</button><button class="link" id="clear">Clear</button></div>
+      <p class="note">The checks read structure: is each field filled in, does each objective have a number and a timeframe, does the tension turn on a "but." They can't tell whether the thinking is good. Your creative strategist can.</p>
+    </div>
+    <div id="result" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="view" id="v-ref" role="tabpanel" aria-labelledby="t-ref">
+  <div class="refintro"><h1>Brief rules</h1><p>The template's fields, the LPA training and the studio's timelines in one place. Search, or pick a chapter.</p></div>
+  <div class="rgrid">
+    <div class="card rnav"><input class="rsearch" id="rq" placeholder="Search the rules" aria-label="Search the rules"><div id="rnav"></div></div>
+    <div id="refbody"></div>
+  </div>
+</section>
+</main>
+<footer>Fields follow the 2027 Communications Creative Brief template. Rules marked Proposed come from the creative team and aren't final yet.</footer>

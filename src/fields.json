@@ -1,0 +1,210 @@
+{
+ "Brief Topic": {
+  "max": 0,
+  "w": 110,
+  "h": 15,
+  "fs": 8.0,
+  "ml": false,
+  "v": "Brief Topic"
+ },
+ "Brief Date": {
+  "max": 0,
+  "w": 51,
+  "h": 15,
+  "fs": 6.0,
+  "ml": false,
+  "v": "XX-XX-XX"
+ },
+ "Campaign Date": {
+  "max": 0,
+  "w": 91,
+  "h": 15,
+  "fs": 6.0,
+  "ml": false,
+  "v": "XX-XX-XX - XX-XX-XX"
+ },
+ "Desired Consumer Objective": {
+  "max": 800,
+  "w": 528,
+  "h": 24,
+  "fs": 7.0,
+  "ml": true,
+  "v": "Desired Consumer Behavior"
+ },
+ "Background": {
+  "max": 800,
+  "w": 530,
+  "h": 54,
+  "fs": 7.0,
+  "ml": true,
+  "v": "Background"
+ },
+ "Business Objectives": {
+  "max": 700,
+  "w": 531,
+  "h": 31,
+  "fs": 7.0,
+  "ml": true,
+  "v": "Business Objectives"
+ },
+ "Marketing Objectives": {
+  "max": 900,
+  "w": 531,
+  "h": 67,
+  "fs": 7.0,
+  "ml": true,
+  "v": "Marketing Objectives"
+ },
+ "Brand Perception Objectives": {
+  "max": 800,
+  "w": 531,
+  "h": 51,
+  "fs": 7.0,
+  "ml": true,
+  "v": "Brand Perception Objectives"
+ },
+ "Strategic Target(s)": {
+  "max": 1000,
+  "w": 531,
+  "h": 81,
+  "fs": 7.0,
+  "ml": true,
+  "v": "Include demographics as well as their interests, attitudes, and behaviors when it comes to life, grocery shopping, and H-E-B specificially.\rInclude trial barriers.\rIf more than one target, identify primary and secondary audiences."
+ },
+ "Truth": {
+  "max": 200,
+  "w": 450,
+  "h": 22,
+  "fs": 7.0,
+  "ml": false,
+  "v": "Truth"
+ },
+ "Motivation": {
+  "max": 200,
+  "w": 450,
+  "h": 22,
+  "fs": 7.0,
+  "ml": false,
+  "v": "Motivation"
+ },
+ "Tension": {
+  "max": 200,
+  "w": 449,
+  "h": 21,
+  "fs": 7.0,
+  "ml": false,
+  "v": "Tension"
+ },
+ "Pithy Articulation": {
+  "max": 200,
+  "w": 450,
+  "h": 21,
+  "fs": 7.0,
+  "ml": false,
+  "v": "Pithy Articulation"
+ },
+ "Media Targets": {
+  "max": 1000,
+  "w": 533,
+  "h": 48,
+  "fs": 7.0,
+  "ml": true,
+  "v": "Media Targets"
+ },
+ "Awareness, Consideration, & Conversion": {
+  "max": 800,
+  "w": 528,
+  "h": 61,
+  "fs": 7.0,
+  "ml": true,
+  "v": "Awareness, Consideration, & Conversion\rList concurrent timing and if there is any connection needed with this brief, e.g., Astros promoting Delivery. "
+ },
+ "Benefit": {
+  "max": 500,
+  "w": 435,
+  "h": 40,
+  "fs": 7.0,
+  "ml": false,
+  "v": "Benefit"
+ },
+ "RTB": {
+  "max": 300,
+  "w": 435,
+  "h": 23,
+  "fs": 7.0,
+  "ml": false,
+  "v": "RTB"
+ },
+ "Executional Mandatories": {
+  "max": 1000,
+  "w": 527,
+  "h": 73,
+  "fs": 7.0,
+  "ml": true,
+  "v": "Executional Mandatories"
+ },
+ "Executional Considerations": {
+  "max": 1500,
+  "w": 527,
+  "h": 88,
+  "fs": 7.0,
+  "ml": true,
+  "v": "Executional Considerations"
+ },
+ "Deliverables": {
+  "max": 500,
+  "w": 244,
+  "h": 82,
+  "fs": 7.0,
+  "ml": true,
+  "v": "TV/CTV, In-Store Signage, OOH, Creators, Email, Direct Mail, Discover Page"
+ },
+ "Timeline Milestones": {
+  "max": 600,
+  "w": 278,
+  "h": 83,
+  "fs": 7.0,
+  "ml": true,
+  "v": "Add critical milestones."
+ },
+ "Partners": {
+  "max": 50,
+  "w": 85,
+  "h": 43,
+  "fs": 7.0,
+  "ml": true,
+  "v": "Partners"
+ },
+ "Responsible": {
+  "max": 700,
+  "w": 205,
+  "h": 22,
+  "fs": 7.0,
+  "ml": true,
+  "v": "Responsible"
+ },
+ "Accountable": {
+  "max": 50,
+  "w": 205,
+  "h": 22,
+  "fs": 7.0,
+  "ml": false,
+  "v": "Accountable"
+ },
+ "Consulted": {
+  "max": 700,
+  "w": 528,
+  "h": 42,
+  "fs": 7.0,
+  "ml": true,
+  "v": "Consulted"
+ },
+ "Informed": {
+  "max": 700,
+  "w": 443,
+  "h": 52,
+  "fs": 7.0,
+  "ml": true,
+  "v": "Informed"
+ }
+}

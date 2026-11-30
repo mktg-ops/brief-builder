@@ -29,12 +29,29 @@ git push
 
 It is also still live at /v1/.
 
+## How it's built
+
+The live page is `index.html`, built from the files in `src/`. Don't edit `index.html` by hand.
+
+- `src/fields_S.js`: the template's fields, prompts, examples, check names and tips. Start here to change wording.
+- `src/main.js`: the checks (`grade()`), the reasons shown when a check fails (`WHY`), and how the page works.
+- `src/rules.js`: the Reference tab.
+- `src/dates.js`: work types, channel minimums, studio lead times and holidays.
+- `src/overrides.css`, `src/base.css`: the look. `fonts/` holds the bundled typefaces.
+- `template-2027.pdf`: the blank template the download fills, and where the field limits come from.
+
+To rebuild after a change: `pip install pypdf` once, then `python3 src/build.py`, then commit and push. The build warns if a field in `fields_S.js` isn't in the template PDF.
+
+When a new template comes out: replace `template-2027.pdf`, run the build, and fix any field names it warns about.
+
+What the checks can and can't do: they read structure (is each field filled in, does each objective have a number and a timeframe, does the tension turn on a "but"). They can't judge whether the thinking is good. A field with nothing to check automatically shows as "Filled in."
+
+Drafts are saved in the browser on the computer where they were written (localStorage). Nothing is sent anywhere. "Start a new brief" clears it.
+
 ## Versions
 
-- `/` is v4, built on the 2027 Communications Creative Brief template. Write (fields in template order, coach beside them, downloads the filled template PDF), Check (drop in a filled brief PDF or paste text; grade and top 3 fixes), Reference.
-  - `template-2027.pdf` is the blank template the download fills. Replace it when a new template comes out; field names must match the `S` array in `index.html`.
-  - `pdf-lib.min.js` (pdf-lib 1.17.1, MIT) reads and fills the PDF in the browser. Nothing is uploaded.
-- `/v2/` is the role-and-stage guide. Tag `v2-role-guide`.
+- `/` is the current Brief Builder (built on the 2027 template).
+- `/v2/` is the old role-and-stage guide. Tag `v2-role-guide`.
 - `/v1/` is the original training guide. Tag `v1-training-guide`.
 
-To put v2 back at the root: `git checkout v2-role-guide -- index.html`, commit, push.
+To roll back the root to v2: `git checkout v2-role-guide -- index.html`, commit, push. To roll back to the version before this one, use `git log` and check out `index.html` from that commit.

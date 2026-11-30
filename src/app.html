@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brief Builder | H-E-B</title>
+<meta name="description" content="Write the 2027 brief with a coach beside you, check any brief PDF before Friday, and look up the rules.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#C8102E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Brief Builder">
+<meta property="og:image" content="https://brief.mktgops.co/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/*CSS*/
+.grpH{display:flex;align-items:baseline;gap:10px;margin:26px 0 4px}
+.grpH b{font:600 22px "Instrument Sans",sans-serif;color:var(--red);letter-spacing:.01em}
+.grpH span{font-size:13px;color:var(--mute)}
+.opt{font-size:11px;font-weight:500;color:var(--mute);margin-left:6px;font-style:italic}
+.sd.s-o{background:#fff;border:1.5px solid var(--grey)}
+.prompt{font-size:13px;color:var(--sub);margin:-2px 0 8px}
+.hdr3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.hdr3 label{font-size:12px;color:var(--sub);font-weight:500}
+.hdr3 input{display:block;width:100%;margin-top:4px;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;font-size:14px}
+.story{background:var(--ink);color:#fff;border-radius:12px;padding:20px 22px;margin-top:26px}
+.story .eyebrow{color:#C9C4BB}
+.story .gtb div{border-color:#3A3834}
+.story .gtb b{color:#9C968C}
+.story .gap{color:#F0B65A}
+.story .btn.out{background:#fff}
+.drop{display:block;border:2px dashed var(--grey);border-radius:12px;background:#fff;padding:34px 24px;text-align:center;cursor:pointer}
+.drop.over{border-color:var(--ink);background:#FDFCFA}
+.drop b{display:block;font:600 18px "Source Serif 4",Georgia,serif;margin-bottom:4px}
+.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:12px;margin:16px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.paste{min-height:220px}
+.src.tpl{background:#FBE9EA;color:#8E1022}
+.tipbox{background:#F7F5F1;border-radius:8px;padding:10px 12px;font-size:13px;margin-top:10px}
+.tipbox b{font-weight:600}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="logo" href="./"><img src="LOGO_SRC" alt="H-E-B"><span class="t">Brief Builder</span></a>
+  <nav role="tablist">
+    <button role="tab" id="t-write" aria-selected="true">Write</button>
+    <button role="tab" id="t-check" aria-selected="false">Check a brief</button>
+    <button role="tab" id="t-ref" aria-selected="false">Reference</button>
+  </nav>
+  <span class="spacer"></span>
+  <span class="prog hidem"><span class="track"><i id="progbar" style="width:0"></i></span><span><b id="progn">0</b> of <span id="progt">11</span> strong</span></span>
+  <button class="btn primary" id="checkdraft">Check before Friday</button>
+</div></header>
+
+<main>
+<section class="view on" id="v-write">
+  <div class="wgrid">
+    <div class="card side" id="side"></div>
+    <div class="card doc" id="doc"></div>
+    <div class="coach" id="coach"></div>
+  </div>
+</section>
+
+<section class="view" id="v-check">
+  <div style="margin-bottom:18px"><h1>Check a brief</h1><p style="color:var(--sub);margin:6px 0 0;max-width:660px">Drop in a filled 2027 brief PDF. Use it on your own draft, or on one someone sent you before kickoff. The file is read in your browser and isn't uploaded anywhere.</p></div>
+  <div class="cgrid">
+    <div>
+      <label class="drop" id="drop"><input type="file" id="pdfin" accept="application/pdf,.pdf" hidden><b>Drop the brief PDF here</b><span class="small">or click to choose it</span></label>
+      <div class="or">or paste the text</div>
+      <textarea id="paste" class="paste" placeholder="Paste the brief, headings included: Desired consumer behavior, Background, Business objectives..."></textarea>
+      <div class="acts" style="margin-top:10px"><button class="btn primary" id="run">Check the text</button><button class="link" id="sample">Try a weak sample</button><button class="link" id="clear">Clear</button></div>
+      <p class="note">This reads structure: is each field filled in, does each objective have a number, does the tension have a "but." It can't tell whether the insight is true. Brief Coach and your creative strategist can.</p>
+    </div>
+    <div id="result"><div class="card" style="padding:20px"><p class="small" style="margin:0">Your grade, the brief as a story, and the top three fixes show up here.</p></div></div>
+  </div>
+</section>
+
+<section class="view" id="v-ref">
+  <div class="rgrid">
+    <div class="card rnav"><input class="rsearch" id="rq" placeholder="Search the rules" aria-label="Search the rules"><div id="rnav"></div></div>
+    <div id="refbody"></div>
+  </div>
+</section>
+</main>
+<footer>Fields follow the 2027 Communications Creative Brief template. Rules marked Proposed are ours and still being confirmed. Older versions: <a href="v2/">v2</a>, <a href="v1/">v1</a>.</footer>
+
+<script src="pdf-lib.min.js"></script>
+<script>
+(function(){
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+function store(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } }
+var COPILOT="https://m365.cloud.microsoft/chat/?titleId=T_7ce09a41-97bb-7c67-d3f8-12c1f6e7a83c";
+var GEMINI="https://vertexaisearch.cloud.google.com/us/home/cid/ebeafb7e-ccd4-43fc-89d3-b08fbe970a20/r/agent/10616432050490371605/session/-";
+
+/*DATES*/
+
+/* ---------- the 2027 template ----------
+   key, group, name, [[pdf field, sub label, placeholder]], template prompt, example {pdf field: text}, checks, tip, optional, rule id, who to ask */
+var S = [
+ ["behavior","WHY","Desired consumer behavior",[["Desired Consumer Objective","","The attitude or behavior change, in everyday words"]],
+  "What is the audience attitude or behavior change we want to influence? Use common, everyday language.",
+  {"Desired Consumer Objective":"Reframe Meal Simple from a shortcut to a way of taking care of my family on a busy night."},
+  ["A change in attitude or behavior, not a sales goal","Everyday language, no marketing words"],"The sales number goes in Objectives. This field is what has to change in their head first.",false,"r-behavior","Your creative strategist, before Friday."],
+ ["background","WHY","Background",[["Background","","1 to 2 sentences on why H-E-B is doing this"]],
+  "What are 1 to 2 sentences that explain why H-E-B is doing this project? Include only the most relevant background or context.",
+  {"Background":"Weeknight dinner keeps losing to takeout and \"the usual.\" Meal Simple trial has been flat, and shoppers don't think of it at 4:30."},
+  ["One or two sentences","Says why H-E-B is doing this"],"Anything past two sentences usually belongs in another field.",false,"r-background",""],
+ ["objectives","WHY","Objectives",[["Business Objectives","Business","sales, share, volume, with a number"],["Marketing Objectives","Marketing","awareness, trial, repeat, with a number"],["Brand Perception Objectives","Brand perception","the perception change, with a number"]],
+  "Should include numeric goals and targets.",
+  {"Business Objectives":"Meal Simple sales +10% vs. last year, FY27","Marketing Objectives":"+5% first-time Meal Simple buyers, Mar to May 2027","Brand Perception Objectives":"\"H-E-B makes weeknight dinner easier\" +5 pts in 12 months"},
+  ["Business, marketing and perception are all filled in","Each one has a number","Each one has a date or timeframe"],"The training adds a date to every objective, so the post-mortem can say whether it worked.",false,"r-obj","Your director, so the numbers match the plan."],
+ ["target","WHO","Strategic target(s)",[["Strategic Target(s)","","Who the messages are designed for"]],
+  "Who the messages should be designed for: their approach to life, the category and the brand. Include demographics, interests, attitudes and behaviors. Include the trial barrier(s). If more than one target, identify the primary and secondary.",
+  {"Strategic Target(s)":"Primary: working parents, 30 to 45, two kids, who shop H-E-B weekly. They care about putting a real dinner on the table, and by 4:30 most nights they have no plan.\nTrial barrier: they see Meal Simple as a shortcut, and a shortcut feels like not trying.\nSecondary: empty nesters cooking for two."},
+  ["Goes past demographics to attitudes and behaviors","Names the trial barrier","Labels primary and secondary, if more than one"],"The training's test: can you picture one person? Everyone else the media reaches is overhearing.",false,"r-target",""],
+ ["insight","WHO","Insight",[["Truth","Truth","I..."],["Motivation","Motivation","because..."],["Tension","Tension","however / but..."],["Pithy Articulation","Pithy line","optional: the whole insight in one line"]],
+  "Write from the perspective of the target: \"I... because... however/but...\"",
+  {"Truth":"I have to figure out dinner almost every night.","Motivation":"I want to make a real dinner, because that's how I show my family I care.","Tension":"But because it has to be real, I won't settle for a shortcut, so 5 o'clock is hard every night.","Pithy Articulation":"Wanting to make a real dinner is what makes 5 o'clock so hard."},
+  ["Truth, motivation and tension are filled in","Written as the shopper: \"I...\"","The tension has a \"however\" or \"but\"","The motivation causes the tension","No brand name"],"Take the motivation away. If the problem goes away too, it's a strong insight.",false,"r-insight","Your creative strategist, before Friday."],
+ ["media","WHO","Media targets",[["Media Targets","","The media audience: targeting and priorities"]],
+  "Details on the media audience (targeting, priorities) that can inform the creative work. Must be a subset of the strategic target.",
+  {"Media Targets":"Working parents 30 to 45 in H-E-B markets, dual income with kids first. Afternoon and early evening."},
+  ["A subset of the strategic target"],"",false,"r-target","The media team. Ask for their media brief."],
+ ["context","WHO","Media context",[["Awareness, Consideration, & Conversion","","Concurrent awareness, consideration and conversion messages, and timing"]],
+  "List other concurrent messages: awareness, consideration, conversion. List concurrent timing and any connection needed with this brief. Include these stakeholders as Informed in the RACI.",
+  {"Awareness, Consideration, & Conversion":"Awareness: Value campaign, Jan to Feb.\nConsideration: spring seasonal foods, Mar to May. Feature spring meals.\nConversion: Meal Simple digital coupons in March."},
+  ["Lists concurrent awareness, consideration and conversion messages","Gives timing for each"],"Whoever owns these goes in Informed.",false,"r-context","The media team."],
+ ["benefit","WHAT","Benefit",[["Benefit","","What H-E-B does for the shopper"]],
+  "What H-E-B does for the shopper (functional, emotional or experiential). No more than 2 benefits. If more than one, put them in priority order.",
+  {"Benefit":"Meal Simple is a real dinner, decided for you."},
+  ["No more than 2 benefits","If there are 2, they're in priority order"],"The template allows 2. The training's point: one message gets remembered far better than two.",false,"r-benefit",""],
+ ["rtb","WHAT","Reasons to believe",[["RTB","","Proof H-E-B can deliver the benefit"]],
+  "What is the proof that H-E-B can deliver the benefit? Use common language and human truths.",
+  {"RTB":"Full meals in one spot. Ready in about 20 minutes. Less than takeout for four."},
+  ["Each one proves the benefit","Common language"],"",true,"r-benefit",""],
+ ["mandatories","HOW","Executional mandatories",[["Executional Mandatories","","What must be in the work"]],
+  "What must be represented in the creative work? Do not repeat deliverables.",
+  {"Executional Mandatories":"Feature the marinated chicken. H-E-B and Meal Simple recognizable in 2 seconds. Spanish versions."},
+  ["Doesn't repeat the deliverables"],"Get these from legal, merchants and regions before you send.",true,"r-mand","Legal, merchants and regions."],
+ ["considerations","HOW","Executional considerations",[["Executional Considerations","","Things to consider, not required"]],
+  "Important points you'd like the creative team to consider, but not required.",
+  {"Executional Considerations":"Rotate meals by season. Photo and video in one shoot day if we can. Plan B: chicken only, plus existing photography."},
+  ["Flags anything that changes the shoot"],"A good place for the studio plan and Plan B.",true,"r-studio","The studio lead."],
+ ["deliverables","HOW","Deliverables",[["Deliverables","","TV/CTV, in-store signage, OOH, creators, email, direct mail, Discover Page"]],
+  "What outputs do you need?",
+  {"Deliverables":"TV/CTV :15 and :30, in-store signage, Discover Page, email."},
+  ["Lists every output you need"],"Channels like TV, signage and OOH change how many weeks you need. Set them in Setup.",false,"r-min",""],
+ ["timing","HOW","Timing",[["Timeline Milestones","","Critical milestones leading up to launch"]],
+  "What are the critical milestones leading up to the launch date?",
+  null,
+  ["Lists the critical milestones with dates"],"Use \"Fill from my dates\" to pull them from Setup.",false,"r-types","The PM team. Tell them the work type."],
+ ["raci","HOW","RACI",[["Responsible","Responsible","Project leader, typically an MSM"],["Accountable","Accountable","Final approver, typically an MSM director"],["Consulted","Consulted","Input before decisions"],["Informed","Informed","Status updates, not approvers"]],
+  "Note the creative brief stakeholders. Ahead of briefing the creative team, provide the brief to Jenny and Maureen.",
+  {"Responsible":"Meal Simple MSM","Accountable":"MSM director","Consulted":"Jenny, Maureen. Media lead.","Informed":"Creative directors. Value and Seasonal campaign owners."},
+  ["Responsible is named","Exactly one accountable","Jenny and Maureen are consulted","Media context owners are informed"],"",false,"r-raci",""],
+ ["partners","HOW","External partners",[["Partners","","Partners outside MKTG helping with the campaign"]],
+  "List partners outside the MKTG team that will assist with the campaign.",
+  {"Partners":"CTV production partner. Recipe partner for spring meals."},
+  [],"",true,"",""]
+];
+var REQ = S.filter(function(s){ return !s[8]; }).length;
+var HDR = [["Brief Topic","Brief topic"],["Brief Date","Briefing date"],["Campaign Date","Campaign dates"]];
+/* template placeholder text, so an untouched field reads as empty */
+var DEF = {"Brief Topic":"Brief Topic","Brief Date":"XX-XX-XX","Campaign Date":"XX-XX-XX","Strategic Target(s)":"Include demographics","Awareness, Consideration, & Conversion":"Awareness, Consideration, & Co","Deliverables":"TV/CTV, In-Store Signage","Timeline Milestones":"Add critical milestones","Desired Consumer Objective":"Desired Consumer Behavior","Pithy Articulation":"Pithy Articulation"};
+function isDef(name, v){ v=(v||"").trim(); if (!v) return true; if (v===name) return true; var d = DEF[name]; return !!(d && v.indexOf(d)===0); }
+
+/* ---------- grading ---------- */
+var BRAND = /\bh-?e-?b\b|meal simple|central market|joe v'?s/i;
+var WHEN = /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\b|\bq[1-4]\b|\bfy\s?\d{2,4}\b|\b20\d{2}\b|\bmonths?\b|\bweeks?\b|\byear\b|\bspring|summer|fall|winter|holiday|back to school|\d{1,2}\/\d{1,2}|\d{1,2}-\d{1,2}/i;
+var NUM = /\d/;
+function sents(t){ return t.replace(/\s+/g," ").split(/(?<=[.!?])\s+(?=[A-Z"“])/).filter(function(s){ return s.trim().length>2; }); }
+function lns(t){ return t.split(/\n+/).map(function(s){ return s.replace(/^[\s\-•*·]+/,"").trim(); }).filter(Boolean); }
+function words(t){ return (t.toLowerCase().match(/[a-z']{3,}/g)||[]); }
+var STOP=/^(the|and|but|that|this|what|with|have|has|for|from|out|how|show|they|them|their|my|me|is|it|its|of|to|in|on|so|be|by|at|or|not|every|night|time|because|make|making|made|get|got|when|than|just|really|very|always|want|wants|need|like|can|can't|won't|will|would|i'm|i've|our|your|you|are|was|were|one|all|too|much|most|more)$/;
+function stem(w){ return w.replace(/(ing|ed|es|s)$/,""); }
+
+/* v = {pdf field: text}; returns {s, items:[[ok,label]]} ; s: "" empty, "o" optional-empty, "a", "g" */
+function grade(sec, v){
+  var key=sec[0], fs=sec[3].map(function(f){ return f[0]; });
+  var vals = fs.map(function(f){ return (v[f]||"").trim(); });
+  var all = vals.join("\n").trim();
+  if (!all) return {s: sec[8] ? "o" : "", items:[]};
+  var r = [];
+  switch(key){
+    case "behavior":
+      r.push([/\b(see|believe|think|feel|reframe|from .+ to |realize|know|trust|consider|view|choose|start|stop|try|make|rely|turn to)\b/i.test(all) || !/\b(sales|revenue|units|purchases?|increase|grow|lift|share)\b/i.test(all),"A change in attitude or behavior, not a sales goal"]);
+      r.push([!/\b(leverage|synerg\w*|kpis?|omnichannel|engagement|incremental|optimi[sz]e|activate|best-in-class|value proposition|drive (awareness|trial|consideration))\b/i.test(all),"Everyday language, no marketing words"]); break;
+    case "background":
+      r.push([sents(all).length<=2,"One or two sentences"]); break;
+    case "objectives":
+      r.push([vals.every(Boolean),"Business, marketing and perception are all filled in"]);
+      r.push([vals.filter(Boolean).every(function(x){ return NUM.test(x); }),"Each one has a number"]);
+      r.push([vals.filter(Boolean).every(function(x){ return WHEN.test(x); }),"Each one has a date or timeframe"]); break;
+    case "target":
+      r.push([/\b(care|cares|want|wants|love|loves|believe|feel|feels|worr|value|values|attitude|approach|think|thinks|they're|plan|busy|shop|shops|cook|cooks|habit)\w*/i.test(all) && words(all).length>=12,"Goes past demographics to attitudes and behaviors"]);
+      r.push([/barrier|hesitat|won't|don't|haven't|hasn't|isn't|aren't|skeptic|unsure|worry|worried|think it|see it as|see .+ as|feels like|too (expensive|hard)|not sure/i.test(all),"Names the trial barrier"]);
+      var hasP=/primary/i.test(all), hasS=/secondary/i.test(all);
+      r.push([hasP===hasS,"Labels primary and secondary, if more than one"]); break;
+    case "insight":
+      r.push([vals[0]&&vals[1]&&vals[2] ? true : false,"Truth, motivation and tension are filled in"]);
+      r.push([/(^|[\s"“])(i|i'm|i've|i'd|i'll|my|me)\b/i.test(vals[0]+" "+vals[1]),"Written as the shopper: \"I...\""]);
+      r.push([/\b(but|however|yet)\b/i.test(vals[2]),"The tension has a \"however\" or \"but\""]);
+      if (vals[1] && vals[2]){
+        var w1=words(vals[1]).filter(function(w){return !STOP.test(w);}), w2=words(vals[2]).map(stem);
+        r.push([w1.some(function(w){ return w2.indexOf(stem(w))>=0; }),"The motivation causes the tension"]);
+      }
+      r.push([!BRAND.test(vals.slice(0,3).join(" ")),"No brand name"]); break;
+    case "context":
+      var n = ["awareness","consideration","conversion"].filter(function(x){ return all.toLowerCase().indexOf(x)>=0; }).length;
+      r.push([n>=2 || lns(all).length>=2,"Lists concurrent awareness, consideration and conversion messages"]);
+      r.push([WHEN.test(all),"Gives timing for each"]); break;
+    case "benefit":
+      var b = lns(all).length>1 ? lns(all).length : (all.split(/;|\b\d\)\s|\b\d\.\s/).filter(function(x){return x.trim();}).length);
+      r.push([b<=2 && !/,[^,]+,[^,]+(,| and )/i.test(all),"No more than 2 benefits"]);
+      if (b===2) r.push([/(^|\n)\s*(1|primary|first)/i.test(all),"If there are 2, they're in priority order"]); break;
+    case "mandatories":
+      var dl = (v["Deliverables"]||"").toLowerCase();
+      var ch = ["tv","ctv","ooh","email","signage","direct mail","discover","social","creators","radio","digital"];
+      r.push([!ch.some(function(c){ return new RegExp("\\b"+c+"\\b").test(all.toLowerCase()) && dl.indexOf(c)>=0; }),"Doesn't repeat the deliverables"]); break;
+    case "deliverables":
+      r.push([all.length>3,"Lists every output you need"]); break;
+    case "timing":
+      r.push([WHEN.test(all),"Lists the critical milestones with dates"]); break;
+    case "raci":
+      r.push([!!vals[0],"Responsible is named"]);
+      r.push([!!vals[1] && !/,|\band\b|&|\//i.test(vals[1]),"Exactly one accountable"]);
+      var c = vals[2].toLowerCase();
+      r.push([c.indexOf("jenny")>=0 && c.indexOf("maureen")>=0,"Jenny and Maureen are consulted"]); break;
+  }
+  return {s: r.some(function(x){ return !x[0]; }) ? "a" : "g", items:r};
+}
+var WHY = {
+ "A change in attitude or behavior, not a sales goal":"This reads like a sales goal. Ask: what do they need to believe or do differently first?",
+ "Everyday language, no marketing words":"Swap the marketing words for the words a shopper would use.",
+ "One or two sentences":"The template asks for 1 to 2 sentences. Move the rest to the field it belongs in.",
+ "Business, marketing and perception are all filled in":"All three levels are asked for. Perception is the one most often left out.",
+ "Each one has a number":"The template asks for numeric goals. Add how much.",
+ "Each one has a date or timeframe":"Add by when. Perception usually moves in 6 to 12 months.",
+ "Goes past demographics to attitudes and behaviors":"Add how they think about life, grocery shopping and H-E-B, not just who they are.",
+ "Names the trial barrier":"Add what's stopping them today. Start a line with \"Trial barrier:\".",
+ "Labels primary and secondary, if more than one":"You named one but not the other. Label both.",
+ "Truth, motivation and tension are filled in":"One of the three parts is empty. Most weak insights stop at the truth.",
+ "Written as the shopper: \"I...\"":"Write it in their voice: \"I...\"",
+ "The tension has a \"however\" or \"but\"":"Start the tension with \"But\" or \"However.\" Without it, it's a fact, not a tension.",
+ "The motivation causes the tension":"The tension doesn't come from the motivation. Being busy is a problem, not a contradiction. Ask: does wanting the thing make it hard?",
+ "No brand name":"Take the brand out. The insight is about the shopper, not us.",
+ "Lists concurrent awareness, consideration and conversion messages":"Ask media what else is running at each stage of the funnel.",
+ "Gives timing for each":"Add when each one runs.",
+ "No more than 2 benefits":"The template allows 2 at most. Pick, and move the rest to reasons to believe.",
+ "If there are 2, they're in priority order":"Number them: 1 is the one that matters most.",
+ "Doesn't repeat the deliverables":"A channel listed here is already in Deliverables. Take it out.",
+ "Lists every output you need":"List the outputs.",
+ "Lists the critical milestones with dates":"Add dates. \"Fill from my dates\" does it from Setup.",
+ "Responsible is named":"Name the project leader, typically the MSM.",
+ "Exactly one accountable":"One person is accountable for the decision, typically the MSM director.",
+ "Jenny and Maureen are consulted":"The template asks for the brief to go to Jenny and Maureen before creative is briefed."
+};
+var FIX = {
+ behavior:"Say what the shopper should believe or do differently, in their words. Leave the sales number for Objectives.",
+ background:"Cut it to 1 to 2 sentences on why H-E-B is doing this.",
+ objectives:"Fill in business, marketing and perception, each with a number. Add a timeframe to each.",
+ target:"Add their attitudes and behaviors, the trial barrier, and label primary and secondary.",
+ insight:"Fill in truth, motivation and tension in their voice. The tension should start with \"but\" and come from the motivation.",
+ media:"Get the media target from media. It should be a subset of the strategic target.",
+ context:"List what else is running for awareness, consideration and conversion, with timing.",
+ benefit:"Keep it to 1 or 2 benefits, in priority order. One is stronger.",
+ rtb:"Keep each reason to one fact that proves the benefit.",
+ mandatories:"Keep only true requirements, and don't repeat deliverables.",
+ considerations:"Flag anything that changes the shoot.",
+ deliverables:"List every output you need.",
+ timing:"Add the critical milestones with dates.",
+ raci:"Name one responsible, exactly one accountable, and consult Jenny and Maureen.",
+ partners:"List partners outside MKTG."
+};
+var PRIORITY = ["objectives","insight","behavior","target","benefit","raci","context","media","timing","deliverables","background","mandatories","rtb","considerations","partners"];
+
+/* ---------- draft state: keyed by PDF field name ---------- */
+var D = {}; try { D = JSON.parse(store("bb4-draft")||"{}")||{}; } catch(e){ D = {}; }
+var P = P || {}; try { var pp = JSON.parse(store("bb4-project")||"null"); if (pp) P = pp; } catch(e){}
+function saveD(){ store("bb4-draft", JSON.stringify(D)); }
+function saveP(){ store("bb4-project", JSON.stringify(P)); }
+var cur = store("bb4-cur")!==null && store("bb4-cur")!=="" ? +store("bb4-cur") : -1;
+if (cur>=S.length) cur=-1;
+function mdy(d){ function z(n){ return (n<10?"0":"")+n; } return z(d.getMonth()+1)+"-"+z(d.getDate())+"-"+String(d.getFullYear()).slice(2); }
+function hdrVals(){
+  var r = calc(), bd = P.bdate ? parse(P.bdate) : (r ? r.rows.filter(function(x){return x[0]==="Brief due, noon";})[0][1] : null);
+  var live = parse(P.live), end = parse(P.end);
+  return {"Brief Topic":P.name||"","Brief Date":bd?mdy(bd):"","Campaign Date":live?mdy(live)+(end?" - "+mdy(end):""):""};
+}
+function story(v){
+  var t=(v["Strategic Target(s)"]||"").trim(), get=null;
+  if (t){ get = sents(lns(t)[0].replace(/^primary\s*:\s*/i,""))[0]||null; if (get) get=get.replace(/\.$/,""); }
+  var to=(v["Desired Consumer Objective"]||"").trim().replace(/\.$/,"")||null;
+  var by=(lns(v["Benefit"]||"")[0]||"").replace(/^\s*1[.)]\s*/,"").replace(/\.$/,"")||null;
+  return {get:get,to:to,by:by};
+}
+function storyHTML(st){
+  function l(lab,x){ return '<div><b>'+lab+'</b>'+(x?esc(x):'<span class="gap">can\'t tell yet</span>')+'</div>'; }
+  return '<div class="gtb">'+l("Get",st.get)+l("To",st.to)+l("By",st.by)+'</div>';
+}
+
+/* ---------- side ---------- */
+function drawSide(){
+  var g="", h='<div class="proj">'+esc(P.name||"Untitled brief")+'</div>';
+  h += '<button data-i="-1" class="'+(cur===-1?"on":"")+'"><span>Brief and dates</span><span class="sd '+(P.name&&P.live?"s-g":"")+'"></span></button>';
+  S.forEach(function(s,i){
+    if (s[1]!==g){ g=s[1]; h+='<div class="gl">'+esc(g)+'</div>'; }
+    var st = grade(s,D).s;
+    h += '<button data-i="'+i+'" class="'+(i===cur?"on":"")+'"><span>'+esc(s[2])+'</span><span class="sd '+(st?"s-"+st:"")+'"></span></button>';
+  });
+  h += '<div class="gl">All done?</div><button data-i="99" class="'+(cur===99?"on":"")+'"><span>Read it as a story</span><span class="sd"></span></button>';
+  h += '<div class="legend"><span><span class="sd s-g"></span>Strong</span><span><span class="sd s-a"></span>Needs work</span><span><span class="sd"></span>Empty</span><span><span class="sd s-o"></span>Optional</span></div>';
+  $("side").innerHTML = h;
+  var n = S.filter(function(s){ return !s[8] && grade(s,D).s==="g"; }).length;
+  $("progn").textContent = n; $("progt").textContent = REQ; $("progbar").style.width = (n/REQ*100)+"%";
+}
+$("side").addEventListener("click", function(e){ var b=e.target.closest("[data-i]"); if(b) focusSec(+b.dataset.i, true); });
+
+/* ---------- document ---------- */
+function autosize(t){ t.style.height="auto"; t.style.height=(t.scrollHeight+2)+"px"; }
+function drawDoc(){
+  var wt = WT.map(function(w){ return '<option value="'+w[0]+'"'+((P.wt||"standard")===w[0]?" selected":"")+'>'+w[1]+', '+w[2]+' wks</option>'; }).join("");
+  var h = '<p class="eyebrow">Communications creative brief · 2027</p><input class="title" id="pname" placeholder="Brief topic" value="'+esc(P.name||"")+'" aria-label="Brief topic">';
+  h += '<div class="sec" data-sec="-1" style="margin-top:10px"><div class="lab"><span>Brief and dates</span><button class="link" id="importpdf" type="button">Open a brief PDF</button><input type="file" id="importin" accept="application/pdf,.pdf" hidden></div><div class="setup">'+
+    '<label>Work type<select id="wt">'+wt+'</select></label>'+
+    '<label>Shoot<select id="shoot"><option value="yes"'+(P.shoot!=="none"?" selected":"")+'>New photo or video</option><option value="none"'+(P.shoot==="none"?" selected":"")+'>No new shoot</option></select></label>'+
+    '<label>Briefing date<input type="date" id="bdate" value="'+esc(P.bdate||"")+'" title="Leave blank to use the brief due date"></label>'+
+    '<label>Campaign starts (live)<input type="date" id="live" value="'+esc(P.live||"")+'"></label>'+
+    '<label>Campaign ends<input type="date" id="end" value="'+esc(P.end||"")+'"></label></div>'+
+    '<div class="chips">Longer minimums: '+CH.map(function(c){ return '<label><input type="checkbox" class="chx" value="'+c[0]+'"'+((P.ch||[]).indexOf(c[0])>=0?" checked":"")+'> '+c[1]+', '+c[2]+' wks</label>'; }).join("")+'</div><div class="dline" id="dline"></div></div>';
+  var g = "";
+  S.forEach(function(s,i){
+    if (s[1]!==g){ g=s[1]; h += '<div class="grpH"><b>'+esc(g)+':</b><span>'+({WHY:"why we're doing this",WHO:"who it's for",WHAT:"the messaging strategy",HOW:"what it takes"})[g]+'</span></div>'; }
+    h += '<div class="sec" data-sec="'+i+'" id="sec-'+s[0]+'"><div class="lab"><span>'+esc(s[2])+(s[8]?'<span class="opt">optional</span>':'')+'</span><span class="st" id="st-'+s[0]+'"></span></div>';
+    if (s[3].length>1) h += '<div class="subs">'+s[3].map(function(f){ return '<label for="f-'+esc(f[0])+'">'+esc(f[1])+'</label><input class="ln" id="f-'+esc(f[0])+'" data-f="'+esc(f[0])+'" placeholder="'+esc(f[2])+'" value="'+esc(D[f[0]]||"")+'">'; }).join("")+'</div>';
+    else h += '<textarea rows="1" data-f="'+esc(s[3][0][0])+'" aria-label="'+esc(s[2])+'" placeholder="'+esc(s[3][0][2])+'">'+esc(D[s[3][0][0]]||"")+'</textarea>';
+    if (s[0]==="timing") h += '<button class="link" id="filltiming" type="button" style="margin-top:4px">Fill from my dates</button>';
+    h += '</div>';
+  });
+  h += '<div class="story sec" data-sec="99" id="sec-story"><p class="eyebrow">All done? Does it tell a concise story?</p><p style="margin:0 0 10px;font-size:14px;color:#D9D4CB">Read back from your target, desired behavior and benefit. If it doesn\'t read as one story, one of those three needs work.</p><div id="storybox"></div>'+
+    '<div class="acts" style="margin-top:16px"><button class="btn primary" id="dlpdf" type="button">Download the filled brief</button><button class="btn out" id="copydraft" type="button">Copy as text</button><span class="toast" id="dtoast" style="color:#9CE0B4"></span><input type="file" id="tplin" accept="application/pdf,.pdf" hidden></div>'+
+    '<p class="note" style="color:#9C968C">The download is the 2027 template with your text in its fields. Add attachments before you send. <button class="link" id="cleardraft" type="button" style="color:#9C968C">Start over</button></p></div>';
+  $("doc").innerHTML = h;
+  [].forEach.call($("doc").querySelectorAll("textarea"), autosize);
+  drawDates(); refreshStatus();
+}
+function drawDates(){
+  var r = calc(), t = today(), el = $("dline");
+  if (!r){ el.innerHTML = '<span style="color:var(--mute)">Pick the campaign start date to get your dates.</span>'; return; }
+  var pick = r.rows.filter(function(x){ return ["Brief due, noon","Kickoff","Shoot, week of","Live"].indexOf(x[0])>=0; });
+  el.innerHTML = '<span>'+r.need+' weeks, set by the '+esc(r.by)+'</span>'+pick.map(function(x){ var late = x[1]<t && x[0]!=="Live"; return '<span>'+esc(x[0].replace(", noon","").replace(", week of",""))+' <b class="'+(late?"late":"")+'">'+MO[x[1].getMonth()]+' '+x[1].getDate()+'</b></span>'; }).join("");
+}
+function refreshStatus(){
+  S.forEach(function(s){
+    var gr = grade(s,D), el = $("st-"+s[0]), sec = $("sec-"+s[0]); if (!el) return;
+    sec.classList.toggle("st-a", gr.s==="a"); sec.classList.toggle("st-g", gr.s==="g");
+    if (!gr.s || gr.s==="o"){ el.className="st st-txt-r"; el.textContent=""; return; }
+    var pass = gr.items.filter(function(x){return x[0];}).length;
+    el.className = "st st-txt-"+gr.s; el.textContent = gr.s==="g" ? "Strong" : "Needs work · "+pass+" of "+gr.items.length+" checks";
+  });
+  var sb = $("storybox"); if (sb) sb.innerHTML = storyHTML(story(D));
+  drawSide();
+}
+function focusSec(i, scroll){
+  cur = i; store("bb4-cur", i);
+  [].forEach.call($("doc").querySelectorAll(".sec"), function(s){ s.classList.toggle("on", +s.dataset.sec===i && i!==99); });
+  var sec = $("doc").querySelector('[data-sec="'+i+'"]');
+  if (scroll && sec){ sec.scrollIntoView({behavior:"smooth",block:"center"}); var inp = sec.querySelector("textarea,input.ln"); if (inp) setTimeout(function(){ inp.focus({preventScroll:true}); },300); }
+  drawSide(); drawCoach();
+}
+$("doc").addEventListener("focusin", function(e){ var s = e.target.closest(".sec"); if (s && +s.dataset.sec!==cur) focusSec(+s.dataset.sec,false); });
+$("doc").addEventListener("click", function(e){
+  var t = e.target, s = t.closest(".sec");
+  if (s && +s.dataset.sec!==cur) focusSec(+s.dataset.sec,false);
+  if (t.id==="filltiming"){ var r = calc(); if (!r){ focusSec(-1,true); return; } D["Timeline Milestones"] = r.rows.map(function(x){ return x[0]+": "+fmt(x[1]); }).join("\n"); saveD(); drawDoc(); focusSec(cur,false); }
+  if (t.id==="copydraft") copy(draftText(), "dtoast");
+  if (t.id==="dlpdf") downloadPDF();
+  if (t.id==="importpdf") $("importin").click();
+  if (t.id==="cleardraft"){ if (t.dataset.armed){ D={}; P={}; saveD(); saveP(); cur=-1; drawDoc(); focusSec(-1,false); } else { t.dataset.armed=1; t.textContent="Click again to clear everything"; } }
+});
+$("doc").addEventListener("change", function(e){
+  if (e.target.id==="importin" && e.target.files[0]) readPDF(e.target.files[0]).then(function(v){ loadIntoDraft(v); }, pdfErr);
+  if (e.target.id==="tplin" && e.target.files[0]) e.target.files[0].arrayBuffer().then(fillAndSave);
+  if (["wt","live","end","bdate","shoot"].indexOf(e.target.id)>=0 || e.target.classList.contains("chx")) readSetup();
+});
+$("doc").addEventListener("input", function(e){
+  var t = e.target;
+  if (t.id==="pname"){ P.name=t.value; saveP(); drawSide(); return; }
+  if (t.dataset.f){ D[t.dataset.f]=t.value; if (t.tagName==="TEXTAREA") autosize(t); saveD(); refreshStatus(); drawCoach(); }
+});
+function readSetup(){
+  P.wt=$("wt").value; P.live=$("live").value; P.end=$("end").value; P.bdate=$("bdate").value; P.shoot=$("shoot").value;
+  P.ch=[].filter.call($("doc").querySelectorAll(".chx"),function(x){return x.checked;}).map(function(x){return x.value;});
+  saveP(); drawDates(); drawSide(); drawCoach();
+}
+function draftText(){
+  var hv = hdrVals(), out = ["BRIEF: "+(hv["Brief Topic"]||"[topic]")+"   BRIEFING DATE: "+(hv["Brief Date"]||"[date]")+"   CAMPAIGN DATES: "+(hv["Campaign Date"]||"[dates]")];
+  S.forEach(function(s){
+    out.push(s[2].toUpperCase()+(s[3].length>1 ? "\n"+s[3].map(function(f){ return f[1]+": "+((D[f[0]]||"").trim()||"[not filled in]"); }).join("\n") : "\n"+((D[s[3][0][0]]||"").trim()||(s[8]?"[optional]":"[not filled in]"))));
+  });
+  return out.join("\n\n");
+}
+
+/* ---------- PDF in and out (pdf-lib, all in the browser) ---------- */
+function readPDF(file){
+  return file.arrayBuffer().then(function(buf){ return PDFLib.PDFDocument.load(buf); }).then(function(doc){
+    var form = doc.getForm(), v = {}, n = 0;
+    form.getFields().forEach(function(f){ if (f.getText){ var name=f.getName(), t=f.getText()||""; if (!isDef(name,t)){ v[name]=t; n++; } } });
+    if (!form.getFields().length) throw new Error("noform");
+    v.__n = n; return v;
+  });
+}
+function pdfErr(e){ alert(e && e.message==="noform" ? "That PDF has no form fields. Use the 2027 brief template, or paste the text instead." : "Couldn't read that PDF. If it was printed to PDF or flattened, paste the text instead."); }
+function loadIntoDraft(v){
+  S.forEach(function(s){ s[3].forEach(function(f){ D[f[0]] = v[f[0]]||""; }); });
+  if (v["Brief Topic"]) P.name = v["Brief Topic"];
+  saveD(); saveP(); show("write"); drawDoc(); focusSec(0,false);
+}
+function fillAndSave(buf){
+  return PDFLib.PDFDocument.load(buf).then(function(doc){
+    var form = doc.getForm(), hv = hdrVals(), filled = 0;
+    function put(name, val){ try { if (val && val.trim()){ form.getTextField(name).setText(val); filled++; } } catch(e){} }
+    Object.keys(hv).forEach(function(k){ put(k, hv[k]); });
+    S.forEach(function(s){ s[3].forEach(function(f){ put(f[0], D[f[0]]||""); }); });
+    if (!filled) throw new Error("nofields");
+    return doc.save();
+  }).then(function(bytes){
+    var name = "HEB_MKTG_Brief_2027_"+(P.name||"Brief").replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"_")+".pdf";
+    function plain(){ var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([bytes],{type:"application/pdf"})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1500); $("dtoast").textContent = "Downloaded."; }
+    if (DL) return DL.save({filename:name, data:new Blob([bytes])}).then(function(){ $("dtoast").textContent = "Saved."; }, function(e){ $("dtoast").textContent = e && e.code==="declined" ? "Not saved." : "Couldn't save it here. Open the page in a browser."; });
+    plain();
+  });
+}
+var DL = null; if (window.claude && window.claude.use) window.claude.use("downloads").then(function(d){ DL = d; }, function(){});
+function downloadPDF(){
+  fetch("template-2027.pdf").then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(fillAndSave).catch(function(){
+    $("dtoast").textContent = "Choose the blank 2027 template to fill."; $("tplin").click();
+  });
+}
+
+/* ---------- coach ---------- */
+function drawCoach(){
+  var c = $("coach");
+  if (cur===-1){
+    var r = calc(), t = today();
+    var h = '<div class="card"><p class="eyebrow">Your dates</p>';
+    if (!r) h += '<p class="q">Pick the work type and campaign start. You\'ll get the brief due date, kickoff and studio dates, and they fill the Timing field.</p>';
+    else h += '<p class="q">This job needs <b>'+r.need+' weeks</b>, set by the '+esc(r.by)+'.</p><ul class="dates">'+r.rows.map(function(x){ var late=x[1]<t&&x[0]!=="Live"; return '<li><span>'+esc(x[0])+'</span><span class="'+(late?"late":"")+'">'+fmt(x[1])+'</span></li>'; }).join("")+'</ul>'+r.flags.map(function(f){ return '<p class="flag">'+esc(f)+'</p>'; }).join("");
+    h += '</div>';
+    var ppl = [["Creative strategist","Before you write the desired behavior and insight."],["PM team","Tell them the work type"+(r?" ("+r.w[1]+")":"")+"."],["Media team","Media targets and media context."]];
+    if (P.shoot!=="none" && !(r && !r.w[4])) ppl.push(["Studio lead","Ask for a hold now. The kitchen books 7 to 9 weeks before the shoot."]);
+    ppl.push(["Legal, merchants, regions","Mandatories, before Friday."]);
+    h += '<div class="card"><p class="eyebrow">Bring in now</p><ul class="people">'+ppl.map(function(p){ return '<li><b>'+esc(p[0])+'</b>'+esc(p[1])+'</li>'; }).join("")+'</ul></div>';
+    c.innerHTML = h; return;
+  }
+  if (cur===99){
+    var n = S.filter(function(s){ return !s[8] && grade(s,D).s==="g"; }).length;
+    c.innerHTML = '<div class="card"><p class="eyebrow">Before you send</p><p class="q">'+n+' of '+REQ+' required fields are strong.</p><ul class="ck"><li><span class="ic o"></span><span>The story reads as one idea</span></li><li><span class="ic o"></span><span>Attachments added: product list, channel or funnel guidance</span></li><li><span class="ic o"></span><span>Sent to Jenny and Maureen before creative is briefed</span></li></ul></div><div class="card"><p class="eyebrow">Deeper check</p><p class="small">Brief Coach reads it against the training and gives you the three fixes that matter most.</p><div class="acts"><a class="btn out" href="'+COPILOT+'" target="_blank" rel="noopener">Open in Copilot</a><a class="btn out" href="'+GEMINI+'" target="_blank" rel="noopener">Gemini</a></div></div>';
+    return;
+  }
+  var s = S[cur], gr = grade(s,D), filled = gr.s && gr.s!=="o";
+  var h = '<div class="card"><p class="eyebrow">'+esc(s[2])+(s[8]?' · optional':'')+'</p><p class="q">'+esc(s[4])+'</p><ul class="ck">';
+  s[6].forEach(function(lbl){
+    var it = gr.items.filter(function(x){ return x[1]===lbl; })[0];
+    if (!filled) h += '<li><span class="ic o"></span><span>'+esc(lbl)+'</span></li>';
+    else if (!it) h += '<li><span class="ic o"></span><span>'+esc(lbl)+' <span class="self">Check this one yourself</span></span></li>';
+    else if (it[0]) h += '<li><span class="ic y">&#10003;</span><span>'+esc(lbl)+'</span></li>';
+    else h += '<li><span class="ic n">!</span><span><b>'+esc(lbl)+'</b><span class="why">'+esc(WHY[lbl]||"")+'</span></span></li>';
+  });
+  h += '</ul>'+(s[7]?'<div class="tipbox"><b>From the training:</b> '+esc(s[7])+'</div>':'')+'</div>';
+  if (s[5]){
+    var ex = s[3].length>1 ? s[3].map(function(f){ return (s[5][f[0]]?f[1]+": "+s[5][f[0]]:""); }).filter(Boolean).join("\n") : s[5][s[3][0][0]];
+    h += '<div class="card"><p class="eyebrow">What strong looks like</p><p class="quote">'+esc(ex)+'</p>';
+    if (s[0]==="insight") h += '<p class="small">The motivation (a real dinner) causes the problem (5 o\'clock). Same pattern: the dog bed, Jim Beam\'s 6 to 7.</p>';
+    h += '<div class="acts"><button class="btn out" id="usestart">Use as a start</button>'+(s[9]?'<button class="link" data-rule="'+s[9]+'">The rule</button>':'')+'</div></div>';
+  }
+  if (s[10]) h += '<div class="card"><p class="eyebrow">Who to ask</p><p class="small" style="margin:0;color:var(--ink)">'+esc(s[10])+'</p></div>';
+  c.innerHTML = h;
+  var u = $("usestart"); if (u) u.addEventListener("click", function(){ s[3].forEach(function(f){ if (s[5][f[0]]) D[f[0]] = s[5][f[0]]; }); saveD(); drawDoc(); focusSec(cur,true); });
+}
+$("coach").addEventListener("click", function(e){ var r = e.target.closest("[data-rule]"); if (r) goRule(r.dataset.rule); });
+
+/* ---------- check ---------- */
+var ALIAS = [["desired consumer behavior","Desired Consumer Objective"],["desired behavior","Desired Consumer Objective"],["background","Background"],["business objectives","Business Objectives"],["business objective","Business Objectives"],["marketing objectives","Marketing Objectives"],["marketing objective","Marketing Objectives"],["brand perception objectives","Brand Perception Objectives"],["perception objectives","Brand Perception Objectives"],["strategic target(s)","Strategic Target(s)"],["strategic targets","Strategic Target(s)"],["strategic target","Strategic Target(s)"],["target","Strategic Target(s)"],["truth","Truth"],["motivation","Motivation"],["tension","Tension"],["pithy articulation","Pithy Articulation"],["media targets","Media Targets"],["media target","Media Targets"],["media context","Awareness, Consideration, & Conversion"],["benefit","Benefit"],["benefits","Benefit"],["reason(s)-to-believe","RTB"],["reasons to believe","RTB"],["reasons-to-believe","RTB"],["rtb","RTB"],["executional mandatories","Executional Mandatories"],["mandatories","Executional Mandatories"],["executional considerations","Executional Considerations"],["considerations","Executional Considerations"],["deliverables","Deliverables"],["timing","Timeline Milestones"],["timeline","Timeline Milestones"],["responsible","Responsible"],["accountable","Accountable"],["consulted","Consulted"],["informed","Informed"],["external partners","Partners"],["partners","Partners"],["insight",null],["objectives",null],["raci",null],["why",null],["who",null],["what",null],["how",null]];
+ALIAS.sort(function(a,b){ return b[0].length-a[0].length; });
+function splitBrief(text){
+  var out = {}, ck = null, found = 0;
+  text.replace(/\r/g,"").split("\n").forEach(function(line){
+    var clean = line.replace(/^[\s#*_\d.)\-•]+/,"").replace(/[*_]+/g,"").trim(), lc = clean.toLowerCase(), hit, rest = "", matched=false;
+    for (var i=0;i<ALIAS.length;i++){ var a = ALIAS[i][0];
+      if (lc===a || lc===a+":" || lc.indexOf(a+":")===0){ hit = ALIAS[i][1]; rest = clean.slice(a.length).replace(/^\s*:?\s*/,""); matched=true; break; } }
+    if (matched){ if (hit===null){ ck=null; return; } if (!(hit in out)){ ck = hit; out[hit] = rest ? rest+"\n" : ""; found++; return; } }
+    if (ck) out[ck] += line+"\n";
+  });
+  Object.keys(out).forEach(function(k){ out[k]=out[k].trim(); });
+  out.__n = found; return out;
+}
+function ring(n,tot){
+  var r=34, c=2*Math.PI*r, p=tot?n/tot:0, col = p>=0.85?"#1F7A45":(p>=0.5?"#C27A0E":"#C8102E");
+  return '<svg class="ring" viewBox="0 0 80 80"><circle cx="40" cy="40" r="'+r+'" fill="none" stroke="#E8E4DD" stroke-width="7"/><circle cx="40" cy="40" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+(c*p)+' '+c+'" transform="rotate(-90 40 40)"/><text x="40" y="45" text-anchor="middle" font-size="17" font-weight="600" fill="#1C1B19" font-family="Instrument Sans">'+n+'/'+tot+'</text></svg>';
+}
+var LASTV = null, LASTRAW = "";
+function showResult(v, raw, label){
+  LASTV = v; LASTRAW = raw;
+  var G = {}; S.forEach(function(s){ G[s[0]] = grade(s,v); });
+  var req = S.filter(function(s){ return !s[8]; });
+  var strong = req.filter(function(s){ return G[s[0]].s==="g"; }).length;
+  var empty = req.filter(function(s){ return !G[s[0]].s; }).length;
+  var fixes = PRIORITY.filter(function(k){ var g=G[k].s; return g==="a" || g===""; }).slice(0,3);
+  var core = ["objectives","insight","target","benefit","behavior"];
+  var ready = empty===0 && fixes.filter(function(k){ return core.indexOf(k)>=0; }).length===0;
+  var verdict = ready ? "Ready to send" : (strong>=8 ? "Close. Fix these and check again." : "Not ready to send");
+  var byk = {}; S.forEach(function(s){ byk[s[0]]=s; });
+  var open = req.filter(function(s){ return G[s[0]].s!=="g"; }).map(function(s){ return s[2]; });
+  var sum = "Brief check: "+strong+" of "+REQ+" required fields strong."+(open.length?" Still open: "+open.join(", ")+".":"");
+  var h = '<div class="card score">'+ring(strong,REQ)+'<div><div class="verdict">'+verdict+'</div><div class="small" style="margin:0">'+esc(label)+'. '+strong+' of '+REQ+' required fields strong'+(empty?', '+empty+' empty':'')+'.</div></div></div>';
+  h += '<div class="card" style="margin-top:12px;padding:16px 20px"><p class="eyebrow">Does it tell a concise story?</p>'+storyHTML(story(v))+'</div>';
+  if (fixes.length){ h += '<p class="eyebrow" style="margin:20px 0 8px">Fix these first</p>'; fixes.forEach(function(k,i){ var s=byk[k], fail=G[k].items.filter(function(x){return !x[0];})[0]; h += '<div class="card fix"><div class="k">'+(i+1)+' · '+esc(s[2]).toUpperCase()+' · '+(G[k].s===""?"EMPTY":esc(fail?fail[1]:"").toUpperCase())+'</div><p>'+esc(fail&&WHY[fail[1]]?WHY[fail[1]]:FIX[k])+'</p>'+(s[9]?'<p style="margin-top:6px"><button class="link" data-rule="'+s[9]+'">The rule</button></p>':'')+'</div>'; }); }
+  h += '<p class="eyebrow" style="margin:20px 0 8px">Every field</p><div class="fgrid">'+S.map(function(s){ return '<button data-rule="'+(s[9]||"")+'"><span class="sd s-'+(G[s[0]].s||"r")+'"></span>'+esc(s[2])+'</button>'; }).join("")+'</div>';
+  h += '<div class="legend" style="padding:10px 0 0"><span><span class="sd s-g"></span>Strong</span><span><span class="sd s-a"></span>Needs work</span><span><span class="sd s-r"></span>Empty</span><span><span class="sd s-o"></span>Optional, empty</span></div>';
+  h += '<div class="card" style="margin-top:20px;padding:16px 20px"><p class="eyebrow">Next</p><p class="quote" style="font-size:15px">'+esc(sum)+'</p><div class="acts"><button class="btn primary" id="fixwrite">Fix it in Write</button><button class="btn out" id="copysum">Copy the summary</button><button class="btn out" id="coach2">Brief Coach</button><span class="toast" id="ctoast"></span></div><p class="note">Fix it in Write opens these fields with the coach beside them. Brief Coach copies the brief and opens Copilot.</p></div>';
+  $("result").innerHTML = h;
+  $("copysum").addEventListener("click", function(){ copy(sum,"ctoast"); });
+  $("coach2").addEventListener("click", function(){ copy("Check this brief against the LPA brief rules and the 2027 template. Give me the three fixes that matter most. Don't rewrite it.\n\n"+raw,"ctoast"); window.open(COPILOT,"_blank","noopener"); });
+  $("fixwrite").addEventListener("click", function(e){
+    var b = e.target, hasDraft = Object.keys(D).some(function(k){ return (D[k]||"").trim(); });
+    if (hasDraft && !b.dataset.armed){ b.dataset.armed=1; b.textContent="This replaces your draft in Write. Click again"; return; }
+    loadIntoDraft(v);
+  });
+}
+function vText(v){ return S.map(function(s){ return s[2].toUpperCase()+"\n"+s[3].map(function(f){ return (s[3].length>1?f[1]+": ":"")+(v[f[0]]||""); }).join("\n"); }).join("\n\n"); }
+function runText(){
+  var text = $("paste").value; store("bb4-paste", text);
+  if (!text.trim()){ $("result").innerHTML='<div class="card" style="padding:20px"><p class="small" style="margin:0">Paste a brief or drop a PDF first.</p></div>'; return; }
+  var v = splitBrief(text);
+  if (v.__n < 3){ $("result").innerHTML = '<div class="card" style="padding:20px"><h2>I couldn\'t find the field headings.</h2><p class="small">Drop in the PDF instead, or paste the brief with its headings ("Background," "Business objectives," "Truth") on their own lines.</p></div>'; return; }
+  showResult(v, text, "From pasted text");
+}
+function runPDF(file){
+  readPDF(file).then(function(v){
+    if (!v.__n){ $("result").innerHTML = '<div class="card" style="padding:20px"><h2>This brief is empty.</h2><p class="small">Every field still has the template\'s placeholder text.</p></div>'; return; }
+    showResult(v, vText(v), file.name);
+  }, pdfErr);
+}
+$("result").addEventListener("click", function(e){ var r=e.target.closest("[data-rule]"); if (r && r.dataset.rule) goRule(r.dataset.rule); });
+function copy(t,id){ var o=$(id); try{ navigator.clipboard.writeText(t).then(function(){ if(o) o.textContent="Copied."; }, function(){ if(o) o.textContent="Copy was blocked."; }); }catch(e){ if(o) o.textContent="Copy was blocked."; } }
+var SAMPLE = "BRIEF: Meal Simple spring (weak sample)\n\nDESIRED CONSUMER BEHAVIOR\nIncrease Meal Simple purchases and drive awareness among busy families.\n\nBACKGROUND\nMeal Simple sales have been flat for two quarters. We want to remind shoppers it exists. We also want to support the spring seasonal push. Merchants have new items coming.\n\nBUSINESS OBJECTIVES\nGrow Meal Simple sales\n\nMARKETING OBJECTIVES\nDrive awareness and trial\n\nSTRATEGIC TARGET(S)\nW25-54, HHI $50K+, kids in the household\n\nTRUTH\nBusy moms don't have time to cook.\n\nMOTIVATION\nThey want something quick and easy from H-E-B.\n\nTENSION\nThey are busy.\n\nBENEFIT\nMeal Simple is fresh, fast, affordable and delicious.\n\nEXECUTIONAL MANDATORIES\nH-E-B logo. TV spot. Email.\n\nDELIVERABLES\nTV, email, in-store signage\n\nTIMING\nLive in late January.\n\nRESPONSIBLE\nMeal Simple MSM\n\nACCOUNTABLE\nMSM director and Jenny";
+$("run").addEventListener("click", runText);
+$("sample").addEventListener("click", function(){ $("paste").value = SAMPLE; runText(); });
+$("clear").addEventListener("click", function(){ $("paste").value=""; store("bb4-paste",""); $("result").innerHTML='<div class="card" style="padding:20px"><p class="small" style="margin:0">Your grade, the brief as a story, and the top three fixes show up here.</p></div>'; });
+$("paste").value = store("bb4-paste")||"";
+var drop = $("drop");
+$("pdfin").addEventListener("change", function(){ if (this.files[0]) runPDF(this.files[0]); this.value=""; });
+["dragenter","dragover"].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("over"); }); });
+["dragleave","drop"].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove("over"); }); });
+drop.addEventListener("drop", function(e){ var f = e.dataTransfer.files[0]; if (f) runPDF(f); });
+$("checkdraft").addEventListener("click", function(){ show("check"); showResult(D, draftText(), "Your draft in Write"); });
+
+/* ---------- reference ---------- */
+var L="lpa", PR="pro", HB="heb", TP="tpl", SRC={lpa:"LPA training",pro:"Proposed",heb:"H-E-B",tpl:"2027 template"};
+var CHAPS = [
+ ["c1","How a brief works","Marketing owns the problem. Creative owns the answer, at the level that was asked for. The brief is where the two meet.","Agree on the problem before anyone works on the answer.",[
+  ["r-purpose","What a brief is for",L,"<p>The brief is the problem. Everything after it is an answer. If two people read it and come away with two different problems, it needs another pass.</p>"],
+  ["r-gtb","Get / To / By: the concise-story test",PR,"<p>The template ends with \"Ensure that the brief tells a concise story.\" Get / To / By is how to test it.</p><dl><dt>Get</dt><dd>Your strategic target.</dd><dt>To</dt><dd>Your desired consumer behavior.</dd><dt>By</dt><dd>Your benefit.</dd></dl><div class='pair'><div class='good'><b>Meal Simple</b>Get working parents who care about a real dinner. To see Meal Simple as taking care of the family, not a shortcut. By showing it's a real dinner, decided for you.</div></div>"],
+  ["r-rhythm","The weekly rhythm",L,"<p>Briefs go out Friday at noon. Kickoff is the following Thursday. There's no separate discovery meeting, so the brief does that job.</p>"],
+  ["r-ask","The level of the ask",PR,"<dl><dt>Platform</dt><dd>The one big idea everything else is checked against.</dd><dt>Activation</dt><dd>How it shows up in a channel or a moment.</dd><dt>Execution</dt><dd>The specific asset.</dd></dl><p>Say which one you need in Executional considerations.</p>"],
+  ["r-referee","The brief is the referee",PR,"<p>Every comment in review points back to a line in the brief. If it can't, it's probably taste, not feedback.</p>"],
+  ["r-change","If the strategy changes",L,"<p>The brief gets rewritten and creative starts over.</p>"]
+ ]],
+ ["c2","Why","Desired consumer behavior, background and objectives.","Every objective gets a number. The training adds a date.",[
+  ["r-behavior","Desired consumer behavior",TP,"<p>The attitude or behavior change we want to influence, in common, everyday language. Not a sales goal.</p><div class='pair'><div class='bad'><b>Before</b>Increase Meal Simple purchases and drive awareness.</div><div class='good'><b>Better</b>Reframe Meal Simple from a shortcut to a way of taking care of my family on a busy night.</div></div>"],
+  ["r-background","Background",TP,"<p>1 to 2 sentences on why H-E-B is doing this project. Only the most relevant context.</p>"],
+  ["r-obj","Three levels of objectives",L,"<dl><dt>Business</dt><dd>Sales, share, volume.</dd><dt>Marketing</dt><dd>Awareness, acquisition, retention, trial, repeat, frequency, shifting the mix.</dd><dt>Brand perception</dt><dd>The perception change that drives the behavior change. Often 6 to 12 months.</dd></dl><p>The template asks for numbers. The training adds a date to each and brings them to the post-mortem.</p><div class='pair'><div class='bad'><b>Before</b>Grow Meal Simple sales.</div><div class='good'><b>Better</b>+5% first-time Meal Simple buyers, Mar to May 2027.</div></div>"]
+ ]],
+ ["c3","Who","Strategic target, insight, media targets and media context.","A fact is what shoppers do. An insight is why it's hard for them.",[
+  ["r-target","Strategic and media targets",TP,"<p><b>Strategic target:</b> who the messages are designed for. Demographics plus interests, attitudes and behaviors about life, grocery shopping and H-E-B. Include the trial barrier. Label primary and secondary.</p><p><b>Media target:</b> the media audience. Must be a subset of the strategic target.</p><p>The training's addition: picture one person. Everyone else is overhearing.</p><div class='pair'><div class='bad'><b>Before</b>W25-54, HHI $50K+, kids in the household.</div><div class='good'><b>Better</b>Working parents, 30 to 45, who care about a real dinner and have no plan by 4:30. Trial barrier: Meal Simple feels like a shortcut.</div></div>"],
+  ["r-insight","The insight formula",L,"<p>Written as the target: \"I... because... however/but...\"</p><dl><dt>Truth</dt><dd>What they believe, want or feel.</dd><dt>Motivation</dt><dd>Why it matters to them. Ask why, then ask again.</dd><dt>Tension</dt><dd>Where that motivation gets in their way.</dd><dt>Pithy line</dt><dd>Optional. The whole insight in one line.</dd></dl>"],
+  ["r-test","The test",PR,"<p>Take the motivation away. If the problem goes away too, the motivation causes the tension, and it passes.</p>"],
+  ["r-examples","Examples",L,"<div class='exs'><div><b>Meal Simple</b>A real dinner is how I show my family I care. So 5 o'clock is hard every night.<i>“Wanting to make a real dinner is what makes 5 o'clock so hard.”</i></div><div><b>Dog bed</b>I'll do anything to keep my dog happy, so she sleeps in my bed. I don't sleep.<i>You're really buying a bigger bed for you.</i></div><div><b>Jim Beam</b>No commute was the upside of working from home. Nothing tells me to stop working.<i>Reclaim 6 to 7 as the happiest hour.</i></div><div><b>Cowboys tailgate</b>Being a fan is part of our family's identity. Every tailgate feels like a responsibility.<i>H-E-B brief</i></div></div>"],
+  ["r-context","Media context",TP,"<p>Other concurrent messages: awareness, consideration, conversion. Their timing, and any connection needed with this brief. The owners go in the RACI as Informed.</p>"]
+ ]],
+ ["c4","What","The messaging strategy: benefit and reasons to believe.","One message gets remembered.",[
+  ["r-benefit","Benefit and reasons to believe",TP,"<p><b>Benefit:</b> what H-E-B does for the shopper, functional, emotional or experiential. No more than 2, in priority order.</p><p><b>Reasons to believe:</b> optional. Proof H-E-B can deliver, in common language.</p><p>The training's point: one message gets remembered far better than two. Use the second only if you have to.</p><div class='pair'><div class='bad'><b>Before</b>Fresh, fast, affordable and delicious.</div><div class='good'><b>Better</b>A real dinner, decided for you.</div></div>"]
+ ]],
+ ["c5","How","Mandatories, considerations, deliverables, timing and RACI.","The longest channel sets the clock.",[
+  ["r-mand","Mandatories and considerations",TP,"<p><b>Mandatories:</b> what must be in the work. Don't repeat deliverables.</p><p><b>Considerations:</b> points to consider, not required.</p>"],
+  ["r-types","Work types",L,"<dl><dt>Marquee</dt><dd>24 weeks</dd><dt>Extended, with TV</dt><dd>20 weeks</dd><dt>Standard</dt><dd>13 weeks</dd><dt>Express</dt><dd>11 weeks</dd><dt>Revision</dt><dd>7 weeks</dd><dt>Exact pickup</dt><dd>1 to 5 weeks</dd></dl>"],
+  ["r-min","Channel minimums",HB,"<dl><dt>TV</dt><dd>20 weeks</dd><dt>Signage prototype</dt><dd>18 weeks</dd><dt>OOH</dt><dd>13 weeks</dd></dl><p>The longer one wins.</p>"],
+  ["r-studio","The studio line",PR,"<ul><li>Kitchen booked 7 to 9 weeks before the shoot. Add 4 for location or casting.</li><li>Crew 4 weeks before. Pre-pro 2 weeks before.</li><li>Hold at kickoff, size it at concept review, confirm or release at approval.</li></ul><p>Put the Plan B in Executional considerations.</p>"],
+  ["r-raci","RACI",TP,"<dl><dt>Responsible</dt><dd>Project leader, typically an MSM. More than one allowed.</dd><dt>Accountable</dt><dd>Final approver, typically an MSM director. Exactly one per decision.</dd><dt>Consulted</dt><dd>Input before decisions. Jenny and Maureen get the brief before creative is briefed.</dd><dt>Informed</dt><dd>Status updates, not a default approver.</dd></dl>"],
+  ["r-slip","Levers when it slips",PR,"<ul><li><b>Scope down:</b> fewer items, one hero.</li><li><b>Pay:</b> overtime or outside crew.</li><li><b>Trade:</b> something else moves.</li><li><b>Flight it:</b> launch with what exists.</li><li><b>Move the date.</b></li></ul>"]
+ ]],
+ ["c6","Feedback","Separate the idea from the execution. Check the work against the brief.","Say what needs to change, not how.",[
+  ["r-feedback","Giving feedback",L,"<ul><li>Listen, write your gut reaction, then check the brief.</li><li>Start with the option you prefer and why.</li><li>Three improvements at most, each tied to the brief.</li><li>Statements, not questions.</li></ul>"],
+  ["r-cards","CARDS",L,"<dl><dt>Connects</dt><dd>Reaches the target, not us.</dd><dt>Amplifiable</dt><dd>Travels across channels.</dd><dt>Recognizable</dt><dd>People know it's H-E-B.</dd><dt>Distinctive</dt><dd>Stands apart.</dd><dt>Simple</dt><dd>Gets through in a split second.</dd></dl>"],
+  ["r-ai","AI is an editor, not an author",L,"<p>Use AI to pressure-test a draft, not to write it. <a href='"+COPILOT+"' target='_blank' rel='noopener'>Brief Coach in Copilot</a> or <a href='"+GEMINI+"' target='_blank' rel='noopener'>in Gemini</a>.</p>"]
+ ]]
+];
+function drawRef(q){
+  q = (q||"").toLowerCase().trim(); var nav = "", body = "";
+  CHAPS.forEach(function(c,ci){
+    var rules = c[4].filter(function(r){ return !q || (r[1]+" "+r[3]).toLowerCase().replace(/<[^>]+>/g," ").indexOf(q)>=0; });
+    if (!rules.length) return;
+    nav += '<button data-go="'+c[0]+'">'+(ci+1)+'. '+esc(c[1])+'</button>';
+    body += '<section class="chap" id="'+c[0]+'"><p class="eyebrow">Chapter '+(ci+1)+'</p><h2>'+esc(c[1])+'</h2><p class="lede">'+esc(c[2])+'</p>'+(q?'':'<div class="one"><small>If you read one thing</small>'+esc(c[3])+'</div>');
+    rules.forEach(function(r){ body += '<div class="card rule" id="'+r[0]+'"><div class="rh"><span class="num">'+(ci+1)+'.'+(c[4].indexOf(r)+1)+'</span><h3>'+esc(r[1])+'</h3><span class="src '+r[2]+'">'+SRC[r[2]]+'</span></div><div class="body">'+r[3]+'</div></div>'; });
+    body += '</section>';
+  });
+  $("rnav").innerHTML = nav || '<p class="small" style="padding:6px 10px">No match.</p>';
+  $("refbody").innerHTML = body || '<div class="card" style="padding:20px"><p class="small" style="margin:0">Nothing matches "'+esc(q)+'".</p></div>';
+}
+$("rq").addEventListener("input", function(){ drawRef(this.value); });
+$("rnav").addEventListener("click", function(e){ var b=e.target.closest("[data-go]"); if (b) $(b.dataset.go).scrollIntoView({behavior:"smooth"}); });
+function goRule(id){ $("rq").value=""; drawRef(""); show("ref"); var el=$(id); if (el){ el.scrollIntoView({block:"center"}); el.classList.add("hl"); setTimeout(function(){ el.classList.remove("hl"); },2500); } }
+
+/* ---------- tabs ---------- */
+var T = {write:"t-write",check:"t-check",ref:"t-ref"};
+function show(v){ Object.keys(T).forEach(function(k){ $(T[k]).setAttribute("aria-selected",k===v); $("v-"+k).classList.toggle("on",k===v); }); window.scrollTo(0,0); try{ history.replaceState(null,"","#"+v); }catch(e){} }
+Object.keys(T).forEach(function(k){ $(T[k]).addEventListener("click", function(){ show(k); }); });
+drawRef(""); drawDoc(); focusSec(cur,false);
+var h0=(location.hash||"").slice(1); if (T[h0]) show(h0);
+})();
+</script>
+</body>
+</html>
