@@ -168,3 +168,5 @@ body:not([data-view="write"]) #checkdraft,body:not([data-view="write"]) .prog{di
 .chiplab{font-size:12px;font-weight:500;color:var(--sub);margin-top:12px}
 .chips{margin-top:2px}
 @media (max-width:1100px){.prog .track{display:none}.prog .long{display:none}.bar{gap:14px}.side .sd .vh{position:fixed}}
+.fblink{font-size:14px;color:var(--sub);text-decoration:none;padding:6px 4px}.fblink:hover{color:var(--ink);text-decoration:underline}
+@media (max-width:760px){.fblink{display:none}}

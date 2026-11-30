@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback | Brief Builder</title>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<style>
+@font-face{font-family:"Instrument Sans";font-weight:400;font-display:swap;src:url(../fonts/instrument-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:500;font-display:swap;src:url(../fonts/instrument-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:600;font-display:swap;src:url(../fonts/instrument-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:600;font-display:swap;src:url(../fonts/source-serif-4-latin-600-normal.woff2) format("woff2")}
+:root{--ink:#1C1B19;--sub:#5F5B55;--mute:#6F6A62;--line:#DDD8CF;--bg:#F4F2EE;--red:#C8102E;--green:#1F7A45;--amber:#94590A;--amberbg:#FFF8EC}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:15px/1.5 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.bar{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:0 24px;height:60px}
+.bar img{height:22px;display:block}.bar b{font-weight:600}
+.bar .sp{flex:1}
+main{max-width:1000px;margin:0 auto;padding:30px 24px 80px}
+h1{font:600 32px/1.15 "Source Serif 4",Georgia,serif;margin:0 0 8px}
+h2{font:600 22px/1.2 "Source Serif 4",Georgia,serif;margin:0 0 6px}
+.lede{color:var(--sub);margin:0 0 18px;max-width:640px}
+.stats{display:flex;gap:10px;margin:0 0 30px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-width:110px}
+.stat span{display:block;font-size:12px;color:var(--mute)}.stat b{font-size:22px;font-weight:600}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.f{display:block;margin-bottom:16px}
+.f > span,.f legend{display:block;font-size:13px;font-weight:600;margin-bottom:6px;padding:0}
+.req{font-weight:400;color:var(--mute);font-size:12px;margin-left:4px}
+fieldset.f{border:0;margin:0 0 16px;padding:0}
+input[type=text],select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fff}
+textarea{min-height:96px;resize:vertical}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0}
+.choice label{display:block;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;background:#fff;min-height:44px}
+.choice label b{display:block;font-weight:600;font-size:14px}.choice label small{color:var(--sub);font-size:13px}
+.choice input:checked + label{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.choice input:focus-visible + label{outline:2px solid var(--ink);outline-offset:2px}
+.err{color:var(--amber);font-size:13px;margin:6px 0 0;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ink);background:#fff;border-radius:8px;padding:9px 15px;cursor:pointer;font-weight:500;font-size:14px;min-height:40px}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+.btn[disabled]{opacity:.6;cursor:default}
+.shots{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.shots img{height:72px;border-radius:6px;border:1px solid var(--line);display:block}
+.shot{position:relative}.shot button{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:13px;line-height:1}
+.hint{font-size:13px;color:var(--mute)}
+.msg{font-size:14px;margin:12px 0 0}
+.ok{color:var(--green);font-weight:600}
+.sec{margin-top:40px}
+.filters{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.note{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px}
+.note .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+.pill{font-size:11px;font-weight:600;border-radius:4px;padding:2px 7px;background:#F1EEE9;color:var(--ink)}
+.pill.fixed{background:#EEF6F0;color:var(--green)}.pill.looking{background:var(--amberbg);color:var(--amber)}.pill.needinfo{background:#FCEFEF;color:#8E1022}
+.note p{margin:8px 0 0}
+.note .exp{color:var(--sub);font-size:14px}
+.note .reply{background:#F7F5F1;border-radius:8px;padding:10px 12px;font-size:14px;margin-top:10px}
+.note .row{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.vote{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;font-size:13px}
+.vote[aria-pressed=true]{border-color:var(--ink);font-weight:600}
+.admin{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.admin select,.admin input{width:auto;padding:5px 8px;font-size:13px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:700px){.grid,.choices{grid-template-columns:1fr}.bar{padding:0 14px}}
+</style>
+</head>
+<body>
+<header><div class="bar"><a href="../"><img src="../icon-192.png" alt="" style="height:24px;border-radius:5px"></a><b>Brief Builder</b><span class="sp"></span><a href="../">Back to the tool</a></div></header>
+<main>
+<h1>Help make Brief Builder better.</h1>
+<p class="lede">Something broken, confusing, or a good idea? Leave a note. Everyone sees the same list, so if your thing is <a href="#list">already there</a>, add your vote to it instead.</p>
+<div class="stats"><div class="stat"><span>Open</span><b id="nOpen">…</b></div><div class="stat"><span>Fixed</span><b id="nFixed">…</b></div></div>
+
+<section class="card" aria-labelledby="h-send">
+<h2 id="h-send">Send a note</h2>
+<p class="hint" style="margin:0 0 18px">One thing per note keeps fixes fast. Nothing is too small.</p>
+<form id="form" novalidate>
+<div class="grid">
+<label class="f"><span>Your name <span class="req">Required</span></span><input type="text" id="who" maxlength="60" autocomplete="name" placeholder="First and last name"></label>
+<label class="f"><span>Your role <span class="req">Optional</span></span><select id="role"><option value="">Pick one</option><option>Marketing manager (MSM)</option><option>Creative strategist</option><option>Creative</option><option>Creative director</option><option>Studio</option><option>PM team</option><option>Other</option></select></label>
+</div>
+<fieldset class="f"><legend>What kind of note? <span class="req">Required</span></legend>
+<div class="choices">
+<div class="choice"><input type="radio" name="kind" id="k-broken" value="broken"><label for="k-broken"><b>Something's broken</b><small>An error, a wrong result, or a step that doesn't work.</small></label></div>
+<div class="choice"><input type="radio" name="kind" id="k-better" value="better"><label for="k-better"><b>Could be better</b><small>It works, but it's slow, confusing or clunky.</small></label></div>
+<div class="choice"><input type="radio" name="kind" id="k-idea" value="idea"><label for="k-idea"><b>I have an idea</b><small>Something new the tool could do.</small></label></div>
+<div class="choice"><input type="radio" name="kind" id="k-question" value="question"><label for="k-question"><b>I have a question</b><small>Not sure how something works or what to do next.</small></label></div>
+</div><p class="err" id="e-kind" role="alert"></p></fieldset>
+<fieldset class="f" id="stuckF" hidden><legend>Could you keep going? <span class="req">Required</span></legend>
+<div class="choices">
+<div class="choice"><input type="radio" name="stuck" id="s-no" value="no"><label for="s-no"><b>Yes, it just slowed me down</b><small>I found a way around it.</small></label></div>
+<div class="choice"><input type="radio" name="stuck" id="s-yes" value="yes"><label for="s-yes"><b>No, I was stuck</b><small>I couldn't finish the brief.</small></label></div>
+</div><p class="err" id="e-stuck" role="alert"></p></fieldset>
+<label class="f" style="max-width:420px"><span>Where? <span class="req">Required</span></span><select id="where"><option value="">Pick one</option><option value="write">Writing a field</option><option value="dates">Brief and dates</option><option value="coach">The coach or its checks</option><option value="pdf">Downloading or loading a PDF</option><option value="check">Check a brief</option><option value="reference">Reference</option><option value="other">Somewhere else</option></select><p class="err" id="e-where" role="alert"></p></label>
+<label class="f"><span id="happenedLab">What happened? <span class="req">Required</span></span><textarea id="happened" maxlength="4000" placeholder="What you were doing, and what you saw."></textarea><p class="err" id="e-happened" role="alert"></p></label>
+<label class="f" id="expF" hidden><span>What did you expect? <span class="req">Optional</span></span><textarea id="expected" maxlength="2000" style="min-height:70px"></textarea></label>
+<div class="f"><span style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">Screenshots <span class="req">Optional, up to 3. Paste one anywhere on this page, or choose a file.</span></span>
+<button class="btn" type="button" id="pick">Choose an image</button><input type="file" id="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden multiple>
+<div class="shots" id="shots"></div></div>
+<button class="btn primary" type="submit" id="send">Send note</button>
+<p class="msg" id="msg" role="status"></p>
+</form>
+</section>
+
+<section class="sec" id="list" aria-labelledby="h-list">
+<h2 id="h-list">What people have said</h2>
+<div class="filters" id="filters"><button type="button" data-f="open" aria-pressed="true">Open</button><button type="button" data-f="fixed" aria-pressed="false">Fixed</button><button type="button" data-f="all" aria-pressed="false">All</button></div>
+<div id="notes"><p class="hint">Loading…</p></div>
+</section>
+</main>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+var token=store("bbfb-token"); if(!token||!/^[A-Za-z0-9-]{20,80}$/.test(token)){token=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now())+"-"+Date.now().toString(36);store("bbfb-token",token);}
+var adminKey=(new URLSearchParams(location.search).has("admin")) ? (store("bbfb-admin")||"") : "";
+if (new URLSearchParams(location.search).has("admin") && !adminKey){ adminKey = prompt("Admin key") || ""; if (adminKey) store("bbfb-admin", adminKey); }
+function api(path, method, body, blob){
+  var h={"x-client-token":token}; if(adminKey) h["x-admin-key"]=adminKey; var b;
+  if(blob){b=blob;h["content-type"]=blob.type;} else if(body!==undefined){b=JSON.stringify(body);h["content-type"]="application/json";}
+  return fetch("/api/"+path,{method:method||"GET",headers:h,body:b,cache:"no-store"}).then(function(r){return r.json().catch(function(){return {};}).then(function(d){ if(!r.ok){var e=new Error(d.error||"Something went wrong.");throw e;} return d; });});
+}
+var KIND={broken:"Something's broken",better:"Could be better",idea:"Idea",question:"Question"};
+var WHERE={write:"Writing a field",dates:"Brief and dates",coach:"The coach",pdf:"PDF",check:"Check a brief",reference:"Reference",other:"Somewhere else"};
+var STATUS={new:"New",looking:"Looking into it",needinfo:"Need more info",fixed:"Fixed",asintended:"Working as intended"};
+$("who").value=store("bbfb-name")||""; $("role").value=store("bbfb-role")||"";
+var ctx=new URLSearchParams(location.search); if(ctx.get("where")&&WHERE[ctx.get("where")]) $("where").value=ctx.get("where");
+function kind(){var k=document.querySelector("input[name=kind]:checked");return k?k.value:"";}
+document.querySelectorAll("input[name=kind]").forEach(function(r){r.addEventListener("change",function(){var b=kind()==="broken";$("stuckF").hidden=!b;$("expF").hidden=!b;$("happenedLab").firstChild.nodeValue=kind()==="idea"?"What's the idea? ":kind()==="question"?"What's your question? ":"What happened? ";});});
+var shots=[];
+function drawShots(){$("shots").innerHTML=shots.map(function(s,i){return '<div class="shot"><img src="'+s.url+'" alt="Screenshot '+(i+1)+'"><button type="button" data-rm="'+i+'" aria-label="Remove screenshot '+(i+1)+'">×</button></div>';}).join("");}
+function addFile(f){ if(!f||!/^image\/(png|jpeg|gif|webp)$/.test(f.type)) return; if(shots.length>=3){$("msg").textContent="Three screenshots at most.";return;} if(f.size>4.5*1024*1024){$("msg").textContent="That image is over 4.5 MB.";return;} shots.push({file:f,url:URL.createObjectURL(f)}); drawShots(); }
+$("pick").addEventListener("click",function(){$("file").click();});
+$("file").addEventListener("change",function(){[].forEach.call(this.files,addFile);this.value="";});
+$("shots").addEventListener("click",function(e){var b=e.target.closest("[data-rm]");if(b){shots.splice(+b.dataset.rm,1);drawShots();}});
+document.addEventListener("paste",function(e){[].forEach.call((e.clipboardData&&e.clipboardData.items)||[],function(it){if(it.kind==="file")addFile(it.getAsFile());});});
+$("form").addEventListener("submit",function(e){
+  e.preventDefault(); ["e-kind","e-stuck","e-where","e-happened"].forEach(function(id){$(id).textContent="";}); $("msg").textContent="";
+  var name=$("who").value.trim(), k=kind(), where=$("where").value, happened=$("happened").value.trim(), stuckEl=document.querySelector("input[name=stuck]:checked"), bad=null;
+  if(!name){bad=bad||$("who");$("msg").textContent="Add your name.";}
+  if(!k){$("e-kind").textContent="Pick one.";bad=bad||document.querySelector("input[name=kind]");}
+  if(k==="broken"&&!stuckEl){$("e-stuck").textContent="Pick one.";bad=bad||document.querySelector("input[name=stuck]");}
+  if(!where){$("e-where").textContent="Pick one.";bad=bad||$("where");}
+  if(!happened){$("e-happened").textContent="Tell us a little.";bad=bad||$("happened");}
+  if(bad){bad.focus();return;}
+  store("bbfb-name",name); store("bbfb-role",$("role").value);
+  var btn=$("send"); btn.disabled=true; btn.textContent="Sending…";
+  Promise.all(shots.map(function(s){return api("shots","POST",undefined,s.file).then(function(d){return d.id;});})).then(function(ids){
+    return api("notes","POST",{name:name,role:$("role").value,kind:k,stuck:!!(stuckEl&&stuckEl.value==="yes"),where:where,happened:happened,expected:$("expected").value,shots:ids,page:ctx.get("from")||""});
+  }).then(function(){
+    $("form").reset(); $("who").value=name; $("role").value=store("bbfb-role")||""; shots=[]; drawShots(); $("stuckF").hidden=true; $("expF").hidden=true;
+    $("msg").innerHTML='<span class="ok">Thanks. Your note is on the list below.</span>'; load();
+  }).catch(function(err){ $("msg").textContent="Couldn't send it: "+err.message+" Try again in a minute."; })
+  .then(function(){btn.disabled=false;btn.textContent="Send note";});
+});
+var STATE=null, FILTER="open";
+$("filters").addEventListener("click",function(e){var b=e.target.closest("[data-f]");if(!b)return;FILTER=b.dataset.f;[].forEach.call(this.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b);});draw();});
+function draw(){
+  if(!STATE) return; var votes=STATE.votes||{}, mine=STATE.myVotes||[];
+  var open=STATE.notes.filter(function(n){return n.status!=="fixed"&&n.status!=="asintended";});
+  $("nOpen").textContent=open.length; $("nFixed").textContent=STATE.notes.filter(function(n){return n.status==="fixed";}).length;
+  var list=STATE.notes.filter(function(n){return FILTER==="all"||(FILTER==="fixed"?(n.status==="fixed"||n.status==="asintended"):(n.status!=="fixed"&&n.status!=="asintended"));});
+  list.sort(function(a,b){return (votes[b.id]||0)-(votes[a.id]||0)||(b.createdAt>a.createdAt?1:-1);});
+  if(!list.length){$("notes").innerHTML='<p class="hint">'+(FILTER==="fixed"?"Nothing fixed yet.":"No open notes. Yours could be the first.")+'</p>';return;}
+  $("notes").innerHTML=list.map(function(n){
+    var v=votes[n.id]||0, iv=mine.indexOf(n.id)>=0, d=new Date(n.createdAt);
+    return '<article class="note"><div class="top"><span class="pill '+esc(n.status)+'">'+esc(STATUS[n.status]||n.status)+'</span><span>'+esc(KIND[n.kind])+(n.stuck?" · stuck":"")+'</span><span>'+esc(WHERE[n.where]||n.where)+'</span><span>'+esc(n.name)+(n.role?", "+esc(n.role):"")+'</span><span>'+d.toLocaleDateString()+'</span></div>'+
+      '<p>'+esc(n.happened).replace(/\n/g,"<br>")+'</p>'+(n.expected?'<p class="exp"><b>Expected:</b> '+esc(n.expected)+'</p>':'')+
+      (n.shots&&n.shots.length?'<div class="shots">'+n.shots.map(function(s,i){return '<a href="/api/shots/'+esc(s)+'" target="_blank" rel="noopener"><img src="/api/shots/'+esc(s)+'" alt="Screenshot '+(i+1)+'" loading="lazy"></a>';}).join("")+'</div>':'')+
+      (n.reply?'<div class="reply"><b>Reply:</b> '+esc(n.reply)+'</div>':'')+
+      '<div class="row">'+(n.mine?'<span class="hint">Your note</span>':'<button class="vote" type="button" data-vote="'+esc(n.id)+'" aria-pressed="'+iv+'">Me too · '+v+'</button>')+(n.mine?'<span class="hint">'+v+' '+(v===1?"vote":"votes")+'</span>':'')+'</div>'+
+      (STATE.isAdmin?'<div class="admin"><select data-status="'+esc(n.id)+'">'+Object.keys(STATUS).map(function(s){return '<option value="'+s+'"'+(s===n.status?" selected":"")+'>'+STATUS[s]+'</option>';}).join("")+'</select><input type="text" data-reply="'+esc(n.id)+'" value="'+esc(n.reply)+'" placeholder="Reply" style="flex:1;min-width:200px"><button class="btn" type="button" data-save="'+esc(n.id)+'">Save</button><button class="btn" type="button" data-del="'+esc(n.id)+'">Delete</button></div>':'')+
+      '</article>';
+  }).join("");
+}
+$("notes").addEventListener("click",function(e){
+  var b=e.target.closest("[data-vote]"); if(b){ var on=b.getAttribute("aria-pressed")==="true"; api("votes/"+b.dataset.vote, on?"DELETE":"PUT").then(load,function(err){alert(err.message);}); }
+  var s=e.target.closest("[data-save]"); if(s){ var id=s.dataset.save; api("notes/"+id,"PATCH",{status:document.querySelector('[data-status="'+id+'"]').value,reply:document.querySelector('[data-reply="'+id+'"]').value}).then(load,function(err){alert(err.message);}); }
+  var d=e.target.closest("[data-del]"); if(d && confirm("Delete this note?")){ api("notes/"+d.dataset.del,"DELETE").then(load,function(err){alert(err.message);}); }
+});
+function load(){ api("state").then(function(d){STATE=d;draw();},function(){ $("notes").innerHTML='<p class="hint">Couldn\'t load the list. Refresh to try again.</p>'; }); }
+load();
+})();
+</script>
+</body>
+</html>

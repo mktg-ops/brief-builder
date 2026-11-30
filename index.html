@@ -328,6 +328,8 @@ body:not([data-view="write"]) #checkdraft,body:not([data-view="write"]) .prog{di
 .chiplab{font-size:12px;font-weight:500;color:var(--sub);margin-top:12px}
 .chips{margin-top:2px}
 @media (max-width:1100px){.prog .track{display:none}.prog .long{display:none}.bar{gap:14px}.side .sd .vh{position:fixed}}
+.fblink{font-size:14px;color:var(--sub);text-decoration:none;padding:6px 4px}.fblink:hover{color:var(--ink);text-decoration:underline}
+@media (max-width:760px){.fblink{display:none}}
 
 </style>
 </head>
@@ -342,6 +344,7 @@ body:not([data-view="write"]) #checkdraft,body:not([data-view="write"]) .prog{di
   </nav>
   <span class="spacer"></span>
   <span class="prog hidem"><span class="track"><i id="progbar" style="width:0"></i></span><span><b id="progn">0</b> of <span id="progt">11</span> <span class="long">required fields </span>done</span></span>
+  <a class="fblink" href="feedback/">Feedback</a>
   <button class="btn out" id="undobtn" type="button" hidden>Undo</button>
   <button class="btn primary" id="checkdraft">Check my draft</button>
 </div></header>
