@@ -31,7 +31,9 @@ It is also still live at /v1/.
 
 ## Versions
 
-- `/` is v3: Start (dates and who to involve, plus a field coach), Check (paste a brief, get a grade and the top 3 fixes), Reference.
+- `/` is v4, built on the 2027 Communications Creative Brief template. Write (fields in template order, coach beside them, downloads the filled template PDF), Check (drop in a filled brief PDF or paste text; grade and top 3 fixes), Reference.
+  - `template-2027.pdf` is the blank template the download fills. Replace it when a new template comes out; field names must match the `S` array in `index.html`.
+  - `pdf-lib.min.js` (pdf-lib 1.17.1, MIT) reads and fills the PDF in the browser. Nothing is uploaded.
 - `/v2/` is the role-and-stage guide. Tag `v2-role-guide`.
 - `/v1/` is the original training guide. Tag `v1-training-guide`.
 
