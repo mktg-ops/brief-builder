@@ -39,7 +39,7 @@ function wordsOf(t){ return (t.toLowerCase().match(/[a-zà-ÿ']+/g)||[]); }
 
 /* v = {pdf field: text}. Returns {s, items:[[ok,label]]}.
    s: "" empty, "o" optional and empty, "a" a check fails, "g" passes every automatic check, "f" filled in, nothing to check automatically */
-function grade(sec, v){
+function grade(sec, v, conf){
   var key=sec[0], fs=sec[3].map(function(f){ return f[0]; });
   var vals = fs.map(function(f){ return norm(v[f]||"").trim(); });
   var all = vals.join("\n").trim();
@@ -94,10 +94,17 @@ function grade(sec, v){
       var c = vals[2].toLowerCase();
       r.push([c.indexOf("jenny")>=0 && c.indexOf("maureen")>=0 && !/\b(not|no|haven't|hasn't|without)\b/.test(c),"Jenny and Maureen are consulted"]); break;
   }
+  var auto = r.map(function(x){ return x[1]; });
+  if (conf) sec[6].forEach(function(lbl){ if (auto.indexOf(lbl)<0) r.push([!!conf[sec[0]+"|"+lbl], lbl, true]); });
   if (!r.length) return {s:"f", items:[]};
-  return {s: r.some(function(x){ return !x[0]; }) ? "a" : "g", items:r};
+  var autoFail = r.some(function(x){ return !x[0] && !x[2]; }), selfOpen = r.some(function(x){ return !x[0] && x[2]; });
+  return {s: autoFail ? "a" : (selfOpen ? "p" : "g"), items:r};
 }
 function done(g){ return g.s==="g" || g.s==="f"; }
+var C = {}; try { C = JSON.parse(store("bb5-confirm")||"{}")||{}; } catch(e){ C = {}; }
+function saveC(){ store("bb5-confirm", JSON.stringify(C)); }
+function gw(s){ return grade(s, D, C); }
+function doneW(g){ return g.s==="g" || (g.s==="f"); }
 var WHY = {
  "A change in attitude or behavior, not a sales goal":"This reads like a sales goal. Ask: what do they need to believe or do differently first?",
  "Everyday language, no marketing words":"Swap the marketing words for the words a shopper would use.",
@@ -186,28 +193,28 @@ function storyHTML(st){
   function l(lab,x){ return '<div><b>'+lab+'</b><span>'+(x?esc(x):'<span class="gap">can\'t tell yet</span>')+'</span></div>'; }
   return '<div class="gtb">'+l("Get",st.get)+l("To",st.to)+l("By",st.by)+'</div>';
 }
-var STLABEL = {g:"Passes the checks", a:"Needs work", f:"Filled in", "":"Empty", o:"Optional, empty"};
+var STLABEL = {g:"Passes the checks", a:"Needs work", f:"Filled in", p:"Your check", "":"Empty", o:"Optional, empty"};
 function dot(st, extra){ return '<span class="sd '+(st?"s-"+st:"")+(extra?" "+extra:"")+'"><span class="vh">'+STLABEL[st||""]+'</span></span>'; }
 
 /* ---------- side ---------- */
 var mqPhone = window.matchMedia("(max-width:760px)");
 function drawSide(){
   var g="", r = calc(), late = r && r.flags.some(function(f){ return /passed|was due/.test(f); });
-  var h='<div class="proj">'+esc(P.name||"Untitled brief")+'</div>';
+  var h='<div class="proj">'+(P.name?esc(P.name):'<button class="link" type="button" data-name="1">Name this brief</button>')+'</div>';
   h += '<button data-i="-1" class="'+(cur===-1?"on":"")+'"'+(cur===-1?' aria-current="step"':'')+'><span>Brief and dates</span>'+(late?'<span class="sd late"><span class="vh">Late</span></span>':dot(P.name&&P.live?"g":""))+'</button>';
   S.forEach(function(s,i){
     if (s[1]!==g){ g=s[1]; h+='<div class="gl">'+esc(g)+'</div>'; }
-    var st = grade(s,D).s;
+    var st = gw(s).s;
     h += '<button data-i="'+i+'" class="'+(i===cur?"on":"")+'"'+(i===cur?' aria-current="step"':'')+'><span>'+esc(s[2])+'</span>'+dot(st)+'</button>';
   });
   h += '<div class="gl">Finish</div><button data-i="99" class="'+(cur===99?"on":"")+'"'+(cur===99?' aria-current="step"':'')+'><span>Finish and download</span></button>';
   h += '<div class="legend"><span>'+dot("g")+'Passes</span><span>'+dot("f")+'Filled in</span><span>'+dot("a")+'Needs work</span><span>'+dot("")+'Empty</span><span>'+dot("o")+'Optional, empty</span></div>';
   $("side").innerHTML = h;
-  var n = S.filter(function(s){ return !s[8] && done(grade(s,D)); }).length;
+  var n = S.filter(function(s){ return !s[8] && done(gw(s)); }).length;
   $("progn").textContent = n; $("progt").textContent = REQ; $("progbar").style.width = (n/REQ*100)+"%";
   var on = $("side").querySelector(".on"); if (on && window.matchMedia("(max-width:1100px)").matches) on.scrollIntoView({block:"nearest",inline:"center"});
 }
-$("side").addEventListener("click", function(e){ var b=e.target.closest("[data-i]"); if(b) focusSec(+b.dataset.i, true); });
+$("side").addEventListener("click", function(e){ if (e.target.closest("[data-name]")){ focusSec(-1,false); var t=$("pname"); t.scrollIntoView({block:"center"}); t.focus(); return; } var b=e.target.closest("[data-i]"); if(b) focusSec(+b.dataset.i, true); });
 
 /* ---------- document ---------- */
 function autosize(t){ t.style.height="auto"; t.style.height=(t.scrollHeight+2)+"px"; }
@@ -217,8 +224,8 @@ function field(f, tag){
 }
 function drawDoc(){
   if ($("coach").parentNode!==$("wgrid")) $("wgrid").appendChild($("coach"));
-  var wt = WT.map(function(w){ return '<option value="'+w[0]+'"'+((P.wt||"standard")===w[0]?" selected":"")+'>'+w[1]+', '+w[2]+' wks before live</option>'; }).join("");
-  var h = '<p class="eyebrow">Communications creative brief · 2027</p><input class="title" id="pname" placeholder="Brief topic" value="'+esc(P.name||"")+'" aria-label="Brief topic"'+(FMETA["Brief Topic"]?'':'')+'>';
+  var wt = WT.map(function(w){ return '<option value="'+w[0]+'"'+((P.wt||"standard")===w[0]?" selected":"")+'>'+w[1]+', '+w[2]+' wks</option>'; }).join("");
+  var h = '<p class="eyebrow">Communications creative brief · 2027</p><label class="titlelab" for="pname">Brief topic</label><input class="title" id="pname" placeholder="Name this brief" value="'+esc(P.name||"")+'" maxlength="60"><span class="helptxt">This goes on the PDF and names the file. Keep it short, like "Meal Simple spring".</span>';
   h += '<p class="intro">Start with Brief and dates, then fill each field. The coach '+(mqPhone.matches?'under each field':'on the right')+' checks it as you type.</p>';
   h += '<div class="sec" data-sec="-1" style="margin-top:10px"><div class="lab"><span>Brief and dates</span><button class="link" id="importpdf" type="button">Load a filled brief PDF</button><input type="file" id="importin" accept="application/pdf,.pdf" hidden></div><div class="setup">'+
     '<label>Work type<select id="wt">'+wt+'</select></label>'+
@@ -226,7 +233,7 @@ function drawDoc(){
     '<label>Briefing date (optional)<input type="date" id="bdate" value="'+esc(P.bdate||"")+'"><span class="helptxt">Blank uses the Friday it\'s due.</span></label>'+
     '<label>Campaign starts (live)<input type="date" id="live" value="'+esc(P.live||"")+'"></label>'+
     '<label>Campaign ends<input type="date" id="end" value="'+esc(P.end||"")+'"></label></div>'+
-    '<div class="chips">Includes any of these (they need more lead time): '+CH.map(function(c){ return '<label><input type="checkbox" class="chx" value="'+c[0]+'"'+((P.ch||[]).indexOf(c[0])>=0?" checked":"")+'> '+c[1]+', '+c[2]+' wks</label>'; }).join("")+'</div><div class="dline" id="dline"></div><div class="msg" id="impmsg" role="status"></div></div>';
+    '<div class="chiplab">Includes any of these? They need more lead time.</div><div class="chips">'+CH.map(function(c){ return '<label><input type="checkbox" class="chx" value="'+c[0]+'"'+((P.ch||[]).indexOf(c[0])>=0?" checked":"")+'> '+c[1]+', '+c[2]+' wks</label>'; }).join("")+'</div><div class="dline" id="dline"></div><div class="msg" id="impmsg" role="status"></div></div>';
   var g = "";
   S.forEach(function(s,i){
     if (s[1]!==g){ g=s[1]; h += '<div class="grpH"><b>'+esc(g)+'</b><span>'+({WHY:"why we're doing this",WHO:"who it's for",WHAT:"the messaging strategy",HOW:"what it takes"})[g]+'</span></div>'; }
@@ -253,20 +260,23 @@ function counter(t){
 }
 function drawDates(){
   var r = calc(), t = today(), el = $("dline");
-  if (!r){ el.innerHTML = '<span style="color:var(--mute)">Pick the campaign start date to get your dates.</span>'; return; }
-  var pick = r.rows.filter(function(x){ return ["Brief due, noon","Kickoff","Shoot, week of","Live"].indexOf(x[0])>=0; });
-  el.innerHTML = '<span>'+r.need+' weeks, set by the '+esc(r.by)+'</span>'+pick.map(function(x){ var late = x[1]<t && x[0]!=="Live"; return '<span>'+esc(x[0].replace(", noon","").replace(", week of",""))+' <b class="'+(late?"late":"")+'">'+MO[x[1].getMonth()]+' '+x[1].getDate()+(late?" (passed)":"")+'</b></span>'; }).join("");
+  if (!r){ el.innerHTML = '<p class="dnote">Pick the campaign start date to get your dates.</p>'; return; }
+  var want = [["Brief due, noon","Brief due"],["Kickoff","Kickoff"],["Shoot, week of","Shoot week"],["Live","Live"]];
+  var tiles = want.map(function(w){ var row = r.rows.filter(function(x){ return x[0]===w[0]; })[0]; if (!row) return ""; var late = row[1]<t && w[0]!=="Live";
+    return '<div class="dtile'+(late?" late":"")+'"><span>'+w[1]+'</span><b>'+DW[row[1].getDay()]+' '+MO[row[1].getMonth()]+' '+row[1].getDate()+'</b>'+(late?'<i>passed</i>':'')+'</div>'; }).join("");
+  el.innerHTML = '<p class="dnote">'+r.need+' weeks from kickoff to live, set by the '+esc(r.by)+'. All dates are in the coach.</p><div class="dtiles">'+tiles+'</div>';
 }
 function statusText(gr){
   if (gr.s==="g") return "Passes the checks";
-  if (gr.s==="f") return "Filled in · check it yourself";
+  if (gr.s==="f") return "Filled in";
+  if (gr.s==="p") return "Tick the last check in the coach";
   var pass = gr.items.filter(function(x){return x[0];}).length;
   return "Needs work: "+pass+" of "+gr.items.length+" checks pass";
 }
 function refreshStatus(){
   S.forEach(function(s){
-    var gr = grade(s,D), el = $("st-"+s[0]), sec = $("sec-"+s[0]); if (!el) return;
-    sec.classList.toggle("st-a", gr.s==="a"); sec.classList.toggle("st-g", gr.s==="g"||gr.s==="f");
+    var gr = gw(s), el = $("st-"+s[0]), sec = $("sec-"+s[0]); if (!el) return;
+    sec.classList.toggle("st-a", gr.s==="a"); sec.classList.toggle("st-g", gr.s==="g"||gr.s==="f"); sec.classList.toggle("st-p", gr.s==="p");
     if (!gr.s || gr.s==="o"){ el.className="st"; el.textContent=""; return; }
     el.className = "st st-txt-"+gr.s; el.textContent = statusText(gr);
   });
@@ -293,11 +303,11 @@ function arm(btn, text){ if (btn.dataset.armed) return true; btn.dataset.orig = 
 $("doc").addEventListener("click", function(e){
   var t = e.target, s = t.closest(".sec");
   if (s && !t.closest("button") && +s.dataset.sec!==cur) focusSec(+s.dataset.sec,false);
-  if (t.id==="filltiming"){ var r = calc(); if (!r){ focusSec(-1,true); return; } D["Timeline Milestones"] = r.rows.map(function(x){ return x[0]+": "+mdy(x[1]); }).join("\n"); saveD(); drawDoc(); focusSec(cur,false); }
+  if (t.id==="filltiming"){ var r = calc(); if (!r){ focusSec(-1,true); return; } settle(); pushHist(); D["Timeline Milestones"] = r.rows.map(function(x){ return x[0]+": "+mdy(x[1]); }).join("\n"); saveD(); commit(); drawDoc(); focusSec(cur,false); flash("Dates added. "+MODK+"+Z to undo."); }
   if (t.id==="copydraft") copy(draftText(), "dtoast");
   if (t.id==="dlpdf") downloadPDF();
   if (t.id==="importpdf"){ if (!hasDraft() || arm(t,"This replaces your draft. Click again.")) $("importin").click(); }
-  if (t.id==="cleardraft"){ if (arm(t,"This clears your draft. Download it first if you need it. Click again.")){ D={}; P={}; saveD(); saveP(); cur=-1; drawDoc(); focusSec(-1,true); } }
+  if (t.id==="cleardraft"){ if (arm(t,"This clears your draft. Download it first if you need it. Click again.")){ settle(); pushHist(); D={}; P={}; C={}; saveD(); saveP(); saveC(); cur=-1; commit(); drawDoc(); focusSec(-1,true); flash("Cleared. "+MODK+"+Z to bring it back."); } }
 });
 $("doc").addEventListener("change", function(e){
   if (e.target.id==="importin" && e.target.files[0]){ var f=e.target.files[0]; e.target.value=""; readPDF(f).then(function(v){ loadIntoDraft(v); $("impmsg").textContent = "Loaded "+f.name+"."; }, function(err){ $("impmsg").textContent = pdfMsg(err); }); }
@@ -306,13 +316,14 @@ $("doc").addEventListener("change", function(e){
 });
 $("doc").addEventListener("input", function(e){
   var t = e.target;
-  if (t.id==="pname"){ P.name=t.value; saveP(); drawSide(); return; }
-  if (t.dataset.f){ D[t.dataset.f]=t.value; autosize(t); counter(t); saveD(); refreshStatus(); drawCoach(); }
+  if (t.id==="pname"){ typed(); P.name=t.value; saveP(); drawSide(); return; }
+  if (t.dataset.f){ typed(); D[t.dataset.f]=t.value; autosize(t); counter(t); saveD(); refreshStatus(); drawCoach(); }
 });
 function readSetup(){
+  settle(); pushHist();
   P.wt=$("wt").value; P.live=$("live").value; P.end=$("end").value; P.bdate=$("bdate").value; P.shoot=$("shoot").value;
   P.ch=[].filter.call($("doc").querySelectorAll(".chx"),function(x){return x.checked;}).map(function(x){return x.value;});
-  saveP(); drawDates(); drawSide(); drawCoach();
+  saveP(); commit(); drawDates(); drawSide(); drawCoach();
 }
 /* plain-text version; Check reads it back with the same headings */
 function draftText(){
@@ -341,11 +352,12 @@ function pdfMsg(e){
   return "Couldn't read that PDF. Paste the text instead.";
 }
 function loadIntoDraft(v){
+  settle(); pushHist(); C = {}; saveC();
   D = {};
   S.forEach(function(s){ s[3].forEach(function(f){ if (v[f[0]]) D[f[0]] = v[f[0]]; }); });
   var cd = String(v["Campaign Date"]||"").split(/\s+-\s+|\s+to\s+/);
   P = {name: v["Brief Topic"]||"", bdate: fromMDY(v["Brief Date"]), live: fromMDY(cd[0]), end: fromMDY(cd[1]), wt:"standard", shoot:"yes", ch:[]};
-  saveD(); saveP(); show("write"); cur=-1; drawDoc(); focusSec(-1,false);
+  saveD(); saveP(); show("write"); cur=-1; commit(); drawDoc(); focusSec(-1,false); flash("Brief loaded. "+MODK+"+Z to go back to your draft.");
 }
 function safeName(t){ return (t||"Brief").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"_") || "Brief"; }
 function fillAndSave(buf){
@@ -375,6 +387,36 @@ function downloadPDF(){
   });
 }
 
+
+/* ---------- undo / redo (Cmd+Z, Ctrl+Z; add Shift to redo) ----------
+   Typing is grouped into bursts; bigger actions (copy an example, fill dates, load a PDF, start over) are one step each. */
+var HIST=[], FUT=[], LAST=null, typing=null;
+function snap(){ return JSON.stringify({D:D,P:P,C:C,cur:cur}); }
+function commit(){ LAST = snap(); }
+function pushHist(){ if (LAST===null) commit(); if (HIST[HIST.length-1]!==LAST) HIST.push(LAST); if (HIST.length>200) HIST.shift(); FUT=[]; updUndo(); }
+function settle(){ if (typing){ clearTimeout(typing); typing=null; commit(); } }
+function typed(){ if (!typing) pushHist(); else clearTimeout(typing); typing = setTimeout(function(){ typing=null; commit(); }, 700); }
+function applySnap(str, msg){
+  var o = JSON.parse(str), fid = document.activeElement && document.activeElement.id;
+  D=o.D||{}; P=o.P||{}; C=o.C||{}; saveD(); saveP(); saveC(); LAST = str;
+  drawDoc(); focusSec(cur, false);
+  var el = fid && $(fid); if (el && el.focus){ el.focus({preventScroll:true}); if (el.setSelectionRange && el.value!=null){ var n=el.value.length; el.setSelectionRange(n,n); } }
+  flash(msg); updUndo();
+}
+function undo(){ settle(); if (!HIST.length){ flash("Nothing to undo."); return; } FUT.push(snap()); applySnap(HIST.pop(), "Undone. "+MODK+"+Shift+Z to redo."); }
+function redo(){ settle(); if (!FUT.length){ flash("Nothing to redo."); return; } HIST.push(snap()); applySnap(FUT.pop(), "Redone."); }
+var MODK = /Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent) ? "Cmd" : "Ctrl";
+function updUndo(){ var b=$("undobtn"); if (b){ b.hidden = !HIST.length; b.title = MODK+"+Z"; } }
+var flashT=null;
+function flash(m){ var f=$("flash"); if (!f) return; f.textContent=m; f.classList.add("on"); clearTimeout(flashT); flashT=setTimeout(function(){ f.classList.remove("on"); }, 2600); }
+document.addEventListener("keydown", function(e){
+  if (!(e.metaKey||e.ctrlKey) || document.body.dataset.view!=="write") return;
+  var k = (e.key||"").toLowerCase(), t = e.target;
+  if (t && (t.id==="rq"||t.id==="paste")) return;
+  if (k==="z"){ e.preventDefault(); if (e.shiftKey) redo(); else undo(); }
+  else if (k==="y" && !e.metaKey){ e.preventDefault(); redo(); }
+});
+
 /* ---------- coach ---------- */
 function coachLinks(){ return '<div class="acts"><button class="btn out" data-ai="copilot" type="button">Copy brief and open Copilot</button><button class="btn out" data-ai="gemini" type="button">Copy brief and open Gemini</button></div><p class="msg" id="aitoast" role="status"></p>'; }
 function nextBtn(){ var n = cur===-1 ? 0 : cur+1; if (cur===99) return ""; var label = n>=S.length ? "Finish and download" : S[n][2]; return '<button class="btn out next" data-next="'+(n>=S.length?99:n)+'" type="button">Next: '+esc(label)+'</button>'; }
@@ -396,17 +438,21 @@ function drawCoach(){
     c.innerHTML = h; return;
   }
   if (cur===99){
-    var n = S.filter(function(s){ return !s[8] && done(grade(s,D)); }).length, sent = P.sent||{};
+    var n = S.filter(function(s){ return !s[8] && done(gw(s)); }).length, sent = P.sent||{};
     var items = [["story","The Get / To / By reads as one idea"],["attach","Attachments added: product list, channel or funnel guidance"],["lead","Sent to Jenny and Maureen before creative is briefed"]];
     c.innerHTML = '<div class="card"><p class="eyebrow">Before you send</p><p class="q">'+n+' of '+REQ+' required fields done.</p>'+items.map(function(it){ return '<label class="ckbox"><input type="checkbox" data-sent="'+it[0]+'"'+(sent[it[0]]?" checked":"")+'><span>'+esc(it[1])+'</span></label>'; }).join("")+'</div><div class="card"><p class="eyebrow">Brief Coach</p><p class="small">An AI check in Copilot or Gemini. It reads the brief against the training and gives you the three fixes that matter most.</p>'+coachLinks()+'</div>';
     return;
   }
-  var s = S[cur], gr = grade(s,D), filled = gr.s && gr.s!=="o";
+  var s = S[cur], gr = gw(s), filled = gr.s && gr.s!=="o";
   h = '<div class="card"><p class="eyebrow">'+esc(s[2])+(s[8]?' · optional':'')+'</p><p class="q">'+esc(s[4])+'</p><ul class="ck">';
   s[6].forEach(function(lbl){
     var it = gr.items.filter(function(x){ return x[1]===lbl; })[0];
-    if (!filled) h += '<li><span class="ic o" aria-hidden="true"></span><span>'+esc(lbl)+'</span></li>';
-    else if (!it) h += '<li><span class="ic o" aria-hidden="true"></span><span>'+esc(lbl)+' <span class="self">Check this one yourself</span>'+(lbl==="The motivation causes the tension"?'<span class="why">'+esc(WHY[lbl])+'</span>':'')+'</span></li>';
+    var self = it ? it[2] : (s[6].indexOf(lbl)>=0 && !gr.items.some(function(x){ return x[1]===lbl; }));
+    if (self || (it && it[2])){
+      var key = s[0]+"|"+lbl, on = !!C[key];
+      h += '<li class="selfck"><label class="ckbox"><input type="checkbox" data-conf="'+esc(key)+'"'+(on?" checked":"")+(filled?"":" disabled")+'><span><b>'+esc(lbl)+'</b><span class="why">'+(WHY[lbl]?esc(WHY[lbl])+' ':'')+'Only you can judge this one. Tick it when it\'s true.</span></span></label></li>';
+    }
+    else if (!filled || !it) h += '<li><span class="ic o" aria-hidden="true"></span><span>'+esc(lbl)+'</span></li>';
     else if (it[0]) h += '<li><span class="ic y" aria-hidden="true">&#10003;</span><span><span class="vh">Passes: </span>'+esc(lbl)+'</span></li>';
     else h += '<li><span class="ic n" aria-hidden="true">!</span><span><b><span class="vh">Needs work: </span>'+esc(lbl)+'</b><span class="why">'+esc(WHY[lbl]||"")+'</span></span></li>';
   });
@@ -422,15 +468,15 @@ function drawCoach(){
   var u = $("usestart"); if (u) u.addEventListener("click", function(){
     var has = s[3].some(function(f){ return (D[f[0]]||"").trim(); });
     if (has && !arm(u, "This replaces what you wrote. Click again.")) return;
-    s[3].forEach(function(f){ if (s[5][f[0]]) D[f[0]] = s[5][f[0]]; }); saveD(); drawDoc(); focusSec(cur,true);
+    settle(); pushHist(); s[3].forEach(function(f){ if (s[5][f[0]]) D[f[0]] = s[5][f[0]]; }); saveD(); commit(); drawDoc(); focusSec(cur,true); flash("Example copied in. "+MODK+"+Z to undo.");
   });
 }
 $("coach").addEventListener("click", function(e){
-  var r = e.target.closest("[data-rule]"); if (r) goRule(r.dataset.rule);
+  var r = e.target.closest("[data-rule]"); if (r){ toggleRule(r, r.closest(".card")); return; }
   var nx = e.target.closest("[data-next]"); if (nx) focusSec(+nx.dataset.next, true);
   var ai = e.target.closest("[data-ai]"); if (ai){ copy(coachPrompt(draftText()), "aitoast"); window.open(ai.dataset.ai==="gemini"?GEMINI:COPILOT, "_blank", "noopener"); }
 });
-$("coach").addEventListener("change", function(e){ var k = e.target.dataset.sent; if (k){ P.sent = P.sent||{}; P.sent[k] = e.target.checked; saveP(); } });
+$("coach").addEventListener("change", function(e){ var cf = e.target.dataset.conf; if (cf){ pushHist(); C[cf] = e.target.checked; saveC(); commit(); refreshStatus(); return; } var k = e.target.dataset.sent; if (k){ P.sent = P.sent||{}; P.sent[k] = e.target.checked; saveP(); } });
 function coachPrompt(text){ return "Check this brief against the LPA brief rules and the 2027 template. Give me the three fixes that matter most. Don't rewrite it.\n\n"+text; }
 
 /* ---------- check ---------- */
@@ -496,7 +542,7 @@ function runPDF(file){
   }, function(e){ errCard(pdfMsg(e)); });
 }
 $("result").addEventListener("click", function(e){
-  var r=e.target.closest("[data-rule]"); if (r && r.dataset.rule) goRule(r.dataset.rule);
+  var r=e.target.closest("[data-rule]"); if (r && r.dataset.rule) toggleRule(r, r.closest(".card"));
   if (e.target.id==="sample"){ $("paste").value = SAMPLE; runText(); }
 });
 function copy(t,id){ var o=$(id); function done(m){ if(o) o.textContent=m; } try{ navigator.clipboard.writeText(t).then(function(){ done("Copied."); }, function(){ done("Copy was blocked by the browser."); }); }catch(e){ done("Copy was blocked by the browser."); } }
@@ -509,6 +555,7 @@ $("pdfin").addEventListener("change", function(){ if (this.files[0]) runPDF(this
 ["dragenter","dragover"].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("over"); }); });
 ["dragleave","drop"].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove("over"); }); });
 drop.addEventListener("drop", function(e){ var f = e.dataTransfer.files[0]; if (f) runPDF(f); });
+$("undobtn").addEventListener("click", undo);
 $("checkdraft").addEventListener("click", function(){ show("check"); $("paste").value = draftText(); showResult(D, draftText(), "Your draft in Write"); });
 
 /* ---------- reference ---------- */
@@ -538,6 +585,17 @@ function watchChapters(){
 }
 $("rq").addEventListener("input", function(){ drawRef(this.value); });
 $("rnav").addEventListener("click", function(e){ var b=e.target.closest("[data-go]"); if (b) $(b.dataset.go).scrollIntoView({behavior:"smooth"}); });
+function findRule(id){ var hit=null; CHAPS.forEach(function(c){ c[4].forEach(function(r){ if (r[0]===id) hit=r; }); }); return hit; }
+/* Show a rule in place, under the card that asked for it, so nobody loses their spot. */
+function toggleRule(btn, card){
+  var id = btn.dataset.rule, nextEl = card && card.nextElementSibling;
+  if (nextEl && nextEl.classList.contains("rulecard")){ var same = nextEl.dataset.rule===id; nextEl.remove(); btn.textContent="Read the rule"; if (same) return; }
+  var r = findRule(id); if (!r || !card) return;
+  var d = document.createElement("div"); d.className = "card rulecard"; d.dataset.rule = id;
+  d.innerHTML = '<p class="eyebrow">The rule · '+esc(SRC[r[2]])+'</p><h3 class="rt">'+esc(r[1])+'</h3><div class="body">'+r[3]+'</div><p style="margin:10px 0 0"><button class="link" data-full="'+id+'" type="button">Open in Reference</button></p>';
+  card.after(d); btn.textContent = "Hide the rule";
+  d.querySelector("[data-full]").addEventListener("click", function(){ goRule(id); });
+}
 function goRule(id){ $("rq").value=""; drawRef(""); show("ref"); var el=$(id); if (el){ el.scrollIntoView({block:"center"}); el.classList.add("hl"); setTimeout(function(){ el.classList.remove("hl"); },2500); } }
 
 /* ---------- tabs ---------- */
@@ -550,6 +608,6 @@ Object.keys(T).forEach(function(k){
   $(T[k]).addEventListener("click", function(){ show(k); });
   $(T[k]).addEventListener("keydown", function(e){ var i = ORDER.indexOf(k); if (e.key==="ArrowRight"||e.key==="ArrowLeft"){ var n = ORDER[(i+(e.key==="ArrowRight"?1:2))%3]; show(n); $(T[n]).focus(); e.preventDefault(); } });
 });
-emptyState(); drawRef(""); drawDoc(); focusSec(cur,false);
+emptyState(); drawRef(""); drawDoc(); focusSec(cur,false); commit(); updUndo();
 var h0=(location.hash||"").slice(1); if (T[h0]) show(h0);
 })();

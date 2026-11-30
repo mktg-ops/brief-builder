@@ -137,3 +137,33 @@ body:not([data-view="write"]) #checkdraft,body:not([data-view="write"]) .prog{di
 }
 .subs{align-items:start}
 .subs label{padding-top:5px}
+/* title, dates, undo, rules in the tray */
+.titlelab{display:block;font-size:12px;font-weight:600;color:var(--sub);margin:6px 0 2px}
+.doc .title{border-bottom:1.5px dashed var(--grey)!important;padding-bottom:2px}
+.doc .title:focus{border-bottom-style:solid!important;border-bottom-color:var(--ink)!important}
+.dline{display:block;margin-top:12px}
+.dnote{font-size:13px;color:var(--sub);margin:0 0 8px}
+.dtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.dtile{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.dtile span{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.dtile b{display:block;font-size:15px;font-weight:600;margin-top:2px;white-space:nowrap}
+.dtile i{display:block;font-style:normal;font-size:12px;color:var(--amtext);font-weight:600}
+.dtile.late{border-color:#F3D9A9;background:var(--amberbg)}
+.dtile.late b{color:var(--amtext)}
+.selfck{display:block!important;padding:4px 0!important}
+.selfck .ckbox{padding:4px 0}
+.selfck .why{display:block;font-weight:400;color:var(--sub);font-size:13px;margin-top:2px}
+.sec.on.st-p{border-color:#9CC9AC}
+.rulecard{padding:18px 20px;border-color:var(--ink)}
+.rulecard .rt{font:600 17px/1.3 "Source Serif 4",Georgia,serif;margin:0 0 6px}
+.rulecard .body{font-size:14px}
+.rulecard .body p{margin:8px 0 0}.rulecard .body ul{margin:8px 0 0;padding-left:18px}
+.rulecard .body dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0 0}.rulecard .body dt{font-weight:600}.rulecard .body dd{margin:0}
+.rulecard .pair{grid-template-columns:1fr}
+.result .rulecard,#result .rulecard{margin:-4px 0 10px}
+#undobtn{padding:7px 12px}
+.flash{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30}
+.flash.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:760px){.dtiles{grid-template-columns:1fr 1fr}}
+.chiplab{font-size:12px;font-weight:500;color:var(--sub);margin-top:12px}
+.chips{margin-top:2px}
