@@ -4,6 +4,13 @@ Creative brief training guide for H-E-B Marketing: the rules, tools and examples
 
 Site: https://mktg-ops.github.io/brief-builder/
 
+## Where it lives
+
+- The site: https://brief.mktgops.co, hosted on Netlify (site `heb-brief-builder`, in Steven's Netlify team). DNS is a CNAME in Cloudflare pointing `brief` at `heb-brief-builder.netlify.app`.
+- This GitHub repo is the master copy. GitHub Pages is off.
+- To publish a change: on the Mac, in `~/Desktop/Desktop/Brief Builder/brief-builder`, run `./deploy.sh`. It pulls, rebuilds `index.html` and deploys.
+- Feedback lives at `/feedback/`. Notes, votes and screenshots are saved by `netlify/functions/api.mjs` in Netlify Blobs. To reply to notes or change their status, open `/feedback/?admin` and paste the admin key from `.admin-key.txt` in the Mac folder (it's not in this repo).
+
 ## How it works
 
 - `index.html` is the whole site: one self-contained file (HTML, CSS and the tools).
