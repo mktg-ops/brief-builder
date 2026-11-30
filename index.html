@@ -267,7 +267,7 @@ function calc(){
   var need = w[2], by = w[1]+" work type";
   (P.ch||[]).forEach(function(c){ var o = CH.filter(function(x){return x[0]===c;})[0]; if (o && o[2]>need){ need=o[2]; by=o[1]+" minimum"; } });
   var kick = workday(thu(add(live,-7*need))), brief = workday(add(thu(add(live,-7*need)),-6));
-  var rows = [["Brief due, noon", brief, "Send to Jenny, Maureen and Andrea"],["Kickoff", kick, ""]];
+  var rows = [["Brief due, noon", brief, "Send to Jenny and Maureen"],["Kickoff", kick, ""]];
   var shoot = null;
   if (w[4] && P.shoot !== "none") {
     shoot = mon(add(live,-7*w[4]));
@@ -343,9 +343,9 @@ var S = [
   null,
   ["Lists the critical milestones with dates"],"Use \"Fill from my dates\" to pull them from Setup.",false,"r-types","The PM team. Tell them the work type."],
  ["raci","HOW","RACI",[["Responsible","Responsible","Project leader, typically an MSM"],["Accountable","Accountable","Final approver, typically an MSM director"],["Consulted","Consulted","Input before decisions"],["Informed","Informed","Status updates, not approvers"]],
-  "Note the creative brief stakeholders. Ahead of briefing the creative team, provide the brief to Jenny, Maureen and Andrea.",
-  {"Responsible":"Meal Simple MSM","Accountable":"MSM director","Consulted":"Jenny, Maureen, Andrea. Media lead.","Informed":"Creative directors. Value and Seasonal campaign owners."},
-  ["Responsible is named","Exactly one accountable","Jenny, Maureen and Andrea are consulted","Media context owners are informed"],"",false,"r-raci",""],
+  "Note the creative brief stakeholders. Ahead of briefing the creative team, provide the brief to Jenny and Maureen.",
+  {"Responsible":"Meal Simple MSM","Accountable":"MSM director","Consulted":"Jenny, Maureen. Media lead.","Informed":"Creative directors. Value and Seasonal campaign owners."},
+  ["Responsible is named","Exactly one accountable","Jenny and Maureen are consulted","Media context owners are informed"],"",false,"r-raci",""],
  ["partners","HOW","External partners",[["Partners","","Partners outside MKTG helping with the campaign"]],
   "List partners outside the MKTG team that will assist with the campaign.",
   {"Partners":"CTV production partner. Recipe partner for spring meals."},
@@ -418,7 +418,7 @@ function grade(sec, v){
       r.push([!!vals[0],"Responsible is named"]);
       r.push([!!vals[1] && !/,|\band\b|&|\//i.test(vals[1]),"Exactly one accountable"]);
       var c = vals[2].toLowerCase();
-      r.push([c.indexOf("jenny")>=0 && c.indexOf("maureen")>=0 && c.indexOf("andrea")>=0,"Jenny, Maureen and Andrea are consulted"]); break;
+      r.push([c.indexOf("jenny")>=0 && c.indexOf("maureen")>=0,"Jenny and Maureen are consulted"]); break;
   }
   return {s: r.some(function(x){ return !x[0]; }) ? "a" : "g", items:r};
 }
@@ -446,7 +446,7 @@ var WHY = {
  "Lists the critical milestones with dates":"Add dates. \"Fill from my dates\" does it from Setup.",
  "Responsible is named":"Name the project leader, typically the MSM.",
  "Exactly one accountable":"One person is accountable for the decision, typically the MSM director.",
- "Jenny, Maureen and Andrea are consulted":"The template asks for the brief to go to Jenny, Maureen and Andrea before creative is briefed."
+ "Jenny and Maureen are consulted":"The template asks for the brief to go to Jenny and Maureen before creative is briefed."
 };
 var FIX = {
  behavior:"Say what the shopper should believe or do differently, in their words. Leave the sales number for Objectives.",
@@ -462,7 +462,7 @@ var FIX = {
  considerations:"Flag anything that changes the shoot.",
  deliverables:"List every output you need.",
  timing:"Add the critical milestones with dates.",
- raci:"Name one responsible, exactly one accountable, and consult Jenny, Maureen and Andrea.",
+ raci:"Name one responsible, exactly one accountable, and consult Jenny and Maureen.",
  partners:"List partners outside MKTG."
 };
 var PRIORITY = ["objectives","insight","behavior","target","benefit","raci","context","media","timing","deliverables","background","mandatories","rtb","considerations","partners"];
@@ -532,7 +532,7 @@ function drawDoc(){
   });
   h += '<div class="story sec" data-sec="99" id="sec-story"><p class="eyebrow">All done? Does it tell a concise story?</p><p style="margin:0 0 10px;font-size:14px;color:#D9D4CB">Read back from your target, desired behavior and benefit. If it doesn\'t read as one story, one of those three needs work.</p><div id="storybox"></div>'+
     '<div class="acts" style="margin-top:16px"><button class="btn primary" id="dlpdf" type="button">Download the filled brief</button><button class="btn out" id="copydraft" type="button">Copy as text</button><span class="toast" id="dtoast" style="color:#9CE0B4"></span><input type="file" id="tplin" accept="application/pdf,.pdf" hidden></div>'+
-    '<p class="note" style="color:#9C968C">The download is Andrea\'s 2027 template with your text in its fields. Add attachments before you send. <button class="link" id="cleardraft" type="button" style="color:#9C968C">Start over</button></p></div>';
+    '<p class="note" style="color:#9C968C">The download is the 2027 template with your text in its fields. Add attachments before you send. <button class="link" id="cleardraft" type="button" style="color:#9C968C">Start over</button></p></div>';
   $("doc").innerHTML = h;
   [].forEach.call($("doc").querySelectorAll("textarea"), autosize);
   drawDates(); refreshStatus();
@@ -627,7 +627,7 @@ function fillAndSave(buf){
 var DL = null; if (window.claude && window.claude.use) window.claude.use("downloads").then(function(d){ DL = d; }, function(){});
 function downloadPDF(){
   fetch("template-2027.pdf").then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(fillAndSave).catch(function(){
-    $("dtoast").textContent = "Choose the blank 2027 template from Andrea to fill."; $("tplin").click();
+    $("dtoast").textContent = "Choose the blank 2027 template to fill."; $("tplin").click();
   });
 }
 
@@ -648,7 +648,7 @@ function drawCoach(){
   }
   if (cur===99){
     var n = S.filter(function(s){ return !s[8] && grade(s,D).s==="g"; }).length;
-    c.innerHTML = '<div class="card"><p class="eyebrow">Before you send</p><p class="q">'+n+' of '+REQ+' required fields are strong.</p><ul class="ck"><li><span class="ic o"></span><span>The story reads as one idea</span></li><li><span class="ic o"></span><span>Attachments added: product list, channel or funnel guidance</span></li><li><span class="ic o"></span><span>Sent to Jenny, Maureen and Andrea before creative is briefed</span></li></ul></div><div class="card"><p class="eyebrow">Deeper check</p><p class="small">Brief Coach reads it against the training and gives you the three fixes that matter most.</p><div class="acts"><a class="btn out" href="'+COPILOT+'" target="_blank" rel="noopener">Open in Copilot</a><a class="btn out" href="'+GEMINI+'" target="_blank" rel="noopener">Gemini</a></div></div>';
+    c.innerHTML = '<div class="card"><p class="eyebrow">Before you send</p><p class="q">'+n+' of '+REQ+' required fields are strong.</p><ul class="ck"><li><span class="ic o"></span><span>The story reads as one idea</span></li><li><span class="ic o"></span><span>Attachments added: product list, channel or funnel guidance</span></li><li><span class="ic o"></span><span>Sent to Jenny and Maureen before creative is briefed</span></li></ul></div><div class="card"><p class="eyebrow">Deeper check</p><p class="small">Brief Coach reads it against the training and gives you the three fixes that matter most.</p><div class="acts"><a class="btn out" href="'+COPILOT+'" target="_blank" rel="noopener">Open in Copilot</a><a class="btn out" href="'+GEMINI+'" target="_blank" rel="noopener">Gemini</a></div></div>';
     return;
   }
   var s = S[cur], gr = grade(s,D), filled = gr.s && gr.s!=="o";
@@ -780,7 +780,7 @@ var CHAPS = [
   ["r-types","Work types",L,"<dl><dt>Marquee</dt><dd>24 weeks</dd><dt>Extended, with TV</dt><dd>20 weeks</dd><dt>Standard</dt><dd>13 weeks</dd><dt>Express</dt><dd>11 weeks</dd><dt>Revision</dt><dd>7 weeks</dd><dt>Exact pickup</dt><dd>1 to 5 weeks</dd></dl>"],
   ["r-min","Channel minimums",HB,"<dl><dt>TV</dt><dd>20 weeks</dd><dt>Signage prototype</dt><dd>18 weeks</dd><dt>OOH</dt><dd>13 weeks</dd></dl><p>The longer one wins.</p>"],
   ["r-studio","The studio line",PR,"<ul><li>Kitchen booked 7 to 9 weeks before the shoot. Add 4 for location or casting.</li><li>Crew 4 weeks before. Pre-pro 2 weeks before.</li><li>Hold at kickoff, size it at concept review, confirm or release at approval.</li></ul><p>Put the Plan B in Executional considerations.</p>"],
-  ["r-raci","RACI",TP,"<dl><dt>Responsible</dt><dd>Project leader, typically an MSM. More than one allowed.</dd><dt>Accountable</dt><dd>Final approver, typically an MSM director. Exactly one per decision.</dd><dt>Consulted</dt><dd>Input before decisions. Jenny, Maureen and Andrea get the brief before creative is briefed.</dd><dt>Informed</dt><dd>Status updates, not a default approver.</dd></dl>"],
+  ["r-raci","RACI",TP,"<dl><dt>Responsible</dt><dd>Project leader, typically an MSM. More than one allowed.</dd><dt>Accountable</dt><dd>Final approver, typically an MSM director. Exactly one per decision.</dd><dt>Consulted</dt><dd>Input before decisions. Jenny and Maureen get the brief before creative is briefed.</dd><dt>Informed</dt><dd>Status updates, not a default approver.</dd></dl>"],
   ["r-slip","Levers when it slips",PR,"<ul><li><b>Scope down:</b> fewer items, one hero.</li><li><b>Pay:</b> overtime or outside crew.</li><li><b>Trade:</b> something else moves.</li><li><b>Flight it:</b> launch with what exists.</li><li><b>Move the date.</b></li></ul>"]
  ]],
  ["c6","Feedback","Separate the idea from the execution. Check the work against the brief.","Say what needs to change, not how.",[

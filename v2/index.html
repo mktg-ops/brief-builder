@@ -256,7 +256,7 @@ var STAGES = [
 /* Each cell: job, bring[], do[] (max 3), done, avoid. null = nothing for this role. */
 var C = {
  write:{
-  msm:{job:"Write a brief someone could pick up and run with, without calling you.",bring:["The business goal and any numbers","Product, offer and live date","Anything already decided"],do:["Fill it out one field at a time in <a data-go='write'>Write the brief</a>.","Work the desired behavior and the insight with the strategist.","Send it to Jenny, Maureen and Andrea by Friday at noon, and tell the PM team the work type."],done:"Every ready check passes and there are no TBDs.",avoid:"Listing every goal. Pick one primary objective."},
+  msm:{job:"Write a brief someone could pick up and run with, without calling you.",bring:["The business goal and any numbers","Product, offer and live date","Anything already decided"],do:["Fill it out one field at a time in <a data-go='write'>Write the brief</a>.","Work the desired behavior and the insight with the strategist.","Send it to Jenny and Maureen by Friday at noon, and tell the PM team the work type."],done:"Every ready check passes and there are no TBDs.",avoid:"Listing every goal. Pick one primary objective."},
   strat:{job:"Help the MSM get the desired behavior and the insight right.",bring:["Shopper research or data you have","Past briefs on the same topic"],do:["Read the desired behavior. Is it a change in belief, or a sales goal?","Push the insight until the motivation causes the tension.","Flag anything creative couldn't act on."],done:"You'd be comfortable briefing creative from it yourself.",avoid:"Rewriting the brief for them. Ask questions instead."},
   creative:null,
   cd:{job:"Review the brief before kickoff, between Friday noon and Thursday.",bring:["The brief"],do:["Write its Get / To / By yourself. If you can't, send back the field that blocks it.","Check the level of the ask: platform, activation or execution.","Check the timeline fits the work type."],done:"You can say the brief back in three lines.",avoid:"Taking a brief with TBDs to save time. It costs more later."},
@@ -437,7 +437,7 @@ function calc(){
   var w = WT.filter(function(x){return x[0]===(D.wt||"standard");})[0];
   var need = w[2], by = w[1]+" work type";
   (D.ch||[]).forEach(function(c){ var o = CH.filter(function(x){return x[0]===c;})[0]; if (o && o[2]>need){ need=o[2]; by=o[1]+" minimum"; } });
-  var kick = thu(add(live,-7*need)), brief = add(kick,-6), rows = [["Brief to Jenny, Maureen, Andrea", brief, ""],["Kickoff", kick, ""]];
+  var kick = thu(add(live,-7*need)), brief = add(kick,-6), rows = [["Brief to Jenny, Maureen", brief, ""],["Kickoff", kick, ""]];
   var shoot = null;
   if (w[4] && D.shoot !== "none") {
     shoot = mon(add(live,-7*w[4]));
@@ -503,7 +503,7 @@ function briefText(){
 function renderFinish(){
   var n = F.filter(function(_,i){ return isDone(i); }).length, all = n===F.length;
   var miss = F.map(function(f,i){ return isDone(i)?"":'<button type="button" data-i="'+i+'">'+esc(f[2])+'</button>'; }).join("");
-  $("fpanel").innerHTML = '<div class="done-panel"><p class="step">Ready to send</p><h2>'+(all?"Ready to send Friday at noon.":(F.length-n)+" fields to go.")+'</h2><p class="what">'+(all?"Check it with Brief Coach (in Reference), copy it into the 2027 brief template, and send it to Jenny, Maureen and Andrea. Tell the PM team the work type.":"A field counts as done when it's filled in and its checks are ticked.")+'</p>'+
+  $("fpanel").innerHTML = '<div class="done-panel"><p class="step">Ready to send</p><h2>'+(all?"Ready to send Friday at noon.":(F.length-n)+" fields to go.")+'</h2><p class="what">'+(all?"Check it with Brief Coach (in Reference), copy it into the 2027 brief template, and send it to Jenny and Maureen. Tell the PM team the work type.":"A field counts as done when it's filled in and its checks are ticked.")+'</p>'+
     '<div class="meter"><i style="width:'+(n/F.length*100)+'%"></i></div><p class="who">'+n+' of '+F.length+' fields done</p>'+(miss?'<div class="missing">'+miss+'</div>':'')+
     '<div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn red" type="button" id="copyBrief">Copy the brief</button><button class="btn ghost" type="button" id="clearBrief">Start a new brief</button><span class="toast" id="toast" role="status"></span></div>'+
     '<div class="out" id="outText"></div></div>';
@@ -524,7 +524,7 @@ $("fpanel").addEventListener("click", function(e){ var b = e.target.closest(".mi
 /* ---------------- Reference ---------------- */
 var REF = [
  ["Brief Coach","<p>An AI coach that knows this training. Paste your draft and it tells you the three fixes that matter most. It won't write the brief for you.</p><p style='margin-top:12px;display:flex;gap:8px;flex-wrap:wrap'><a class='btn' href='https://m365.cloud.microsoft/chat/?titleId=T_7ce09a41-97bb-7c67-d3f8-12c1f6e7a83c' target='_blank' rel='noopener'>Open in Copilot</a><a class='btn ghost' href='https://vertexaisearch.cloud.google.com/us/home/cid/ebeafb7e-ccd4-43fc-89d3-b08fbe970a20/r/agent/10616432050490371605/session/-' target='_blank' rel='noopener'>Open in Gemini</a></p>"],
- ["The weekly rhythm","<p>Briefs go out Friday at noon to Jenny, Maureen and Andrea. Kickoff is the following Thursday. There's no separate discovery meeting.</p>"],
+ ["The weekly rhythm","<p>Briefs go out Friday at noon to Jenny and Maureen. Kickoff is the following Thursday. There's no separate discovery meeting.</p>"],
  ["Work types","<dl><dt>Marquee</dt><dd>24 weeks</dd><dt>Extended</dt><dd>20 weeks, with TV</dd><dt>Standard</dt><dd>13 weeks</dd><dt>Express</dt><dd>11 weeks</dd><dt>Revision</dt><dd>7 weeks, no new shoot</dd><dt>Exact pickup</dt><dd>1 to 5 weeks</dd></dl><p style='margin-top:10px'>Some channels need longer: TV 20 weeks, signage prototype 18, OOH 13. The longest one sets the clock.</p>"],
  ["Objectives","<ul><li><b>Business:</b> the result. Sales, share, growth.</li><li><b>Marketing:</b> the lever. Trial, repeat, frequency, awareness.</li><li><b>Perception:</b> what people think. Moves in 6 to 12 months.</li></ul><p style='margin-top:10px'>Every objective gets a number and a date.</p>"],
  ["The insight formula","<ul><li><b>Truth:</b> what they believe, want or feel.</li><li><b>Motivation:</b> why it matters to them.</li><li><b>Tension:</b> what gets in the way. Usually a \"but.\"</li></ul><p style='margin-top:10px'>The strongest ones: take away the motivation and the problem goes away too.</p>"],
