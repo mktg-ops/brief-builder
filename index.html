@@ -5,416 +5,322 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brief Builder | H-E-B</title>
-<meta name="description" content="What to do when it's your turn on a creative brief, and a guided way to write one.">
+<meta name="description" content="Get your dates, write the brief with a coach beside you, and check it before Friday.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#E1251B">
+<meta name="theme-color" content="#C8102E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="H-E-B">
 <meta property="og:title" content="Brief Builder">
-<meta property="og:description" content="What to do when it's your turn on a creative brief, and a guided way to write one.">
+<meta property="og:description" content="Get your dates, write the brief with a coach beside you, and check it before Friday.">
 <meta property="og:url" content="https://brief.mktgops.co/">
 <meta property="og:image" content="https://brief.mktgops.co/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Brief Builder, on H-E-B red">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://brief.mktgops.co/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
-/* Layout: top bar with three modes. "My turn" = role + stage picker, a process strip, one card. "Write the brief" = one field at a time. "Reference" = quiet lookup. */
-:root{
-  --red:#E1251B; --red-dk:#B81D14; --ink:#1D1D1D; --ink-2:#4A4844; --ink-3:#77746E;
-  --paper:#FFFFFF; --ground:#F5F4F1; --line:#E4E2DD; --tint:#FBEAE8; --ok:#1F7A45; --ok-soft:#E5F4E4;
-  --font:"Gotham","Gotham SSm","Montserrat","Helvetica Neue",Helvetica,Arial,sans-serif;
-  color-scheme:light;
-}
+:root{--ink:#1C1B19;--sub:#5F5B55;--mute:#8A857D;--line:#E4E0D9;--bg:#FAF8F5;--card:#fff;--red:#C8102E;--green:#1F7A45;--amber:#B76E00;--grey:#B9B5AE;--amberbg:#FFF8EC;--greenbg:#EEF6F0;--redbg:#FCEFEF}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--ground);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55}
-button,select,input,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:4px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-h1,h2,h3{margin:0;text-wrap:balance;font-weight:500;letter-spacing:-.015em}
-p{margin:0}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-
-/* Top bar */
-.top{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
-.top .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px;font-weight:500;font-size:15px;margin-right:auto}
-.brand img{height:24px;width:auto;display:block}
-.tabs{display:flex;gap:4px}
-.tabs button{border:0;background:transparent;padding:9px 14px;border-radius:999px;font-size:14px;font-weight:500;color:var(--ink-2);cursor:pointer}
-.tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
-.tabs button:hover{color:var(--ink)}
-.tabs button[aria-selected="true"]:hover{color:#fff}
-.view{display:none;padding:36px 0 80px}
-.view.on{display:block}
-
-/* My turn: picker */
-.ask{font-size:clamp(26px,4.2vw,48px);font-weight:300;line-height:1.2;letter-spacing:-.02em;max-width:22ch}
-.ask select{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--red);font-weight:400;border-bottom:2px solid var(--red);padding:0 4px 0 0;cursor:pointer;border-radius:0;font-size:inherit;letter-spacing:inherit;max-width:100%}
-.ask select:focus-visible{outline:none;background:var(--tint)}
-.hint{color:var(--ink-3);font-size:14px;margin-top:14px}
-
-/* Process strip */
-.strip{margin:30px 0 26px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.stage{border:0;background:var(--paper);border-radius:10px;padding:12px 12px 14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;box-shadow:inset 0 0 0 1px var(--line);min-height:92px}
-.stage .n{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
-.stage .t{font-size:14px;font-weight:500;line-height:1.25}
-.stage .you{margin-top:auto;font-size:12px;font-weight:500}
-.stage .you.on{color:var(--red)}
-.stage .you.off{color:var(--ink-3);font-weight:400}
-.stage[aria-current="step"]{background:var(--ink);color:#fff;box-shadow:none}
-.stage[aria-current="step"] .n,.stage[aria-current="step"] .you.off{color:rgba(255,255,255,.65)}
-.stage[aria-current="step"] .you.on{color:#ff8a82}
-.stage:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
-.stage[aria-current="step"]:hover{box-shadow:none}
-
-/* Card */
-.card{background:var(--paper);border-radius:16px;box-shadow:0 0 0 1px var(--line);overflow:hidden}
-.card-head{padding:28px 32px 24px;border-bottom:1px solid var(--line);display:grid;gap:8px}
-.card-head .crumb{font-size:13px;color:var(--ink-3);font-weight:500}
-.card-head .crumb b{color:var(--red);font-weight:500}
-.card-head h2{font-size:clamp(24px,2.6vw,32px);line-height:1.2;max-width:30ch}
-.card-head .when{font-size:15px;color:var(--ink-2)}
-.cols{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:0}
-.col{padding:24px 32px 28px;border-right:1px solid var(--line)}
-.col:last-child{border-right:0}
-.col h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:12px}
-.col ul,.col ol{margin:0;padding-left:20px}
-.col li{margin:0 0 10px;font-size:15px;line-height:1.45}
-.col ol li::marker{color:var(--red);font-weight:600}
-.col p{font-size:15px;line-height:1.45}
-.avoid{display:flex;gap:12px;align-items:flex-start;padding:18px 32px;background:var(--tint);font-size:15px;line-height:1.45}
-.avoid b{color:var(--red-dk);font-weight:600;white-space:nowrap}
-.card-foot{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;padding:18px 32px;border-top:1px solid var(--line)}
-.room{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--ink-3)}
-.room button{border:0;background:var(--ground);border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer;color:var(--ink-2)}
-.room button:hover{background:var(--line)}
-.btn{border:0;border-radius:999px;padding:10px 18px;background:var(--ink);color:#fff;font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;display:inline-block}
-.btn:hover{background:#000}
-.btn.red{background:var(--red)}.btn.red:hover{background:var(--red-dk)}
-.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.btn.ghost:hover{background:var(--ground)}
-.btn:disabled{opacity:.35;cursor:default}
-.idle{padding:36px 32px;display:grid;gap:14px}
-.idle h2{font-size:26px}
-.idle p{color:var(--ink-2);max-width:60ch}
-.link{background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px;cursor:pointer;font-weight:500}
-.inline-link{color:inherit;font-weight:500;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px;cursor:pointer;background:none;border:0;padding:0;font-size:inherit}
-
-/* Write mode */
-.writer{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start}
-.flist{background:var(--paper);border-radius:14px;box-shadow:0 0 0 1px var(--line);padding:10px;position:sticky;top:84px;max-height:calc(100vh - 110px);overflow:auto}
-.flist .grp{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:600;padding:12px 10px 4px}
-.flist button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;padding:8px 10px;border-radius:8px;text-align:left;font-size:14px;cursor:pointer;color:var(--ink-2)}
-.flist button:hover{background:var(--ground)}
-.flist button[aria-current="true"]{background:var(--ink);color:#fff}
-.flist .st{flex:none;width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink-3)}
-.flist .st.done{background:var(--ok);box-shadow:none}
-.flist button[aria-current="true"] .st{box-shadow:inset 0 0 0 1.5px #fff}
-.flist button[aria-current="true"] .st.done{background:#6fcf97;box-shadow:none}
-.fpanel{background:var(--paper);border-radius:16px;box-shadow:0 0 0 1px var(--line);padding:32px}
-.fpanel .step{font-size:13px;color:var(--ink-3);font-weight:500;font-variant-numeric:tabular-nums}
-.fpanel h2{font-size:30px;margin:6px 0 10px}
-.fpanel .what{font-size:18px;line-height:1.45;max-width:58ch;margin-bottom:22px}
-.fpanel textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:16px;line-height:1.5;background:var(--ground);resize:vertical}
-.fpanel textarea:focus{outline:none;border-color:var(--ink);background:var(--paper)}
-.ex{margin:18px 0 0;padding:16px 18px;border-radius:12px;background:var(--ground);font-size:15px;line-height:1.5}
-.ex b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:6px}
-.ex .use{margin-top:10px}
-.chk{margin:18px 0 0;display:grid;gap:8px}
-.chk label{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer;line-height:1.4}
-.chk input{accent-color:var(--ok);width:18px;height:18px;margin-top:1px;flex:none}
-.chk .lab{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
-.who{margin-top:16px;font-size:14px;color:var(--ink-2)}
-.who b{font-weight:600}
-.nav{display:flex;justify-content:space-between;gap:10px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
-.dates{margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.dates label{font-size:13px;font-weight:500;display:grid;gap:6px}
-.dates select,.dates input{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--ground);font-size:15px}
-.dateout{margin-top:14px;display:grid;gap:0;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
-.dateout div{display:grid;grid-template-columns:170px 1fr;gap:12px;padding:10px 14px;border-top:1px solid var(--line);font-size:14px;font-variant-numeric:tabular-nums}
-.dateout div:first-child{border-top:0}
-.dateout .late{color:var(--red);font-weight:500}
-.dateout .studio span:first-child::after{content:" (studio)";color:var(--red);font-size:12px}
-.flag{margin-top:10px;font-size:14px;color:var(--red-dk);background:var(--tint);border-radius:10px;padding:10px 14px}
-.done-panel h2{margin-bottom:8px}
-.meter{height:8px;background:var(--ground);border-radius:4px;overflow:hidden;margin:18px 0 8px}
-.meter i{display:block;height:100%;background:var(--ok);width:0}
-.out{white-space:pre-wrap;background:var(--ground);border-radius:12px;padding:18px;font-size:14px;line-height:1.5;max-height:420px;overflow:auto;margin-top:16px}
-.toast{font-size:14px;color:var(--ok);margin-left:12px}
-.missing{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
-.missing button{border:0;background:var(--tint);color:var(--red-dk);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
-
-/* Reference */
-.ref{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
-.rcard{background:var(--paper);border-radius:14px;box-shadow:0 0 0 1px var(--line);padding:22px 24px}
-.rcard h3{font-size:18px;margin-bottom:10px}
-.rcard p,.rcard li{font-size:15px;line-height:1.5;color:var(--ink-2)}
-.rcard ul{margin:0;padding-left:18px}
-.rcard dl{margin:0;display:grid;grid-template-columns:110px 1fr;gap:8px 12px;font-size:14px}
-.rcard dt{font-weight:600;color:var(--ink)}
-.rcard dd{margin:0;color:var(--ink-2)}
-.ref-intro{margin-bottom:22px;max-width:62ch;color:var(--ink-2)}
-
-@media (max-width:980px){
-  .strip{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .cols{grid-template-columns:1fr}
-  .col{border-right:0;border-bottom:1px solid var(--line)}
-  .col:last-child{border-bottom:0}
-  .writer{grid-template-columns:1fr}
-  .flist{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:4px}
-  .flist .grp{display:none}
-  .flist button{width:auto}
-  .dates{grid-template-columns:1fr}
-}
-@media (max-width:560px){
-  .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .card-head,.col,.avoid,.card-foot,.fpanel{padding-left:20px;padding-right:20px}
-  .dateout div{grid-template-columns:1fr}
-  .tabs button{padding:8px 10px}
-}
+body{font:15px/1.5 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.serif{font-family:"Source Serif 4",Georgia,serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:22px;padding:0 24px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;white-space:nowrap}
+.logo span.pill{background:var(--red);border-radius:6px;padding:4px 7px;display:flex}
+.logo img{height:14px;display:block}
+nav{display:flex;gap:4px;height:100%}
+nav button{border:0;background:none;padding:0 14px;cursor:pointer;color:var(--sub);font-weight:500;border-bottom:2px solid transparent;height:100%}
+nav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+nav .n{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1px solid currentColor;font-size:11px;margin-right:7px}
+.spacer{flex:1}
+.hint{color:var(--mute);font-size:13px}
+main{max-width:1240px;margin:0 auto;padding:28px 24px 80px}
+.view{display:none}.view.on{display:block}
+h1{font:600 28px/1.2 "Source Serif 4",Georgia,serif;margin:0 0 6px}
+h2{font:600 20px/1.25 "Source Serif 4",Georgia,serif;margin:0 0 6px}
+h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--sub);margin:0 0 10px}
+.lede{color:var(--sub);margin:0 0 22px;max-width:640px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 26px}
+.flow div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--card)}
+.flow b{display:block;font-size:14px}
+.flow span{color:var(--sub);font-size:13px}
+.flow .here{border-color:var(--ink)}
+label.f{display:block;font-size:13px;font-weight:500;color:var(--sub);margin-bottom:12px}
+label.f input,label.f select{display:block;width:100%;margin-top:5px;padding:9px 10px;border:1px solid var(--line);border-radius:7px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:4px 0 0}
+.chips label{display:flex;gap:6px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:7px;padding:9px 14px;cursor:pointer;font-weight:500;text-decoration:none;font-size:14px}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.link{border:0;background:none;padding:0;text-decoration:underline;cursor:pointer;color:var(--sub);font-size:13px}
+.dates{margin:0;padding:0;list-style:none}
+.dates li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.dates li:last-child{border-bottom:0}
+.dates li b{font-weight:600}
+.dates .late{color:var(--red)}
+.tag{font-size:11px;font-weight:600;color:var(--sub);border:1px solid var(--line);border-radius:4px;padding:1px 5px;margin-left:6px}
+.flag{background:var(--redbg);border-radius:7px;padding:10px 12px;font-size:14px;margin:10px 0 0}
+.people{margin:0;padding:0;list-style:none}
+.people li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.people li:last-child{border-bottom:0}
+.people b{display:block}
+.empty{color:var(--mute);font-size:14px}
+/* coach */
+.coach{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;margin-top:30px}
+.flist{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;align-self:start;position:sticky;top:76px}
+.flist .g{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding:10px 10px 4px}
+.flist button{display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:0;background:none;padding:7px 10px;border-radius:6px;cursor:pointer;font-size:14px}
+.flist button[aria-current="true"]{background:#F1EEE9;font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--grey);flex:none}
+.dot.g{background:var(--green)}.dot.a{background:var(--amber)}.dot.r{background:var(--red)}
+.ex{font-family:"Source Serif 4",Georgia,serif;background:var(--bg);border-left:3px solid var(--ink);padding:12px 14px;border-radius:0 7px 7px 0;white-space:pre-line;font-size:15px;margin:10px 0}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:14px}
+.checks .dot{margin-top:6px}
+textarea{width:100%;border:1px solid var(--line);border-radius:7px;padding:10px 12px;background:#fff;resize:vertical}
+textarea.serif{font-size:15px}
+.tip{font-size:14px;color:var(--sub);margin:12px 0 0}
+/* check */
+.score{display:flex;gap:18px;align-items:center}
+.ring{width:84px;height:84px;flex:none}
+.verdict{font-weight:600;font-size:17px}
+.fix{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff;margin-bottom:10px}
+.fix .k{font-size:12px;color:var(--mute);font-weight:600}
+.fix p{margin:4px 0 0;font-size:14px}
+.gtb{font-family:"Source Serif 4",Georgia,serif;font-size:16px;margin:0}
+.gtb div{padding:6px 0;border-bottom:1px solid var(--line)}
+.gtb div:last-child{border-bottom:0}
+.gtb b{font-family:"Instrument Sans",sans-serif;font-size:12px;color:var(--mute);display:inline-block;width:34px}
+.gtb .gap{color:var(--amber);font-style:italic}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
+.fgrid button{display:flex;gap:9px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:7px;padding:8px 10px;cursor:pointer;font-size:14px}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.toast{font-size:13px;color:var(--green);margin-left:8px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--sub);margin:8px 0 0;flex-wrap:wrap}
+.legend span{display:flex;gap:5px;align-items:center}
+/* reference */
+.refgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.refgrid .card p,.refgrid .card li,.refgrid .card dd{font-size:14px}
+.refgrid ul{margin:0;padding-left:18px}
+.refgrid dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+.refgrid dt{font-weight:600}.refgrid dd{margin:0}
+.refgrid .card p{margin:0 0 8px}
+.refgrid .card.hl{outline:2px solid var(--ink)}
+footer{max-width:1240px;margin:0 auto;padding:0 24px 40px;color:var(--mute);font-size:13px}
+@media (max-width:900px){.grid2,.coach{grid-template-columns:1fr}.flist{position:static}.flow{grid-template-columns:1fr 1fr}.hint{display:none}nav button{padding:0 9px}.bar{gap:10px;padding:0 14px}.logo .t{display:none}}
 </style>
 </head>
 <body>
-
-<header class="top">
-  <div class="wrap">
-    <div class="brand"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iNTM2LjI3MyIgaGVpZ2h0PSIxODYuMjQyIiB2aWV3Qm94PSIwIDAgNTM2LjI3MyAxODYuMjQyIj4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcC0wIj4KPHBhdGggY2xpcC1ydWxlPSJub256ZXJvIiBkPSJNIDAuNzI2NTYyIDAgTCA1MzQuODI0MjE5IDAgTCA1MzQuODI0MjE5IDE4NS40ODgyODEgTCAwLjcyNjU2MiAxODUuNDg4MjgxIFogTSAwLjcyNjU2MiAwICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMSI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSA1MTMgMTY0IEwgNTM0LjgyNDIxOSAxNjQgTCA1MzQuODI0MjE5IDE4NS40ODgyODEgTCA1MTMgMTg1LjQ4ODI4MSBaIE0gNTEzIDE2NCAiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC0wKSI+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0icmdiKDg4LjIzNTQ3NCUsIDE0LjkwMTczMyUsIDEwLjk4MDIyNSUpIiBmaWxsLW9wYWNpdHk9IjEiIGQ9Ik0gOTMuNDY4NzUgMTg1LjQ4ODI4MSBDIDQyLjI0NjA5NCAxODUuNDg4MjgxIDAuNzI2NTYyIDE0My45NjQ4NDQgMC43MjY1NjIgOTIuNzQyMTg4IEMgMC43MjY1NjIgNDEuNTIzNDM4IDQyLjI0NjA5NCAwIDkzLjQ2ODc1IDAgTCA0NDIuMDgyMDMxIDAgQyA0OTMuMzAwNzgxIDAgNTM0LjgyNDIxOSA0MS41MjM0MzggNTM0LjgyNDIxOSA5Mi43NDIxODggQyA1MzQuODI0MjE5IDE0My45NjQ4NDQgNDkzLjMwMDc4MSAxODUuNDg4MjgxIDQ0Mi4wODIwMzEgMTg1LjQ4ODI4MSBaIE0gOTMuNDY4NzUgMTg1LjQ4ODI4MSAiLz4KPC9nPgo8cGF0aCBmaWxsLXJ1bGU9Im5vbnplcm8iIGZpbGw9InJnYigxMDAlLCAxMDAlLCAxMDAlKSIgZmlsbC1vcGFjaXR5PSIxIiBkPSJNIDkzLjQ2ODc1IDE3My40ODQzNzUgQyA0OC44ODI4MTIgMTczLjQ4NDM3NSAxMi43NDIxODggMTM3LjM0Mzc1IDEyLjc0MjE4OCA5Mi43NTc4MTIgQyAxMi43NDIxODggNDguMTc1NzgxIDQ4Ljg4MjgxMiAxMi4wMzUxNTYgOTMuNDY4NzUgMTIuMDM1MTU2IEwgNDQyLjA4MjAzMSAxMi4wMzUxNTYgQyA0ODYuNjY0MDYyIDEyLjAzNTE1NiA1MjIuODA0Njg4IDQ4LjE3NTc4MSA1MjIuODA0Njg4IDkyLjc1NzgxMiBDIDUyMi44MDQ2ODggMTM3LjM0Mzc1IDQ4Ni42NjQwNjIgMTczLjQ4NDM3NSA0NDIuMDgyMDMxIDE3My40ODQzNzUgWiBNIDkzLjQ2ODc1IDE3My40ODQzNzUgIi8+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0icmdiKDg4LjIzNTQ3NCUsIDE0LjkwMTczMyUsIDEwLjk4MDIyNSUpIiBmaWxsLW9wYWNpdHk9IjEiIGQ9Ik0gNDQzLjg1NTQ2OSAyNC4wMDc4MTIgTCA5MS42NjAxNTYgMjQuMDMxMjUgQyA1NC43MzgyODEgMjQuMDMxMjUgMjQuNzMwNDY5IDU0Ljg1MTU2MiAyNC43NjU2MjUgOTIuODIwMzEyIEMgMjQuNzY1NjI1IDEzMC41OTM3NSA1NC44MDA3ODEgMTYxLjQyMTg3NSA5MS42NjAxNTYgMTYxLjQyMTg3NSBMIDQ0My44NTU0NjkgMTYxLjM0NzY1NiBDIDQ4MC44MDg1OTQgMTYxLjMyMDMxMiA1MTAuNzM0Mzc1IDEzMC41ODIwMzEgNTEwLjc4OTA2MiA5Mi43NzczNDQgQyA1MTAuNzM0Mzc1IDU0LjczNDM3NSA0ODAuODA4NTk0IDI0LjAwNzgxMiA0NDMuODU1NDY5IDI0LjAwNzgxMiAiLz4KPHBhdGggZmlsbC1ydWxlPSJub256ZXJvIiBmaWxsPSJyZ2IoMTAwJSwgMTAwJSwgMTAwJSkiIGZpbGwtb3BhY2l0eT0iMSIgZD0iTSAyMjQuMDMxMjUgMTMxLjY5NTMxMiBMIDMxMS43NzM0MzggMTMxLjY5NTMxMiBMIDMxMi41MjczNDQgMTE4Ljc2MTcxOSBMIDI1Ni41NzQyMTkgMTE4Ljc2MTcxOSBMIDI1Ni41NzQyMTkgMTAzLjk4ODI4MSBMIDMwMS4yMDMxMjUgMTAzLjk4ODI4MSBMIDMwMS4yMDMxMjUgODguOTcyNjU2IEwgMjU2LjU3NDIxOSA4OC45NzI2NTYgTCAyNTYuNTc0MjE5IDcyLjk1MzEyNSBMIDMxNS4yNTM5MDYgNzIuOTQxNDA2IEwgMzE2LjM5ODQzOCA1My43MzQzNzUgTCAyMTkuMzk0NTMxIDUzLjczNDM3NSBaIE0gMjI0LjAzMTI1IDEzMS42OTUzMTIgIi8+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0icmdiKDEwMCUsIDEwMCUsIDEwMCUpIiBmaWxsLW9wYWNpdHk9IjEiIGQ9Ik0gMTMyLjY0ODQzOCA1My43MzA0NjkgTCAxMzIuNjQ4NDM4IDg4Ljk3MjY1NiBMIDEwOC44ODY3MTkgODguOTcyNjU2IEwgMTA4Ljg4NjcxOSA1My43MzA0NjkgTCA3MS43MDcwMzEgNTMuNzMwNDY5IEwgNzYuMzM5ODQ0IDEzMS42OTUzMTIgTCAxMDguODg2NzE5IDEzMS42OTUzMTIgTCAxMDguODg2NzE5IDEwMy45ODgyODEgTCAxMzIuNjQ4NDM4IDEwMy45ODgyODEgTCAxMzIuNjQ4NDM4IDEzMS42OTUzMTIgTCAxNjUuMTkxNDA2IDEzMS42OTUzMTIgTCAxNjkuODI4MTI1IDUzLjczMDQ2OSBaIE0gMTMyLjY0ODQzOCA1My43MzA0NjkgIi8+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0icmdiKDEwMCUsIDEwMCUsIDEwMCUpIiBmaWxsLW9wYWNpdHk9IjEiIGQ9Ik0gNDE3LjU4NTkzOCA4OC45NzI2NTYgTCA0MDIuODc1IDg4Ljk3MjY1NiBMIDQwMi44NzUgNzIuOTQ5MjE5IEwgNDE3LjA2NjQwNiA3Mi45NDkyMTkgQyA0MjQuODgyODEyIDcyLjk0OTIxOSA0MjkuMDUwNzgxIDc1LjQ0MTQwNiA0MjkuMDUwNzgxIDgxLjAyNzM0NCBDIDQyOS4wNTA3ODEgODYuMzYzMjgxIDQyNS4yNzM0MzggODguOTcyNjU2IDQxNy41ODU5MzggODguOTcyNjU2IE0gNDE2LjUyNzM0NCAxMTguNzU3ODEyIEwgNDAyLjg3NSAxMTguNzU3ODEyIEwgNDAyLjg3NSAxMDMuOTkyMTg4IEwgNDE2LjA0Njg3NSAxMDMuOTg4MjgxIEMgNDIzLjI1MzkwNiAxMDMuOTg4MjgxIDQyNy4wOTM3NSAxMDYuMjg1MTU2IDQyNy4wOTM3NSAxMTEuNDMzNTk0IEMgNDI3LjA5Mzc1IDExNi4zNTE1NjIgNDIzLjYxMzI4MSAxMTguNzU3ODEyIDQxNi41MjczNDQgMTE4Ljc1NzgxMiBNIDQ0Ny40Mjk2ODggOTYuNjI1IEMgNDU3LjI4OTA2MiA5My44MTI1IDQ2My44NTE1NjIgODguMDc0MjE5IDQ2My44NTE1NjIgNzYuMDM5MDYyIEMgNDYzLjg3NSA2Mi4yNjk1MzEgNDUyLjgzNTkzOCA1My43MzA0NjkgNDM4LjY2NDA2MiA1My43MzA0NjkgTCAzNjUuNjc1NzgxIDUzLjczMDQ2OSBMIDM3MC4zMTI1IDEzMS42OTkyMTkgTCA0MzQuMTA5Mzc1IDEzMS42OTkyMTkgQyA0NjEuOTgwNDY5IDEzMS42OTkyMTkgNDYwLjM5ODQzOCAxMTIuOTgwNDY5IDQ2MC4zOTg0MzggMTEyLjk4MDQ2OSBDIDQ2MC4zOTg0MzggMTA1LjA1MDc4MSA0NTUuMDg1OTM4IDk4LjQyNTc4MSA0NDcuNDI5Njg4IDk2LjYyNSAiLz4KPHBhdGggZmlsbC1ydWxlPSJub256ZXJvIiBmaWxsPSJyZ2IoMTAwJSwgMTAwJSwgMTAwJSkiIGZpbGwtb3BhY2l0eT0iMSIgZD0iTSAxODIuNzQ2MDk0IDg4Ljk3MjY1NiBMIDE4My42MzY3MTkgMTAzLjk5MjE4OCBMIDIwNS41ODIwMzEgMTAzLjk5MjE4OCBMIDIwNi40NzY1NjIgODguOTcyNjU2IFogTSAxODIuNzQ2MDk0IDg4Ljk3MjY1NiAiLz4KPHBhdGggZmlsbC1ydWxlPSJub256ZXJvIiBmaWxsPSJyZ2IoMTAwJSwgMTAwJSwgMTAwJSkiIGZpbGwtb3BhY2l0eT0iMSIgZD0iTSAzMjkuMDMxMjUgODguOTY4NzUgTCAzMjkuOTIxODc1IDEwMy45ODgyODEgTCAzNTEuODY3MTg4IDEwMy45ODgyODEgTCAzNTIuNzYxNzE5IDg4Ljk2ODc1IFogTSAzMjkuMDMxMjUgODguOTY4NzUgIi8+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0icmdiKDg4LjIzNTQ3NCUsIDE0LjkwMTczMyUsIDEwLjk4MDIyNSUpIiBmaWxsLW9wYWNpdHk9IjEiIGQ9Ik0gNTIxLjY5MTQwNiAxNzMuOTc2NTYyIEwgNTIxLjY5MTQwNiAxNzAuMTM2NzE5IEwgNTI0LjI1IDE3MC4xMzY3MTkgQyA1MjUuNTU4NTk0IDE3MC4xMzY3MTkgNTI2Ljk1MzEyNSAxNzAuNDIxODc1IDUyNi45NTMxMjUgMTcxLjk1NzAzMSBDIDUyNi45NTMxMjUgMTczLjg2MzI4MSA1MjUuNTMxMjUgMTczLjk3NjU2MiA1MjMuOTM3NSAxNzMuOTc2NTYyIFogTSA1MjguOTE0MDYyIDE3Mi4wNzQyMTkgQyA1MjguOTE0MDYyIDE2OS42Mjg5MDYgNTI3LjQ2MDkzOCAxNjguNTQ2ODc1IDUyNC41MzUxNTYgMTY4LjU0Njg3NSBMIDUxOS44MTY0MDYgMTY4LjU0Njg3NSBMIDUxOS44MTY0MDYgMTgwLjkzNzUgTCA1MjEuNjkxNDA2IDE4MC45Mzc1IEwgNTIxLjY5MTQwNiAxNzUuNTcwMzEyIEwgNTIzLjg1MTU2MiAxNzUuNTcwMzEyIEwgNTI3LjEyMTA5NCAxODAuOTM3NSBMIDUyOS4yMjY1NjIgMTgwLjkzNzUgTCA1MjUuNjk5MjE5IDE3NS40ODQzNzUgQyA1MjcuNTE5NTMxIDE3NS4yNTc4MTIgNTI4LjkxNDA2MiAxNzQuMjkyOTY5IDUyOC45MTQwNjIgMTcyLjA3NDIxOSAiLz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMSkiPgo8cGF0aCBmaWxsLXJ1bGU9Im5vbnplcm8iIGZpbGw9InJnYig4OC4yMzU0NzQlLCAxNC45MDE3MzMlLCAxMC45ODAyMjUlKSIgZmlsbC1vcGFjaXR5PSIxIiBkPSJNIDUyMy45NjQ4NDQgMTgzLjY5OTIxOSBDIDUxOS4wNTA3ODEgMTgzLjY5OTIxOSA1MTUuMjE0ODQ0IDE3OS44OTA2MjUgNTE1LjIxNDg0NCAxNzQuNzE4NzUgQyA1MTUuMjE0ODQ0IDE2OS42MjUgNTE5LjA1MDc4MSAxNjUuNzg5MDYyIDUyMy45NjQ4NDQgMTY1Ljc4OTA2MiBDIDUyOC44MjQyMTkgMTY1Ljc4OTA2MiA1MzIuNjY0MDYyIDE2OS42MjUgNTMyLjY2NDA2MiAxNzQuNzE4NzUgQyA1MzIuNjY0MDYyIDE3OS44OTA2MjUgNTI4LjgyNDIxOSAxODMuNjk5MjE5IDUyMy45NjQ4NDQgMTgzLjY5OTIxOSBNIDUyMy45NjQ4NDQgMTY0IEMgNTE4LjA1NDY4OCAxNjQgNTEzLjA1MDc4MSAxNjguNTQ2ODc1IDUxMy4wNTA3ODEgMTc0LjcxODc1IEMgNTEzLjA1MDc4MSAxODAuOTM3NSA1MTguMDU0Njg4IDE4NS40ODgyODEgNTIzLjk2NDg0NCAxODUuNDg4MjgxIEMgNTI5LjgyNDIxOSAxODUuNDg4MjgxIDUzNC44MjQyMTkgMTgwLjkzNzUgNTM0LjgyNDIxOSAxNzQuNzE4NzUgQyA1MzQuODI0MjE5IDE2OC41NDY4NzUgNTI5LjgyNDIxOSAxNjQgNTIzLjk2NDg0NCAxNjQgIi8+CjwvZz4KPC9zdmc+Cg==" alt="H-E-B" width="70" height="24">Brief Builder</div>
-    <nav class="tabs" role="tablist" aria-label="Modes">
-      <button role="tab" id="tab-turn" aria-selected="true" aria-controls="v-turn">My turn</button>
-      <button role="tab" id="tab-write" aria-selected="false" aria-controls="v-write">Write the brief</button>
-      <button role="tab" id="tab-ref" aria-selected="false" aria-controls="v-ref">Reference</button>
-    </nav>
-  </div>
-</header>
+<header><div class="bar">
+  <a class="logo" href="./"><span class="pill"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iNTM2LjI3MyIgaGVpZ2h0PSIxODYuMjQyIiB2aWV3Qm94PSIwIDAgNTM2LjI3MyAxODYuMjQyIj4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcC0wIj4KPHBhdGggY2xpcC1ydWxlPSJub256ZXJvIiBkPSJNIDAuNzI2NTYyIDAgTCA1MzQuODI0MjE5IDAgTCA1MzQuODI0MjE5IDE4NS40ODgyODEgTCAwLjcyNjU2MiAxODUuNDg4MjgxIFogTSAwLjcyNjU2MiAwICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMSI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSA1MTMgMTY0IEwgNTM0LjgyNDIxOSAxNjQgTCA1MzQuODI0MjE5IDE4NS40ODgyODEgTCA1MTMgMTg1LjQ4ODI4MSBaIE0gNTEzIDE2NCAiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC0wKSI+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0icmdiKDg4LjIzNTQ3NCUsIDE0LjkwMTczMyUsIDEwLjk4MDIyNSUpIiBmaWxsLW9wYWNpdHk9IjEiIGQ9Ik0gOTMuNDY4NzUgMTg1LjQ4ODI4MSBDIDQyLjI0NjA5NCAxODUuNDg4MjgxIDAuNzI2NTYyIDE0My45NjQ4NDQgMC43MjY1NjIgOTIuNzQyMTg4IEMgMC43MjY1NjIgNDEuNTIzNDM4IDQyLjI0NjA5NCAwIDkzLjQ2ODc1IDAgTCA0NDIuMDgyMDMxIDAgQyA0OTMuMzAwNzgxIDAgNTM0LjgyNDIxOSA0MS41MjM0MzggNTM0LjgyNDIxOSA5Mi43NDIxODggQyA1MzQuODI0MjE5IDE0My45NjQ4NDQgNDkzLjMwMDc4MSAxODUuNDg4MjgxIDQ0Mi4wODIwMzEgMTg1LjQ4ODI4MSBaIE0gOTMuNDY4NzUgMTg1LjQ4ODI4MSAiLz4KPC9nPgo8cGF0aCBmaWxsLXJ1bGU9Im5vbnplcm8iIGZpbGw9InJnYigxMDAlLCAxMDAlLCAxMDAlKSIgZmlsbC1vcGFjaXR5PSIxIiBkPSJNIDkzLjQ2ODc1IDE3My40ODQzNzUgQyA0OC44ODI4MTIgMTczLjQ4NDM3NSAxMi43NDIxODggMTM3LjM0Mzc1IDEyLjc0MjE4OCA5Mi43NTc4MTIgQyAxMi43NDIxODggNDguMTc1NzgxIDQ4Ljg4MjgxMiAxMi4wMzUxNTYgOTMuNDY4NzUgMTIuMDM1MTU2IEwgNDQyLjA4MjAzMSAxMi4wMzUxNTYgQyA0ODYuNjY0MDYyIDEyLjAzNTE1NiA1MjIuODA0Njg4IDQ4LjE3NTc4MSA1MjIuODA0Njg4IDkyLjc1NzgxMiBDIDUyMi44MDQ2ODggMTM3LjM0Mzc1IDQ4Ni42NjQwNjIgMTczLjQ4NDM3NSA0NDIuMDgyMDMxIDE3My40ODQzNzUgWiBNIDkzLjQ2ODc1IDE3My40ODQzNzUgIi8+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0icmdiKDg4LjIzNTQ3NCUsIDE0LjkwMTczMyUsIDEwLjk4MDIyNSUpIiBmaWxsLW9wYWNpdHk9IjEiIGQ9Ik0gNDQzLjg1NTQ2OSAyNC4wMDc4MTIgTCA5MS42NjAxNTYgMjQuMDMxMjUgQyA1NC43MzgyODEgMjQuMDMxMjUgMjQuNzMwNDY5IDU0Ljg1MTU2MiAyNC43NjU2MjUgOTIuODIwMzEyIEMgMjQuNzY1NjI1IDEzMC41OTM3NSA1NC44MDA3ODEgMTYxLjQyMTg3NSA5MS42NjAxNTYgMTYxLjQyMTg3NSBMIDQ0My44NTU0NjkgMTYxLjM0NzY1NiBDIDQ4MC44MDg1OTQgMTYxLjMyMDMxMiA1MTAuNzM0Mzc1IDEzMC41ODIwMzEgNTEwLjc4OTA2MiA5Mi43NzczNDQgQyA1MTAuNzM0Mzc1IDU0LjczNDM3NSA0ODAuODA4NTk0IDI0LjAwNzgxMiA0NDMuODU1NDY5IDI0LjAwNzgxMiAiLz4KPHBhdGggZmlsbC1ydWxlPSJub256ZXJvIiBmaWxsPSJyZ2IoMTAwJSwgMTAwJSwgMTAwJSkiIGZpbGwtb3BhY2l0eT0iMSIgZD0iTSAyMjQuMDMxMjUgMTMxLjY5NTMxMiBMIDMxMS43NzM0MzggMTMxLjY5NTMxMiBMIDMxMi41MjczNDQgMTE4Ljc2MTcxOSBMIDI1Ni41NzQyMTkgMTE4Ljc2MTcxOSBMIDI1Ni41NzQyMTkgMTAzLjk4ODI4MSBMIDMwMS4yMDMxMjUgMTAzLjk4ODI4MSBMIDMwMS4yMDMxMjUgODguOTcyNjU2IEwgMjU2LjU3NDIxOSA4OC45NzI2NTYgTCAyNTYuNTc0MjE5IDcyLjk1MzEyNSBMIDMxNS4yNTM5MDYgNzIuOTQxNDA2IEwgMzE2LjM5ODQzOCA1My43MzQzNzUgTCAyMTkuMzk0NTMxIDUzLjczNDM3NSBaIE0gMjI0LjAzMTI1IDEzMS42OTUzMTIgIi8+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0icmdiKDEwMCUsIDEwMCUsIDEwMCUpIiBmaWxsLW9wYWNpdHk9IjEiIGQ9Ik0gMTMyLjY0ODQzOCA1My43MzA0NjkgTCAxMzIuNjQ4NDM4IDg4Ljk3MjY1NiBMIDEwOC44ODY3MTkgODguOTcyNjU2IEwgMTA4Ljg4NjcxOSA1My43MzA0NjkgTCA3MS43MDcwMzEgNTMuNzMwNDY5IEwgNzYuMzM5ODQ0IDEzMS42OTUzMTIgTCAxMDguODg2NzE5IDEzMS42OTUzMTIgTCAxMDguODg2NzE5IDEwMy45ODgyODEgTCAxMzIuNjQ4NDM4IDEwMy45ODgyODEgTCAxMzIuNjQ4NDM4IDEzMS42OTUzMTIgTCAxNjUuMTkxNDA2IDEzMS42OTUzMTIgTCAxNjkuODI4MTI1IDUzLjczMDQ2OSBaIE0gMTMyLjY0ODQzOCA1My43MzA0NjkgIi8+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0icmdiKDEwMCUsIDEwMCUsIDEwMCUpIiBmaWxsLW9wYWNpdHk9IjEiIGQ9Ik0gNDE3LjU4NTkzOCA4OC45NzI2NTYgTCA0MDIuODc1IDg4Ljk3MjY1NiBMIDQwMi44NzUgNzIuOTQ5MjE5IEwgNDE3LjA2NjQwNiA3Mi45NDkyMTkgQyA0MjQuODgyODEyIDcyLjk0OTIxOSA0MjkuMDUwNzgxIDc1LjQ0MTQwNiA0MjkuMDUwNzgxIDgxLjAyNzM0NCBDIDQyOS4wNTA3ODEgODYuMzYzMjgxIDQyNS4yNzM0MzggODguOTcyNjU2IDQxNy41ODU5MzggODguOTcyNjU2IE0gNDE2LjUyNzM0NCAxMTguNzU3ODEyIEwgNDAyLjg3NSAxMTguNzU3ODEyIEwgNDAyLjg3NSAxMDMuOTkyMTg4IEwgNDE2LjA0Njg3NSAxMDMuOTg4MjgxIEMgNDIzLjI1MzkwNiAxMDMuOTg4MjgxIDQyNy4wOTM3NSAxMDYuMjg1MTU2IDQyNy4wOTM3NSAxMTEuNDMzNTk0IEMgNDI3LjA5Mzc1IDExNi4zNTE1NjIgNDIzLjYxMzI4MSAxMTguNzU3ODEyIDQxNi41MjczNDQgMTE4Ljc1NzgxMiBNIDQ0Ny40Mjk2ODggOTYuNjI1IEMgNDU3LjI4OTA2MiA5My44MTI1IDQ2My44NTE1NjIgODguMDc0MjE5IDQ2My44NTE1NjIgNzYuMDM5MDYyIEMgNDYzLjg3NSA2Mi4yNjk1MzEgNDUyLjgzNTkzOCA1My43MzA0NjkgNDM4LjY2NDA2MiA1My43MzA0NjkgTCAzNjUuNjc1NzgxIDUzLjczMDQ2OSBMIDM3MC4zMTI1IDEzMS42OTkyMTkgTCA0MzQuMTA5Mzc1IDEzMS42OTkyMTkgQyA0NjEuOTgwNDY5IDEzMS42OTkyMTkgNDYwLjM5ODQzOCAxMTIuOTgwNDY5IDQ2MC4zOTg0MzggMTEyLjk4MDQ2OSBDIDQ2MC4zOTg0MzggMTA1LjA1MDc4MSA0NTUuMDg1OTM4IDk4LjQyNTc4MSA0NDcuNDI5Njg4IDk2LjYyNSAiLz4KPHBhdGggZmlsbC1ydWxlPSJub256ZXJvIiBmaWxsPSJyZ2IoMTAwJSwgMTAwJSwgMTAwJSkiIGZpbGwtb3BhY2l0eT0iMSIgZD0iTSAxODIuNzQ2MDk0IDg4Ljk3MjY1NiBMIDE4My42MzY3MTkgMTAzLjk5MjE4OCBMIDIwNS41ODIwMzEgMTAzLjk5MjE4OCBMIDIwNi40NzY1NjIgODguOTcyNjU2IFogTSAxODIuNzQ2MDk0IDg4Ljk3MjY1NiAiLz4KPHBhdGggZmlsbC1ydWxlPSJub256ZXJvIiBmaWxsPSJyZ2IoMTAwJSwgMTAwJSwgMTAwJSkiIGZpbGwtb3BhY2l0eT0iMSIgZD0iTSAzMjkuMDMxMjUgODguOTY4NzUgTCAzMjkuOTIxODc1IDEwMy45ODgyODEgTCAzNTEuODY3MTg4IDEwMy45ODgyODEgTCAzNTIuNzYxNzE5IDg4Ljk2ODc1IFogTSAzMjkuMDMxMjUgODguOTY4NzUgIi8+CjxwYXRoIGZpbGwtcnVsZT0ibm9uemVybyIgZmlsbD0icmdiKDg4LjIzNTQ3NCUsIDE0LjkwMTczMyUsIDEwLjk4MDIyNSUpIiBmaWxsLW9wYWNpdHk9IjEiIGQ9Ik0gNTIxLjY5MTQwNiAxNzMuOTc2NTYyIEwgNTIxLjY5MTQwNiAxNzAuMTM2NzE5IEwgNTI0LjI1IDE3MC4xMzY3MTkgQyA1MjUuNTU4NTk0IDE3MC4xMzY3MTkgNTI2Ljk1MzEyNSAxNzAuNDIxODc1IDUyNi45NTMxMjUgMTcxLjk1NzAzMSBDIDUyNi45NTMxMjUgMTczLjg2MzI4MSA1MjUuNTMxMjUgMTczLjk3NjU2MiA1MjMuOTM3NSAxNzMuOTc2NTYyIFogTSA1MjguOTE0MDYyIDE3Mi4wNzQyMTkgQyA1MjguOTE0MDYyIDE2OS42Mjg5MDYgNTI3LjQ2MDkzOCAxNjguNTQ2ODc1IDUyNC41MzUxNTYgMTY4LjU0Njg3NSBMIDUxOS44MTY0MDYgMTY4LjU0Njg3NSBMIDUxOS44MTY0MDYgMTgwLjkzNzUgTCA1MjEuNjkxNDA2IDE4MC45Mzc1IEwgNTIxLjY5MTQwNiAxNzUuNTcwMzEyIEwgNTIzLjg1MTU2MiAxNzUuNTcwMzEyIEwgNTI3LjEyMTA5NCAxODAuOTM3NSBMIDUyOS4yMjY1NjIgMTgwLjkzNzUgTCA1MjUuNjk5MjE5IDE3NS40ODQzNzUgQyA1MjcuNTE5NTMxIDE3NS4yNTc4MTIgNTI4LjkxNDA2MiAxNzQuMjkyOTY5IDUyOC45MTQwNjIgMTcyLjA3NDIxOSAiLz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMSkiPgo8cGF0aCBmaWxsLXJ1bGU9Im5vbnplcm8iIGZpbGw9InJnYig4OC4yMzU0NzQlLCAxNC45MDE3MzMlLCAxMC45ODAyMjUlKSIgZmlsbC1vcGFjaXR5PSIxIiBkPSJNIDUyMy45NjQ4NDQgMTgzLjY5OTIxOSBDIDUxOS4wNTA3ODEgMTgzLjY5OTIxOSA1MTUuMjE0ODQ0IDE3OS44OTA2MjUgNTE1LjIxNDg0NCAxNzQuNzE4NzUgQyA1MTUuMjE0ODQ0IDE2OS42MjUgNTE5LjA1MDc4MSAxNjUuNzg5MDYyIDUyMy45NjQ4NDQgMTY1Ljc4OTA2MiBDIDUyOC44MjQyMTkgMTY1Ljc4OTA2MiA1MzIuNjY0MDYyIDE2OS42MjUgNTMyLjY2NDA2MiAxNzQuNzE4NzUgQyA1MzIuNjY0MDYyIDE3OS44OTA2MjUgNTI4LjgyNDIxOSAxODMuNjk5MjE5IDUyMy45NjQ4NDQgMTgzLjY5OTIxOSBNIDUyMy45NjQ4NDQgMTY0IEMgNTE4LjA1NDY4OCAxNjQgNTEzLjA1MDc4MSAxNjguNTQ2ODc1IDUxMy4wNTA3ODEgMTc0LjcxODc1IEMgNTEzLjA1MDc4MSAxODAuOTM3NSA1MTguMDU0Njg4IDE4NS40ODgyODEgNTIzLjk2NDg0NCAxODUuNDg4MjgxIEMgNTI5LjgyNDIxOSAxODUuNDg4MjgxIDUzNC44MjQyMTkgMTgwLjkzNzUgNTM0LjgyNDIxOSAxNzQuNzE4NzUgQyA1MzQuODI0MjE5IDE2OC41NDY4NzUgNTI5LjgyNDIxOSAxNjQgNTIzLjk2NDg0NCAxNjQgIi8+CjwvZz4KPC9zdmc+Cg==" alt="H-E-B"></span><span class="t">Brief Builder</span></a>
+  <nav role="tablist">
+    <button role="tab" id="t-start" aria-selected="true"><span class="n">1</span>Start</button>
+    <button role="tab" id="t-check" aria-selected="false"><span class="n">2</span>Check</button>
+    <button role="tab" id="t-ref" aria-selected="false">Reference</button>
+  </nav>
+  <span class="spacer"></span>
+  <span class="hint">Briefs go out Friday at noon</span>
+</div></header>
 
 <main>
-<!-- MY TURN -->
-<section class="view on" id="v-turn" role="tabpanel" aria-labelledby="tab-turn">
-  <div class="wrap">
-    <h1 class="ask">I'm <label class="vh" for="role" style="position:absolute;left:-9999px">Your role</label><select id="role"></select>, and we're at <label for="stageSel" style="position:absolute;left:-9999px">Stage</label><select id="stageSel"></select>.</h1>
-    <p class="hint">Pick your role and where the project is. You'll get only what you need to do right now.</p>
-    <div class="strip" id="strip" role="list" aria-label="Stages"></div>
-    <div id="card" aria-live="polite"></div>
+<!-- START -->
+<section class="view on" id="v-start">
+  <h1>Write a brief</h1>
+  <p class="lede">You write the brief in the template from Andrea. This page gives you your dates, tells you who to bring in, and coaches each field. When the draft is done, paste it into Check.</p>
+  <div class="flow">
+    <div class="here"><b>1. Start</b><span>Your dates and who to involve. 2 minutes.</span></div>
+    <div><b>2. Draft</b><span>Fill in the template. Use the field coach below.</span></div>
+    <div><b>3. Check</b><span>Paste the draft. Fix the top 3. Repeat.</span></div>
+    <div><b>4. Send</b><span>Friday at noon, with the check summary.</span></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>The project</h3>
+      <label class="f">Project name<input id="name" placeholder="e.g. Meal Simple spring"></label>
+      <div class="row">
+        <label class="f">Work type<select id="wt"></select></label>
+        <label class="f">Live date<input type="date" id="live"></label>
+      </div>
+      <div class="row">
+        <label class="f">Shoot<select id="shoot"><option value="yes">New photo or video</option><option value="none">No new shoot</option></select></label>
+        <label class="f">Does it need media?<select id="media"><option value="yes">Yes, paid media</option><option value="no">No, owned only</option></select></label>
+      </div>
+      <span class="f" style="font-size:13px;font-weight:500;color:var(--sub)">Channels with a longer minimum</span>
+      <div class="chips" id="chs"></div>
+    </div>
+    <div class="card">
+      <h3>Your dates</h3>
+      <div id="dateout"><p class="empty">Pick a live date.</p></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h3>Bring these people in now</h3>
+    <ul class="people" id="people"></ul>
+  </div>
+
+  <div class="coach" id="coach">
+    <div class="flist" id="flist" aria-label="Brief fields"></div>
+    <div class="card" id="fpanel"></div>
   </div>
 </section>
 
-<!-- WRITE -->
-<section class="view" id="v-write" role="tabpanel" aria-labelledby="tab-write">
-  <div class="wrap">
-    <div class="writer">
-      <nav class="flist" id="flist" aria-label="Brief fields"></nav>
-      <div class="fpanel" id="fpanel"></div>
+<!-- CHECK -->
+<section class="view" id="v-check">
+  <h1>Check a brief</h1>
+  <p class="lede">Paste the whole brief, headings included. Works for your own draft or one someone sent you before kickoff.</p>
+  <div class="grid2">
+    <div>
+      <textarea id="paste" class="serif" rows="18" placeholder="Paste the brief here, with its headings (Get / To / By, Desired behavior, Objectives, Insight...)"></textarea>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap">
+        <button class="btn primary" id="run">Check it</button>
+        <button class="link" id="sample">Try a sample brief</button>
+        <button class="link" id="clear">Clear</button>
+      </div>
+      <p class="note">This check reads structure: is each field there, does each objective have a number and a date, is there one message. It can't tell whether the insight is true. For that, use Brief Coach or ask Andrea.</p>
     </div>
+    <div id="result"><div class="card"><p class="empty">Your grade, the brief in three lines, and the top fixes show up here.</p></div></div>
   </div>
 </section>
 
 <!-- REFERENCE -->
-<section class="view" id="v-ref" role="tabpanel" aria-labelledby="tab-ref">
-  <div class="wrap">
-    <p class="ref-intro">Look things up here when a card points you to it. You don't need to read this to do your part.</p>
-    <div class="ref" id="refList"></div>
-  </div>
+<section class="view" id="v-ref">
+  <h1>Reference</h1>
+  <p class="lede">The rules from the training, one card each.</p>
+  <div class="refgrid" id="refgrid"></div>
 </section>
 </main>
-<footer class="wrap" style="padding:0 20px 40px;color:var(--ink-3);font-size:13px">Looking for the full training guide? <a href="v1/" style="color:var(--ink-2)">Open the previous version</a>.</footer>
+<footer>Questions about the brief: Andrea. Questions about timing: the PM team. Older versions: <a href="v2/">v2</a>, <a href="v1/">v1</a>.</footer>
 
 <script>
 (function(){
-"use strict";
 var $ = function(id){ return document.getElementById(id); };
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
 function store(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } }
+var COPILOT="https://m365.cloud.microsoft/chat/?titleId=T_7ce09a41-97bb-7c67-d3f8-12c1f6e7a83c";
+var GEMINI="https://vertexaisearch.cloud.google.com/us/home/cid/ebeafb7e-ccd4-43fc-89d3-b08fbe970a20/r/agent/10616432050490371605/session/-";
 
-/* ---------------- Roles and stages ---------------- */
-var ROLES = [
-  ["msm","the MSM","MSM","Writes and owns the brief."],
-  ["strat","the creative strategist","Strategist","Shapes the behavior and insight with the MSM."],
-  ["creative","on the creative team","Creative team","Writers and designers making the work."],
-  ["cd","a creative director or lead","Creative director","Leads the creative team and holds the work to the brief."],
-  ["approver","the approver","Approver","The A: the one person who signs off."],
-  ["reviewer","a reviewer","Reviewer","Merchants, media, legal or regions giving input."],
-  ["studio","the studio","Studio","Photo, video, kitchen and post."]
-];
-var STAGES = [
-  ["write","Write the brief","Up to Friday noon, the week before kickoff"],
-  ["kickoff","Kickoff","Thursday after the brief goes out"],
-  ["concepts","Concept review","First creative presentation"],
-  ["revise","Revisions","Between concept review and approval"],
-  ["approve","Approval","Final sign-off on the work"],
-  ["make","Shoot and build","Pre-pro through final files"],
-  ["wrap","Post-mortem","After the work is live"]
-];
-
-/* Each cell: job, bring[], do[] (max 3), done, avoid. null = nothing for this role. */
-var C = {
- write:{
-  msm:{job:"Write a brief someone could pick up and run with, without calling you.",bring:["The business goal and any numbers","Product, offer and live date","Anything already decided"],do:["Fill it out one field at a time in <a data-go='write'>Write the brief</a>.","Work the desired behavior and the insight with the strategist.","Send it to Jenny, Maureen and Andrea by Friday at noon, and tell the PM team the work type."],done:"Every ready check passes and there are no TBDs.",avoid:"Listing every goal. Pick one primary objective."},
-  strat:{job:"Help the MSM get the desired behavior and the insight right.",bring:["Shopper research or data you have","Past briefs on the same topic"],do:["Read the desired behavior. Is it a change in belief, or a sales goal?","Push the insight until the motivation causes the tension.","Flag anything creative couldn't act on."],done:"You'd be comfortable briefing creative from it yourself.",avoid:"Rewriting the brief for them. Ask questions instead."},
-  creative:null,
-  cd:{job:"Review the brief before kickoff, between Friday noon and Thursday.",bring:["The brief"],do:["Write its Get / To / By yourself. If you can't, send back the field that blocks it.","Check the level of the ask: platform, activation or execution.","Check the timeline fits the work type."],done:"You can say the brief back in three lines.",avoid:"Taking a brief with TBDs to save time. It costs more later."},
-  approver:{job:"Approve the brief before it goes to creative.",bring:["The brief"],do:["Check there's one primary objective and one benefit.","Sign off, or send back one clear change.","Plan to attend the first concept presentation."],done:"You'd hold the work to this brief as written.",avoid:"Approving now and changing the strategy later. If it changes, the brief gets rewritten."},
-  reviewer:{job:"Get your must-haves into the brief now, not after kickoff.",bring:["Your requirements: legal lines, product, regional needs, media plan"],do:["Media: share the media brief and what else is in market.","Legal, merchants, regions: send your mandatories to the MSM.","Say if anything in the brief is a problem."],done:"Your must-haves are in the mandatories.",avoid:"Adding new requirements after kickoff."},
-  studio:{job:"See the shoot coming before anyone asks.",bring:["The studio calendar"],do:["Read the brief's studio plan: photo, video or both, and the live date.","If a shoot is likely, pencil the kitchen. It's booked 7 to 9 weeks before the shoot.","Tell the MSM if the dates don't work."],done:"A tentative hold is on the calendar.",avoid:"Waiting for concept approval to start planning."}
- },
- kickoff:{
-  msm:{job:"Make sure everyone leaves with the same problem in their head.",bring:["The final brief","The RACI and the dates"],do:["Open with the Get / To / By.","Walk the brief. Answer questions with the brief, not new asks.","Ask creative to say the brief back."],done:"Creative's version of the brief matches yours.",avoid:"Adding requests in the room that aren't in the brief."},
-  strat:{job:"Bring the shopper to life for the team.",bring:["The insight and anything behind it"],do:["Explain the tension in the shopper's words.","Answer questions about the audience."],done:"Creative can describe the target person without notes.",avoid:"Turning the insight into a creative idea."},
-  creative:{job:"Leave understanding the problem, not just the deliverables.",bring:["Questions"],do:["Ask until you can say the brief back in three lines.","Confirm the level of the ask and the judging criteria.","Confirm the dates and who the approver is."],done:"Your brief-back matches the MSM's.",avoid:"Leaving with open questions. Ask now."},
-  cd:{job:"Confirm the ask, the team and the timeline.",bring:["Your team's availability"],do:["Confirm the level of the ask.","Check the timeline is realistic for the work type.","Assign the team."],done:"The team has a start date and knows what's due first.",avoid:"Accepting a timeline you already know won't work."},
-  approver:null,
-  reviewer:null,
-  studio:{job:"Turn the pencil into a hold.",bring:["The studio calendar"],do:["Place the hold: about 1 week for Marquee, 3 days for Standard, 1 to 2 days for Express.","Agree on a Plan B if dates slip.","Note photo, video or both."],done:"The hold and the Plan B are written down.",avoid:"Skipping the hold because the execution isn't known yet."}
- },
- concepts:{
-  msm:{job:"Speak first. You're the R.",bring:["The brief and its judging criteria"],do:["Listen, write your gut reaction, then check the work against the brief.","Name your preferred option and why.","Give up to three improvements, each tied to a line in the brief."],done:"Creative knows which option moves forward and what to fix.",avoid:"Feedback written as questions. Say what you think."},
-  strat:{job:"Check the ideas against the insight.",bring:["The insight"],do:["Say which option best solves the tension.","Point out any idea that's on-brand but off-insight."],done:"Your view is on the record in the room.",avoid:"Judging on taste."},
-  creative:{job:"Present the ideas against the brief.",bring:["The concepts","Your recommendation"],do:["Show how each idea meets the judging criteria.","Recommend one, and say why.","Write the recap after the meeting."],done:"You have one direction and a short list of fixes.",avoid:"Saying \"we like them all.\" Pick one."},
-  cd:{job:"Hold the work to the brief, and recommend.",bring:["The brief"],do:["Recommend one option.","Push back on notes that aren't tied to the brief."],done:"The direction is clear enough to start revisions.",avoid:"Letting options get combined into one."},
-  approver:{job:"Be in the room, listen to everyone, then decide.",bring:["The brief"],do:["Let the R and the reviewers go first.","Settle any conflict between reviewers.","Give one clear direction before you leave."],done:"Everyone heard the same direction from you.",avoid:"Sending feedback later through other people."},
-  reviewer:{job:"Build on the R's feedback. Don't repeat it.",bring:["Your area: merchants, media, legal or region"],do:["Give one view and one recommendation, as statements.","If your point's been made, say \"I agree.\"","Flag production or legal problems now."],done:"Your input is said. You can leave.",avoid:"New requirements that weren't in the brief."},
-  studio:{job:"Size the hold from the real ideas.",bring:["The studio calendar"],do:["Say how many days, photo or video, and any location or casting.","Flag talent, cost or timing problems now, while they can still shape the idea."],done:"The hold matches the work.",avoid:"Waiting until approval to raise production cost."}
- },
- revise:{
-  msm:{job:"Keep the notes tied to the brief.",bring:["The recap from concept review"],do:["Confirm the recap, or correct it within a day.","Check every new note against the brief.","If the strategy changed, rewrite the brief first."],done:"Creative has one set of agreed notes.",avoid:"Passing along notes from people outside the RACI."},
-  strat:null,
-  creative:{job:"Work from the recap, not from side conversations.",bring:["The agreed recap"],do:["Make the agreed fixes.","If a note conflicts with the brief, raise it."],done:"The work answers every note in the recap.",avoid:"Solving notes that weren't agreed."},
-  cd:{job:"Protect the idea through the changes.",bring:["The recap"],do:["Review the revisions before they go out.","Push back on notes that change the strategy."],done:"The idea survived the notes.",avoid:"Agreeing to a rewrite of the strategy in a comment round."},
-  approver:{job:"Confirm the recap. Change direction only if the brief changes.",bring:["The recap"],do:["Confirm the recap is what you said.","Execution notes are fine now. Strategy changes mean a new brief."],done:"You've confirmed the recap.",avoid:"New direction that isn't in the brief."},
-  reviewer:{job:"Execution notes only.",bring:["Your area"],do:["Give execution notes: copy, product, legal."],done:"Your notes are in the recap.",avoid:"Reopening the idea."},
-  studio:{job:"Get ready to shoot.",bring:["The direction-lock date"],do:["Make sure direction is locked by its date (8 weeks before live on a Standard job).","Start pre-pro prep: props, food styling, talent."],done:"You know what you're shooting.",avoid:"Prepping a shoot whose direction isn't locked."}
- },
- approve:{
-  msm:{job:"Get it signed off and right.",bring:["The final work","The mandatories"],do:["Check every mandatory is there.","Route legal and any other required approvals.","Get the approver's sign-off."],done:"The work is approved in writing.",avoid:"Approving with open legal questions."},
-  strat:null,
-  creative:{job:"Deliver final files to spec.",bring:["The specs list"],do:["Check every size and version, Spanish included.","Hand off finals."],done:"Every deliverable is in.",avoid:"Missing versions found after launch."},
-  cd:{job:"Final quality check.",bring:["The work"],do:["Review against the judging criteria one last time."],done:"You'd put your name on it.",avoid:"Rushing the check because the date's close."},
-  approver:{job:"Approve the work against the brief.",bring:["The brief's judging criteria"],do:["Judge it against the criteria, not taste.","Approve, or give one clear change."],done:"Your sign-off is in writing.",avoid:"Asking for something new at the last step."},
-  reviewer:{job:"Final legal or regional review, if it's yours.",bring:["The final work"],do:["Approve or flag within the agreed time."],done:"Your approval is in.",avoid:"Sitting on it. Late reviews delay the shoot."},
-  studio:{job:"Lock the shoot.",bring:["The studio calendar"],do:["Confirm or release the hold.","Book the crew, 4 weeks before the shoot."],done:"The hold is confirmed or released.",avoid:"Holding studio time you won't use."}
- },
- make:{
-  msm:{job:"Be available for quick calls.",bring:["The brief"],do:["Attend pre-pro and approve the shot list.","Be on set, or reachable, for product calls."],done:"No open questions on shoot day.",avoid:"New shots on the day."},
-  strat:null,
-  creative:{job:"Own the art direction and the builds.",bring:["The shot list"],do:["Lead pre-pro with the studio.","Art direct on set.","Build the executions."],done:"Everything you need was captured.",avoid:"Discovering a missing shot in edit."},
-  cd:{job:"Back the team on set.",bring:[],do:["Be on set or reachable for creative calls."],done:"The work matches the approved idea.",avoid:"Changing the idea on set."},
-  approver:{job:"Only if a decision's needed.",bring:[],do:["Be reachable for fast calls."],done:"Nothing waited on you.",avoid:"Showing up with new notes."},
-  reviewer:null,
-  studio:{job:"Run the shoot and post.",bring:["The shot list and the hold"],do:["Pre-pro 2 weeks before the shoot.","Shoot. Photo and video on the same day when you can.","Edit and finish: 2 to 3 weeks for video."],done:"Final assets are delivered.",avoid:"Absorbing a late change without saying what it costs."}
- },
- wrap:{
-  msm:{job:"Check the results against the objectives.",bring:["The objectives, with their numbers and dates","The results"],do:["Did we hit each objective? Why or why not?","Did the job get the weeks its work type needs?","Write one thing to change next time."],done:"There's one written lesson.",avoid:"Skipping it because the work shipped."},
-  strat:{job:"Learn what the insight did.",bring:["The insight"],do:["Say whether the insight held up in the work."],done:"You'd use it again, or you know why not.",avoid:"Judging on taste."},
-  creative:{job:"Say what helped and what didn't.",bring:[],do:["Name one thing in the brief that helped, and one that didn't."],done:"Your notes are in the lesson.",avoid:"Only talking about the work."},
-  cd:{job:"Feed the lesson into the next brief.",bring:[],do:["Agree on one change to how we brief."],done:"The change is written down.",avoid:"Repeating the same post-mortem next time."},
-  approver:{job:"Decide what changes next time.",bring:["The results"],do:["Pick the one change that matters most."],done:"You've named it.",avoid:"Blaming the work for a brief problem."},
-  reviewer:null,
-  studio:{job:"Show the real timeline.",bring:["Planned vs. actual dates","Hours and anything that got bumped"],do:["Show the weeks planned vs. the weeks you got.","Name the cost in people's time."],done:"The time cost is on the record.",avoid:"Calling it fine when it wasn't."}
- }
-};
-
-/* ---------------- My turn ---------------- */
-var roleSel = $("role"), stageSel = $("stageSel");
-roleSel.innerHTML = ROLES.map(function(r){ return '<option value="'+r[0]+'">'+esc(r[1])+'</option>'; }).join("");
-stageSel.innerHTML = STAGES.map(function(s){ return '<option value="'+s[0]+'">'+esc(s[1].toLowerCase())+'</option>'; }).join("");
-var saved = (store("bb2-turn")||"").split("|");
-if (saved[0] && ROLES.some(function(r){return r[0]===saved[0];})) roleSel.value = saved[0];
-if (saved[1] && STAGES.some(function(s){return s[0]===saved[1];})) stageSel.value = saved[1];
-
-function fit(sel){
-  var m = document.createElement("span"), cs = getComputedStyle(sel);
-  m.style.cssText = "position:absolute;visibility:hidden;white-space:pre;font:"+cs.font+";letter-spacing:"+cs.letterSpacing;
-  m.textContent = sel.options[sel.selectedIndex].text; document.body.appendChild(m);
-  sel.style.width = Math.ceil(m.getBoundingClientRect().width + 8) + "px"; m.remove();
-}
-function roleObj(id){ return ROLES.filter(function(r){return r[0]===id;})[0]; }
-function stageIdx(id){ for (var i=0;i<STAGES.length;i++) if (STAGES[i][0]===id) return i; return 0; }
-
-function renderTurn(){
-  var r = roleSel.value, s = stageSel.value, ro = roleObj(r), si = stageIdx(s);
-  store("bb2-turn", r+"|"+s);
-  fit(roleSel); fit(stageSel);
-  $("strip").innerHTML = STAGES.map(function(st, i){
-    var has = !!C[st[0]][r];
-    return '<button class="stage" role="listitem" data-s="'+st[0]+'"'+(st[0]===s?' aria-current="step"':'')+'><span class="n">'+(i+1)+'</span><span class="t">'+esc(st[1])+'</span><span class="you '+(has?"on":"off")+'">'+(has?"Your turn":"Not you")+'</span></button>';
-  }).join("");
-  var c = C[s][r], st = STAGES[si];
-  var others = ROLES.filter(function(x){ return x[0]!==r && C[s][x[0]]; });
-  var roomHTML = others.length ? '<div class="room">Also involved: '+others.map(function(x){ return '<button type="button" data-r="'+x[0]+'">'+esc(x[2])+'</button>'; }).join("")+'</div>' : '<div class="room">Nobody else has a job here.</div>';
-  var next = null;
-  for (var i=si+1;i<STAGES.length;i++){ if (C[STAGES[i][0]][r]) { next = STAGES[i]; break; } }
-  var nextHTML = next ? '<button class="btn ghost" type="button" data-s="'+next[0]+'">Your next turn: '+esc(next[1])+'</button>' : '<span class="room">This is your last turn on this project.</span>';
-  if (!c) {
-    var whoOn = others.map(function(x){ return x[2]; });
-    $("card").innerHTML = '<div class="card"><div class="idle"><p class="room" style="font-weight:500">'+esc(st[1])+' · '+esc(ro[2])+'</p><h2>Nothing for you at this stage.</h2><p>'+(whoOn.length? esc(whoOn.join(", "))+' '+(whoOn.length>1?"are":"is")+' up. ' : '')+'You don\'t need to attend unless someone asks you to.</p><div>'+nextHTML+'</div></div><div class="card-foot">'+roomHTML+'</div></div>';
-    return;
-  }
-  var bring = c.bring.length ? '<ul>'+c.bring.map(function(b){ return '<li>'+esc(b)+'</li>'; }).join("")+'</ul>' : '<p>Nothing special.</p>';
-  $("card").innerHTML =
-    '<article class="card">'+
-      '<div class="card-head"><p class="crumb">'+(si+1)+'. '+esc(st[1])+' · <b>'+esc(ro[2])+'</b></p><h2>'+esc(c.job)+'</h2><p class="when">'+esc(st[2])+'.</p></div>'+
-      '<div class="cols">'+
-        '<div class="col"><h3>Bring</h3>'+bring+'</div>'+
-        '<div class="col"><h3>Do</h3><ol>'+c.do.map(function(d){ return '<li>'+d.replace(/<a data-go='write'>(.*?)<\/a>/,'<button class="inline-link" type="button" data-go="write">$1</button>')+'</li>'; }).join("")+'</ol></div>'+
-        '<div class="col"><h3>Done when</h3><p>'+esc(c.done)+'</p></div>'+
-      '</div>'+
-      '<div class="avoid"><b>Avoid</b><span>'+esc(c.avoid)+'</span></div>'+
-      '<div class="card-foot">'+roomHTML+nextHTML+'</div>'+
-    '</article>';
-}
-roleSel.addEventListener("change", renderTurn);
-stageSel.addEventListener("change", renderTurn);
-document.addEventListener("click", function(e){
-  var t = e.target.closest("[data-s]"); if (t && $("v-turn").contains(t)) { stageSel.value = t.dataset.s; renderTurn(); return; }
-  var rr = e.target.closest("[data-r]"); if (rr) { roleSel.value = rr.dataset.r; renderTurn(); return; }
-  var g = e.target.closest("[data-go]"); if (g) { show(g.dataset.go); }
-});
-window.addEventListener("resize", function(){ fit(roleSel); fit(stageSel); });
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ fit(roleSel); fit(stageSel); });
-
-/* ---------------- Write the brief ---------------- */
+/* ---------- fields: group, key, name, what, example, strong-looks-like, tip, heading aliases, ref card ---------- */
 var F = [
- ["Start","gtb","Get / To / By","The whole brief in three lines: who, what you want them to do or believe, and the message that moves them. Write it first, then come back and check it at the end.","Get busy dinner deciders who haven't tried Meal Simple\nTo see Meal Simple as a real dinner, not a shortcut\nBy showing it makes the 5 o'clock decision for them",["It fits in three lines","Get matches the target, To matches the behavior, By matches the benefit"],""],
- ["Why","behavior","Desired behavior","What has to change in what the shopper believes, before they'll change what they buy.","Reframe Meal Simple from a shortcut to a way of taking care of my family on a busy night.",["It's a change in belief, not a sales goal","It's in human words"],"Work this one with the creative strategist."],
- ["Why","background","Background","Two or three sentences on what's happening today.","We lose weeknight dinner to takeout and \"the usual.\" Shoppers trust H-E-B, but Meal Simple isn't top of mind at 4:30.",["Three sentences or fewer","Nothing that belongs in another field"],""],
- ["Why","objectives","Objectives","Up to three: business, marketing, perception. Each one gets a number and a date. Mark one marketing objective as primary.","Business: Meal Simple sales +10% vs. last year, FY27\nMarketing (primary): +5% first-time buyers, Mar to May\nPerception: \"makes weeknight dinner easier\" +5 pts in 12 months",["Every objective has a number and a date","One primary marketing objective"],"Not sure which level a goal is? See Objectives in Reference."],
- ["Why","context","Media context","What else H-E-B has in market at the same time.","Value runs Jan to Feb. Spring seasonal foods runs Mar to May: feature spring meals.",["You asked media what else is running"],"Ask the media team."],
- ["Who","target","Strategic target","One person you can picture, and what's on their mind. Add who's overhearing.","Works full time, two kids, shops H-E-B weekly. By 4:30 she has no plan. Overhearing: the family at the table.",["It's one person, not a demographic","You named who's overhearing"],""],
- ["Who","insight","Insight","What they want, why, and what gets in the way. Write it in their voice.","Truth: dinner has to get figured out almost every night.\nMotivation: making a real dinner is how I show my family I care.\nTension: because it has to be real, I won't settle for a shortcut, and that's what makes 5 o'clock so hard.\nOne line: Wanting to make a real dinner is what makes 5 o'clock so hard.",["The tension has a \"but\"","Wanting the thing is what causes the problem","No brand name in it"],"Work this one with the creative strategist."],
- ["Who","media","Media targets","Who the media plan reaches, and when.","Texas households of 2+, dual income with kids first. Afternoon and early evening.",["It's separate from the strategic target"],"Ask the media team for their brief."],
- ["What","benefit","Benefit","The one thing the work has to say.","Meal Simple is a real dinner, decided for you.",["One message. No \"and.\""],""],
- ["What","rtb","Reasons to believe","Facts that prove the benefit.","Full meals in one spot. Ready in about 20 minutes. Less than takeout for four.",["Every one proves the benefit"],""],
- ["What","mandatories","Mandatories","Things the work must include. True requirements only.","Feature the marinated chicken. H-E-B and Meal Simple recognizable in 2 seconds. Spanish versions.",["Nothing here is a nice-to-have"],"Get these from legal, merchants and regions before you send."],
- ["What","considerations","Considerations","Options creative can weigh, but doesn't have to use.","Rotate meals by season. A delivery tag version.",["Anything that changes the shoot is flagged"],""],
- ["What","judge","How we'll judge the work","Three to five things everyone reviews the work against.","Makes a shortcut feel like caring. One message. Works on a phone and at the shelf. Clearly H-E-B.",["Three to five criteria"],"These become the checklist at concept review."],
- ["What","ask","Level of the ask","Platform, activation or execution. If the idea is already decided, it's an execution brief.","Platform. Executions after it's approved.",["You picked one"],""],
- ["How","studio","Studio plan","Photo, video or both, the shoot window, and what's decided vs. still open.","Photo and video in one day: hero chicken plus 3 spring meals. Plan B: chicken only plus existing photography.",["Photo or video is stated","There's a Plan B"],""],
- ["How","raci","RACI","Who's responsible, accountable, consulted and informed.","Brief: MSM responsible, MSM director accountable. Strategist and media consulted. Creative directors informed.",["The R and the A are named"],""],
- ["How","timing","Timing","Pick the work type and live date. The dates fill in.","",["The kickoff date works for the work type and channels"],"Tell the PM team the work type so they can build the timeline."]
+ ["Start","gtb","Get / To / By","The whole brief in three lines: who, what you want them to do or believe, and the message that moves them.","Get busy dinner deciders who haven't tried Meal Simple\nTo see Meal Simple as a real dinner, not a shortcut\nBy showing it makes the 5 o'clock decision for them",["Three lines: Get, To, By","Get matches the target, To matches the behavior, By matches the benefit"],"Write it first, check it last.",["get / to / by","get/to/by","get to by","gtb"],"Get / To / By"],
+ ["Why","behavior","Desired behavior","The shift in what the shopper believes, before they'll change what they buy.","Reframe Meal Simple from a shortcut to a way of taking care of my family on a busy night.",["A change in belief, not a sales goal","Human words, not marketing words"],"Work this one with the creative strategist.",["desired behavior","desired consumer behavior","behavior","the shift"],"Desired behavior"],
+ ["Why","background","Background","Two or three sentences on what's happening today.","We lose weeknight dinner to takeout and \"the usual.\" Shoppers trust H-E-B, but Meal Simple isn't top of mind at 4:30.",["Three sentences or fewer"],"",["background","situation","context and background"],""],
+ ["Why","objectives","Objectives","Up to three: business, marketing, perception. Each gets a number and a date. One marketing objective is primary.","Business: Meal Simple sales +10% vs. last year, FY27\nMarketing (primary): +5% first-time buyers, Mar to May\nPerception: \"makes weeknight dinner easier\" +5 pts in 12 months",["Every objective has a number and a date","Business, marketing and perception are each named","One is marked primary"],"These get revisited at the post-mortem.",["objectives","objective","goals","kpis"],"Objectives"],
+ ["Why","context","Media context","What else H-E-B has in market at the same time.","Value runs Jan to Feb. Spring seasonal foods runs Mar to May: feature spring meals.",["Names what else is running and when"],"Ask the media team.",["media context","in-market context","what else is running"],""],
+ ["Who","target","Strategic target","One person you can picture, and what's on their mind. Add who's overhearing.","Works full time, two kids, shops H-E-B weekly. By 4:30 she has no plan. Overhearing: the family at the table.",["One person, not a demographic","Names who's overhearing"],"",["strategic target","target","target audience","audience"],"Targets"],
+ ["Who","insight","Insight","What they want, why, and what gets in the way, in their voice.","Truth: dinner has to get figured out almost every night.\nMotivation: making a real dinner is how I show my family I care.\nTension: because it has to be real, I won't settle for a shortcut, and that's what makes 5 o'clock so hard.",["Truth, motivation and tension are all there","The tension has a \"but\" or a \"because\"","The motivation causes the tension","No brand name"],"Work this one with the creative strategist.",["insight","consumer insight","key insight"],"The insight formula"],
+ ["Who","media","Media target","Who the media plan reaches, and when.","Texas households of 2+, dual income with kids first. Afternoon and early evening.",["Separate from the strategic target"],"Ask the media team for their brief.",["media target","media targets","media audience"],"Targets"],
+ ["What","benefit","Benefit","The one thing the work has to say.","Meal Simple is a real dinner, decided for you.",["One message, one sentence","No \"and\""],"One message gets remembered. Four don't.",["benefit","key benefit","single-minded proposition","smp","key message","message"],"One benefit"],
+ ["What","rtb","Reasons to believe","Facts that prove the benefit.","Full meals in one spot. Ready in about 20 minutes. Less than takeout for four.",["Two to four facts","Every one proves the benefit"],"",["reasons to believe","reason to believe","rtb","rtbs","support"],""],
+ ["What","mandatories","Mandatories","What the work must include. True requirements only.","Feature the marinated chicken. H-E-B and Meal Simple recognizable in 2 seconds. Spanish versions.",["Only real requirements"],"Get these from legal, merchants and regions before you send.",["mandatories","mandatory","requirements","must haves","must-haves"],""],
+ ["What","considerations","Considerations","Options creative can weigh, but doesn't have to use.","Rotate meals by season. A delivery tag version.",["Anything that changes the shoot is flagged"],"",["considerations","nice to haves","nice-to-haves"],""],
+ ["What","judge","How we'll judge the work","Three to five things everyone reviews the work against.","Makes a shortcut feel like caring. One message. Works on a phone and at the shelf. Clearly H-E-B.",["Three to five criteria"],"These become the checklist at concept review.",["how we'll judge the work","how we will judge the work","success criteria","evaluation criteria","judging criteria"],"CARDS"],
+ ["What","ask","Level of the ask","Platform, activation or execution.","Platform. Executions after it's approved.",["Names one: platform, activation or execution"],"If the idea is already decided, it's an execution brief.",["level of the ask","level of ask","the ask","ask"],"Words"],
+ ["How","studio","Studio plan","Photo, video or both, the shoot window, what's decided and what's open.","Photo and video in one day: hero chicken plus 3 spring meals. Plan B: chicken only plus existing photography.",["Says photo, video or both","Has a Plan B"],"Bring the studio in at kickoff, not after concepts.",["studio plan","studio","production","shoot"],"Studio timing"],
+ ["How","raci","RACI","Who's responsible, accountable, consulted and informed.","Responsible: MSM. Accountable: MSM director. Consulted: strategist, media. Informed: creative directors.",["Names the R and the A","One person is accountable"],"",["raci","roles","team"],"RACI"],
+ ["How","timing","Timing","Work type, live date, kickoff.","Standard, 13 weeks. Kickoff Thu Oct 22. Live Jan 21.",["Names the work type","Has the live date"],"Use Start for these dates.",["timing","timeline","dates","schedule"],"Work types"]
 ];
-var D = {}; try { D = JSON.parse(store("bb2-draft")||"{}") || {}; } catch(e){ D = {}; }
-var cur = 0;
-function save(){ store("bb2-draft", JSON.stringify(D)); }
-function isDone(i){ var f = F[i]; var v = D[f[1]]||""; var ck = D["ck_"+f[1]]||[]; var allck = f[5].every(function(_,j){ return ck[j]; }); if (f[1]==="timing") return !!D.live && allck; return v.trim().length>0 && allck; }
+var BRAND = /\bh-?e-?b\b|meal simple|central market|joe v'?s/i;
+var MONTH = /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\b|\bq[1-4]\b|\bfy\s?\d{2,4}\b|\b20\d{2}\b|\bmonths?\b|\bweeks?\b|\byear\b|\bby (end|the end)\b|\d{1,2}\/\d{1,2}/i;
+var NUM = /[+\-]?\d+(\.\d+)?\s*(%|pts?|points|x\b|k\b|m\b)|\$\s?\d|\b\d+(\.\d+)?\b/i;
+function sentences(t){ return t.split(/(?<=[.!?])\s+/).filter(function(s){ return s.trim().length>2; }); }
+function lines(t){ return t.split(/\n+/).map(function(s){ return s.replace(/^[\s\-•*·\d.)]+/,"").trim(); }).filter(Boolean); }
 
-function renderList(){
-  var g = "", h = "";
-  F.forEach(function(f,i){
-    if (f[0]!==g){ g=f[0]; h += '<div class="grp">'+esc(g)+'</div>'; }
-    h += '<button type="button" data-i="'+i+'"'+(i===cur?' aria-current="true"':'')+'><span class="st'+(isDone(i)?" done":"")+'"></span>'+esc(f[2])+'</button>';
-  });
-  h += '<div class="grp">Finish</div><button type="button" data-i="'+F.length+'"'+(cur===F.length?' aria-current="true"':'')+'><span class="st'+(F.every(function(_,i){return isDone(i);})?" done":"")+'"></span>Ready to send</button>';
-  $("flist").innerHTML = h;
+/* each check returns array of [ok, label]; first label of a failed item drives the fix text */
+function grade(key, t){
+  t = (t||"").trim(); var r = [];
+  if (!t) return {s:"r", items:[[false,"Missing"]]};
+  var L = lines(t), low = t.toLowerCase();
+  switch(key){
+    case "gtb":
+      var g=/(^|\n)\s*get\b/i.test(t), to=/(^|\n)\s*to\b/i.test(t), by=/(^|\n)\s*by\b/i.test(t);
+      r.push([g&&to&&by,"Has a Get, a To and a By line"]); break;
+    case "behavior":
+      var sales=/\b(sales|revenue|units|buy more|purchase|increase|drive|grow|lift|share)\b/i.test(t);
+      var belief=/\b(see|believe|think|feel|reframe|from .+ to|realize|know|trust|consider|perceive|view)\b/i.test(t);
+      r.push([belief || !sales,"It's a change in belief, not a sales goal"]); break;
+    case "background":
+      r.push([sentences(t).length<=4,"Three sentences or fewer"]); break;
+    case "objectives":
+      var ol = L.filter(function(x){ return x.length>6; });
+      var full = ol.filter(function(x){ return NUM.test(x) && MONTH.test(x); }).length;
+      r.push([ol.length>0 && full===ol.length,"Every objective has a number and a date"]);
+      r.push([/business/i.test(t)&&/marketing/i.test(t)&&/perception|brand|belief|attitude/i.test(t),"Business, marketing and perception are each named"]);
+      r.push([/primary/i.test(t),"One is marked primary"]); break;
+    case "context":
+      r.push([t.length>25,"Names what else is running and when"]); break;
+    case "target":
+      var demo=/\b(a|w|m|p)\s?\d{2}\s?[-–+]\s?\d{0,2}\b|\b\d{2}\s?[-–]\s?\d{2}\b|\bages?\b|\bmillennials?\b|\bgen ?[xyz]\b|\bhhi\b|\bhouseholds?\b/i.test(t);
+      var person=/\b(she|he|they|her|his|their)\b/i.test(t) || sentences(t).length>=2;
+      r.push([person && !(demo && sentences(t).length<2),"One person, not a demographic"]);
+      r.push([/overhear/i.test(t),"Names who's overhearing"]); break;
+    case "insight":
+      var parts = (/truth/i.test(t)?1:0)+(/motivation|because|so that|matters/i.test(t)?1:0)+(/tension|\bbut\b|\byet\b|however/i.test(t)?1:0);
+      r.push([parts>=3 || (sentences(t).length>=3 && parts>=2),"Truth, motivation and tension are all there"]);
+      r.push([/\bbut\b|\byet\b|however|because|tension/i.test(t),"The tension has a \"but\" or a \"because\""]);
+      r.push([!BRAND.test(t),"No brand name"]); break;
+    case "media":
+      r.push([t.length>15,"Separate from the strategic target"]); break;
+    case "benefit":
+      var one = t.replace(/\s+/g," ");
+      r.push([sentences(one).length<=1,"One message, one sentence"]);
+      r.push([!/\band\b|&|,\s*\w+\s*,/i.test(one),"No \"and\""]); break;
+    case "rtb":
+      var n = Math.max(L.length, sentences(t).length);
+      r.push([n>=2 && n<=5,"Two to four facts"]); break;
+    case "judge":
+      var j = Math.max(L.length, sentences(t).length);
+      r.push([j>=3 && j<=5,"Three to five criteria"]); break;
+    case "ask":
+      r.push([/platform|activation|execution/i.test(t),"Names one: platform, activation or execution"]); break;
+    case "studio":
+      r.push([/photo|video|still|motion/i.test(t),"Says photo, video or both"]);
+      r.push([/plan b|backup|fallback|if not|existing (photo|asset)/i.test(t),"Has a Plan B"]); break;
+    case "raci":
+      r.push([/responsible|\br\s*[:=]/i.test(t)&&/accountable|\ba\s*[:=]/i.test(t),"Names the R and the A"]); break;
+    case "timing":
+      r.push([/marquee|extended|standard|express|revision|pickup/i.test(t),"Names the work type"]);
+      r.push([MONTH.test(t),"Has the live date"]); break;
+    default:
+      r.push([t.length>10,"Filled in"]);
+  }
+  var bad = r.filter(function(x){ return !x[0]; }).length;
+  return {s: bad ? "a" : "g", items:r};
 }
+var FIX = {
+  gtb:"Write three lines. Get: the person. To: what you want them to believe or do. By: the one message.",
+  behavior:"Say what the shopper should believe differently. Leave the sales number for Objectives.",
+  background:"Cut it to three sentences. Move anything else to the field it belongs in.",
+  objectives:"Give each objective a number and a date, label it business, marketing or perception, and mark one primary.",
+  context:"Ask media what else is in market at the same time and name it.",
+  target:"Describe one person and what's on their mind at the moment it matters. Then name who's overhearing.",
+  insight:"Write truth, motivation and tension as three lines. The motivation should be the reason the tension exists. Keep the brand out of it.",
+  media:"Get the media target from the media brief. It's not the same as the strategic target.",
+  benefit:"Pick one message. If there's an \"and,\" one half goes to Reasons to believe.",
+  rtb:"Two to four facts, each one proving the benefit.",
+  mandatories:"List only what the work must include.",
+  considerations:"List what creative may use. Flag anything that changes the shoot.",
+  judge:"Write three to five things you'll judge the work against.",
+  ask:"Say platform, activation or execution.",
+  studio:"Say photo, video or both, and write a Plan B.",
+  raci:"Name who's responsible and the one person who's accountable.",
+  timing:"Add the work type and live date. Start gives you the rest."
+};
+var PRIORITY = ["objectives","insight","target","benefit","behavior","gtb","judge","studio","raci","timing","ask","media","context","rtb","mandatories","background","considerations"];
 
-/* dates */
+/* ---------- dates (from v2) ---------- */
 var WT = [["marquee","Marquee",24,11,9],["extended","Extended (TV)",20,11,9],["standard","Standard",13,8,6],["express","Express",11,7,5],["revision","Revision",7,null,null]];
 var CH = [["tv","TV",20],["sign","Signage prototype",18],["ooh","OOH",13]];
 function parse(s){ if(!s) return null; var p=s.split("-"); return new Date(+p[0],+p[1]-1,+p[2]); }
@@ -432,123 +338,196 @@ function holiday(d){
 }
 function workday(d){ var x=d; while (holiday(x) || x.getDay()===0 || x.getDay()===6) x=add(x,-1); return x; }
 function today(){ var n=new Date(); return new Date(n.getFullYear(),n.getMonth(),n.getDate()); }
+
+var P = {}; try { P = JSON.parse(store("bb3-project")||"{}")||{}; } catch(e){ P = {}; }
+function saveP(){ store("bb3-project", JSON.stringify(P)); }
 function calc(){
-  var live = parse(D.live); if (!live) return null;
-  var w = WT.filter(function(x){return x[0]===(D.wt||"standard");})[0];
+  var live = parse(P.live); if (!live) return null;
+  var w = WT.filter(function(x){return x[0]===(P.wt||"standard");})[0];
   var need = w[2], by = w[1]+" work type";
-  (D.ch||[]).forEach(function(c){ var o = CH.filter(function(x){return x[0]===c;})[0]; if (o && o[2]>need){ need=o[2]; by=o[1]+" minimum"; } });
-  var kick = thu(add(live,-7*need)), brief = add(kick,-6), rows = [["Brief to Jenny, Maureen, Andrea", brief, ""],["Kickoff", kick, ""]];
+  (P.ch||[]).forEach(function(c){ var o = CH.filter(function(x){return x[0]===c;})[0]; if (o && o[2]>need){ need=o[2]; by=o[1]+" minimum"; } });
+  var kick = workday(thu(add(live,-7*need))), brief = workday(add(thu(add(live,-7*need)),-6));
+  var rows = [["Brief due, noon", brief, "Send to Jenny, Maureen and Andrea"],["Kickoff", kick, ""]];
   var shoot = null;
-  if (w[4] && D.shoot !== "none") {
+  if (w[4] && P.shoot !== "none") {
     shoot = mon(add(live,-7*w[4]));
-    rows.push(["Kitchen booked by", add(shoot,-49), "studio"]);
-    rows.push(["Direction locked", add(live,-7*w[3]), ""]);
-    rows.push(["Shoot, week of", shoot, "studio"]);
-  } else if (w[3]) rows.push(["Direction locked", add(live,-7*w[3]), ""]);
-  rows.forEach(function(r){ r[1] = workday(r[1]); });
-  brief = rows[0][1]; kick = rows[1][1];
+    rows.push(["Book the kitchen by", workday(add(shoot,-49)), "Studio"]);
+    rows.push(["Crew booked", workday(add(shoot,-28)), "Studio"]);
+    rows.push(["Pre-pro", workday(add(shoot,-14)), "Studio"]);
+    rows.push(["Direction locked", workday(add(live,-7*w[3])), ""]);
+    rows.push(["Shoot, week of", shoot, "Studio"]);
+  } else if (w[3]) rows.push(["Direction locked", workday(add(live,-7*w[3])), ""]);
   rows.push(["Live", live, ""]);
   rows.sort(function(a,b){ return a[1]-b[1]; });
   var flags = [];
   if (brief < today()) flags.push("The brief was due "+fmt(brief)+", set by the "+by+". Talk to the PM team and the studio about what to cut or move.");
-  if (shoot && add(shoot,-49) < kick) flags.push("The kitchen needs booking before kickoff. Tell the studio now.");
-  return {rows:rows, flags:flags, need:need, by:by};
+  if (shoot && add(shoot,-49) < kick) flags.push("The kitchen has to be booked before kickoff. Tell the studio now.");
+  return {rows:rows, flags:flags, need:need, by:by, w:w};
 }
 
-function renderField(){
-  renderList();
-  var p = $("fpanel");
-  if (cur === F.length) { renderFinish(); return; }
-  var f = F[cur], key = f[1], ck = D["ck_"+key]||[];
-  var h = '<p class="step">'+(cur+1)+' of '+F.length+' · '+esc(f[0])+'</p><h2>'+esc(f[2])+'</h2><p class="what">'+esc(f[3])+'</p>';
-  if (key === "timing") {
-    h += '<div class="dates"><label>Work type<select id="wt">'+WT.map(function(w){ return '<option value="'+w[0]+'"'+((D.wt||"standard")===w[0]?" selected":"")+'>'+w[1]+', '+w[2]+' weeks</option>'; }).join("")+'</select></label>'+
-         '<label>Live date<input type="date" id="live" value="'+esc(D.live||"")+'"></label>'+
-         '<label>Shoot<select id="shoot"><option value="yes"'+(D.shoot!=="none"?" selected":"")+'>New photo or video</option><option value="none"'+(D.shoot==="none"?" selected":"")+'>No new shoot</option></select></label></div>'+
-         '<div class="chk" style="margin-top:12px"><span class="lab">Channels with their own minimum</span><div style="display:flex;flex-wrap:wrap;gap:6px 18px">'+CH.map(function(c){ return '<label><input type="checkbox" class="chx" value="'+c[0]+'"'+((D.ch||[]).indexOf(c[0])>=0?" checked":"")+'> '+c[1]+', '+c[2]+' weeks</label>'; }).join("")+'</div></div><div id="dateout"></div>';
-  } else {
-    h += '<label for="fv" style="position:absolute;left:-9999px">'+esc(f[2])+'</label><textarea id="fv" placeholder="Write it here">'+esc(D[key]||"")+'</textarea>';
-    h += '<div class="ex"><b>Example: Meal Simple</b>'+esc(f[4]).replace(/\n/g,"<br>")+'<div class="use"><button class="inline-link" type="button" id="useEx">Paste the example to edit</button></div></div>';
-  }
-  h += '<div class="chk"><span class="lab">Check before you move on</span>'+f[5].map(function(c,j){ return '<label><input type="checkbox" class="ck" data-j="'+j+'"'+(ck[j]?" checked":"")+'> '+esc(c)+'</label>'; }).join("")+'</div>';
-  if (f[6]) h += '<p class="who"><b>Tip:</b> '+esc(f[6])+'</p>';
-  h += '<div class="nav"><button class="btn ghost" type="button" id="prev"'+(cur===0?" disabled":"")+'>Back</button><button class="btn red" type="button" id="next">'+(cur===F.length-1?"Finish":"Next: "+esc(F[cur+1][2]))+'</button></div>';
-  p.innerHTML = h;
-  var ta = $("fv"); if (ta) ta.addEventListener("input", function(){ D[key]=ta.value; save(); renderList(); });
-  var ue = $("useEx"); if (ue) ue.addEventListener("click", function(){ ta.value = f[4]; D[key]=f[4]; save(); renderList(); ta.focus(); });
-  [].forEach.call(p.querySelectorAll(".ck"), function(x){ x.addEventListener("change", function(){ var a = D["ck_"+key]||[]; a[+x.dataset.j]=x.checked; D["ck_"+key]=a; save(); renderList(); }); });
-  if (key === "timing") {
-    function upd(){ D.wt=$("wt").value; D.live=$("live").value; D.shoot=$("shoot").value; D.ch=[].filter.call(p.querySelectorAll(".chx"),function(x){return x.checked;}).map(function(x){return x.value;}); save(); renderList(); drawDates(); }
-    ["wt","live","shoot"].forEach(function(id){ $(id).addEventListener("change", upd); $(id).addEventListener("input", upd); });
-    [].forEach.call(p.querySelectorAll(".chx"), function(x){ x.addEventListener("change", upd); });
-    drawDates();
-  }
-  $("prev").addEventListener("click", function(){ if (cur>0){ cur--; renderField(); window.scrollTo(0,0); } });
-  $("next").addEventListener("click", function(){ cur++; renderField(); window.scrollTo(0,0); });
+/* ---------- START ---------- */
+$("wt").innerHTML = WT.map(function(w){ return '<option value="'+w[0]+'">'+w[1]+', '+w[2]+' weeks</option>'; }).join("");
+$("chs").innerHTML = CH.map(function(c){ return '<label><input type="checkbox" value="'+c[0]+'"> '+c[1]+', '+c[2]+' wks</label>'; }).join("");
+$("name").value = P.name||""; $("wt").value = P.wt||"standard"; $("live").value = P.live||""; $("shoot").value = P.shoot||"yes"; $("media").value = P.media||"yes";
+[].forEach.call($("chs").querySelectorAll("input"), function(x){ x.checked = (P.ch||[]).indexOf(x.value)>=0; });
+function readStart(){
+  P.name=$("name").value; P.wt=$("wt").value; P.live=$("live").value; P.shoot=$("shoot").value; P.media=$("media").value;
+  P.ch=[].filter.call($("chs").querySelectorAll("input"),function(x){return x.checked;}).map(function(x){return x.value;});
+  saveP(); drawStart();
 }
-function drawDates(){
-  var o = $("dateout"); if (!o) return; var r = calc();
-  if (!r) { o.innerHTML = '<p class="who">Pick a live date to see your dates.</p>'; return; }
-  var t = today();
-  o.innerHTML = '<p class="who">This job needs <b>'+r.need+' weeks</b>, set by the '+esc(r.by)+'.</p><div class="dateout">'+r.rows.map(function(x){ var late = x[1]<t && x[0]!=="Live"; return '<div class="'+x[2]+'"><span>'+esc(x[0])+'</span><span class="'+(late?"late":"")+'">'+fmt(x[1])+(late?" (passed)":"")+'</span></div>'; }).join("")+'</div>'+r.flags.map(function(f){ return '<p class="flag">'+esc(f)+'</p>'; }).join("");
+["name","wt","live","shoot","media"].forEach(function(id){ $(id).addEventListener("input", readStart); $(id).addEventListener("change", readStart); });
+$("chs").addEventListener("change", readStart);
+function drawStart(){
+  var r = calc(), t = today(), o = $("dateout");
+  if (!r) o.innerHTML = '<p class="empty">Pick a live date to see your brief due date, kickoff and studio dates.</p>';
+  else o.innerHTML = '<p style="margin:0 0 8px;font-size:14px">This job needs <b>'+r.need+' weeks</b>, set by the '+esc(r.by)+'.</p><ul class="dates">'+r.rows.map(function(x){ var late = x[1]<t && x[0]!=="Live"; return '<li><span><b>'+esc(x[0])+'</b>'+(x[2]?'<span class="tag">'+esc(x[2])+'</span>':'')+'</span><span class="'+(late?"late":"")+'">'+fmt(x[1])+(late?" (passed)":"")+'</span></li>'; }).join("")+'</ul>'+r.flags.map(function(f){ return '<p class="flag">'+esc(f)+'</p>'; }).join("");
+  var ppl = [
+    ["Andrea, creative strategist","Before you write the desired behavior and insight. She owns the template."],
+    ["PM team","Tell them the work type"+(r?" ("+r.w[1]+")":"")+" so they can build the timeline."]
+  ];
+  if (P.media!=="no") ppl.push(["Media team","Ask what else is in market and get their media brief for the media target."]);
+  if (P.shoot!=="none" && !(r && !r.w[4])) ppl.push(["Studio (Liz)","Ask for a hold now"+(r?", sized for "+r.w[1]:"")+". Kitchen books 7 to 9 weeks before the shoot."]);
+  ppl.push(["Legal, merchants, regions","Collect mandatories before Friday, not after kickoff."]);
+  $("people").innerHTML = ppl.map(function(p){ return '<li><b>'+esc(p[0])+'</b>'+esc(p[1])+'</li>'; }).join("");
 }
-function briefText(){
-  var out = [];
-  F.forEach(function(f){
-    if (f[1]==="timing"){ var r = calc(); out.push("TIMING\n"+(r ? (WT.filter(function(w){return w[0]===(D.wt||"standard");})[0][1])+", "+r.need+" weeks ("+r.by+")\n"+r.rows.map(function(x){ return x[0]+": "+fmt(x[1]); }).join("\n") : "[live date needed]")); }
-    else out.push(f[2].toUpperCase()+"\n"+((D[f[1]]||"").trim()||"[not filled in]"));
-  });
-  return out.join("\n\n");
-}
-function renderFinish(){
-  var n = F.filter(function(_,i){ return isDone(i); }).length, all = n===F.length;
-  var miss = F.map(function(f,i){ return isDone(i)?"":'<button type="button" data-i="'+i+'">'+esc(f[2])+'</button>'; }).join("");
-  $("fpanel").innerHTML = '<div class="done-panel"><p class="step">Ready to send</p><h2>'+(all?"Ready to send Friday at noon.":(F.length-n)+" fields to go.")+'</h2><p class="what">'+(all?"Check it with Brief Coach (in Reference), copy it into the 2027 brief template, and send it to Jenny, Maureen and Andrea. Tell the PM team the work type.":"A field counts as done when it's filled in and its checks are ticked.")+'</p>'+
-    '<div class="meter"><i style="width:'+(n/F.length*100)+'%"></i></div><p class="who">'+n+' of '+F.length+' fields done</p>'+(miss?'<div class="missing">'+miss+'</div>':'')+
-    '<div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn red" type="button" id="copyBrief">Copy the brief</button><button class="btn ghost" type="button" id="clearBrief">Start a new brief</button><span class="toast" id="toast" role="status"></span></div>'+
-    '<div class="out" id="outText"></div></div>';
-  $("outText").textContent = briefText();
-  $("copyBrief").addEventListener("click", function(){
-    var t = $("toast");
-    try { navigator.clipboard.writeText(briefText()).then(function(){ t.textContent="Copied."; }, function(){ t.textContent="Copy was blocked. Select the text below and copy it."; }); } catch(e){ t.textContent="Copy was blocked. Select the text below and copy it."; }
-  });
-  var cb = $("clearBrief"), armed = false;
-  cb.addEventListener("click", function(){
-    if (!armed){ armed = true; cb.textContent = "Click again to clear everything"; return; }
-    D = {}; save(); cur = 0; renderField();
-  });
-}
-$("flist").addEventListener("click", function(e){ var b = e.target.closest("[data-i]"); if (b){ cur = +b.dataset.i; renderField(); } });
-$("fpanel").addEventListener("click", function(e){ var b = e.target.closest(".missing [data-i]"); if (b){ cur = +b.dataset.i; renderField(); } });
 
-/* ---------------- Reference ---------------- */
+/* field coach */
+var cur = 0, DR = {}; try { DR = JSON.parse(store("bb3-fields")||"{}")||{}; } catch(e){ DR = {}; }
+function drawList(){
+  var g="", h="";
+  F.forEach(function(f,i){
+    if (f[0]!==g){ g=f[0]; h+='<div class="g">'+esc(g)+'</div>'; }
+    var st = DR[f[1]] ? grade(f[1],DR[f[1]]).s : "";
+    h+='<button type="button" data-i="'+i+'"'+(i===cur?' aria-current="true"':'')+'><span class="dot '+st+'"></span>'+esc(f[2])+'</button>';
+  });
+  $("flist").innerHTML = '<div class="g" style="color:var(--ink)">Field coach</div>'+h;
+}
+function drawField(){
+  drawList();
+  var f = F[cur], k = f[1], v = DR[k]||"";
+  var h = '<p class="hint" style="margin:0 0 4px">'+(cur+1)+' of '+F.length+' · '+esc(f[0])+'</p><h2>'+esc(f[2])+'</h2><p style="margin:0;color:var(--sub)">'+esc(f[3])+'</p>';
+  h += '<h3 style="margin-top:18px">What strong looks like</h3><div class="ex">'+esc(f[4])+'</div>';
+  h += '<h3 style="margin-top:18px">Try your version</h3><textarea id="fv" class="serif" rows="4" placeholder="Optional. Paste or draft this field to check it.">'+esc(v)+'</textarea>';
+  h += '<ul class="checks" id="fchecks" style="margin-top:8px"></ul>';
+  if (f[6]) h += '<p class="tip"><b>Tip:</b> '+esc(f[6])+'</p>';
+  h += '<div style="display:flex;justify-content:space-between;margin-top:18px"><button class="btn" id="prev"'+(cur===0?' disabled':'')+'>Back</button>'+(cur<F.length-1?'<button class="btn dark" id="next">Next: '+esc(F[cur+1][2])+'</button>':'<button class="btn dark" id="tocheck">Draft done? Check it</button>')+'</div>';
+  $("fpanel").innerHTML = h;
+  function drawChecks(){
+    var val = $("fv").value, gr = val.trim() ? grade(k,val) : null;
+    $("fchecks").innerHTML = f[5].map(function(c){
+      var it = gr && gr.items.filter(function(x){ return x[1]===c; })[0];
+      var cls = !gr ? "" : (it ? (it[0]?"g":"a") : "");
+      return '<li><span class="dot '+cls+'"></span><span>'+esc(c)+(gr && !it ? ' <span class="hint">(check this one yourself)</span>':'')+'</span></li>';
+    }).join("");
+  }
+  $("fv").addEventListener("input", function(){ DR[k]=$("fv").value; store("bb3-fields",JSON.stringify(DR)); drawChecks(); drawList(); });
+  drawChecks();
+  $("prev").addEventListener("click", function(){ cur--; drawField(); });
+  if ($("next")) $("next").addEventListener("click", function(){ cur++; drawField(); });
+  if ($("tocheck")) $("tocheck").addEventListener("click", function(){ show("check"); });
+}
+$("flist").addEventListener("click", function(e){ var b=e.target.closest("[data-i]"); if(b){ cur=+b.dataset.i; drawField(); } });
+
+/* ---------- CHECK ---------- */
+function splitBrief(text){
+  var heads = [];
+  F.forEach(function(f){ f[7].concat([f[2].toLowerCase()]).forEach(function(a){ heads.push([a,f[1]]); }); });
+  heads.sort(function(a,b){ return b[0].length-a[0].length; });
+  var out = {}, curKey = null, found = 0, pre = [];
+  text.replace(/\r/g,"").split("\n").forEach(function(line){
+    var clean = line.replace(/^[\s#*_\d.)]+/,"").replace(/[*_]+/g,"").trim(), lc = clean.toLowerCase(), hit = null, rest = "";
+    for (var i=0;i<heads.length;i++){
+      var a = heads[i][0];
+      if (lc===a || lc===a+":" || lc.indexOf(a+":")===0 || (lc.indexOf(a)===0 && clean.length<=a.length+3 && clean===clean.toUpperCase())){ hit = heads[i][1]; rest = clean.slice(a.length).replace(/^\s*:?\s*/,""); break; }
+    }
+    if (hit && !(hit in out)){ curKey = hit; out[hit] = rest ? rest+"\n" : ""; found++; return; }
+    if (curKey) out[curKey] += line+"\n"; else pre.push(line);
+  });
+  if (!("gtb" in out)) { var m = text.match(/(^|\n)\s*get\b[^\n]*\n\s*to\b[^\n]*\n\s*by\b[^\n]*/i); if (m) out.gtb = m[0]; }
+  return {f:out, found:found};
+}
+function ring(n,tot){
+  var r=36, c=2*Math.PI*r, p=n/tot, col = p>=0.85?"#1F7A45":(p>=0.5?"#B76E00":"#C8102E");
+  return '<svg class="ring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="'+r+'" fill="none" stroke="#E4E0D9" stroke-width="7"/><circle cx="42" cy="42" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+(c*p)+' '+c+'" transform="rotate(-90 42 42)"/><text x="42" y="47" text-anchor="middle" font-size="18" font-weight="600" fill="#1C1B19" font-family="Instrument Sans">'+n+'/'+tot+'</text></svg>';
+}
+var LAST = null;
+function runCheck(){
+  var text = $("paste").value; store("bb3-paste", text);
+  if (!text.trim()){ $("result").innerHTML='<div class="card"><p class="empty">Paste a brief first.</p></div>'; return; }
+  var sp = splitBrief(text);
+  if (sp.found < 3){
+    $("result").innerHTML = '<div class="card"><h2>I couldn\'t find the field headings.</h2><p style="color:var(--sub)">Paste the whole brief with its headings, like "Objectives" and "Insight" on their own lines. Or check one field at a time in the field coach on Start.</p><button class="btn" id="tostart">Open the field coach</button></div>';
+    $("tostart").addEventListener("click", function(){ show("start"); $("coach").scrollIntoView(); });
+    return;
+  }
+  var G = {}; F.forEach(function(f){ G[f[1]] = grade(f[1], sp.f[f[1]]||""); });
+  var strong = F.filter(function(f){ return G[f[1]].s==="g"; }).length;
+  var reds = F.filter(function(f){ return G[f[1]].s==="r"; });
+  var fixes = PRIORITY.filter(function(k){ return G[k].s!=="g"; }).slice(0,3);
+  var ready = reds.length===0 && fixes.filter(function(k){ return ["objectives","insight","target","benefit","behavior","gtb"].indexOf(k)>=0; }).length===0;
+  var verdict = ready ? "Ready to send" : (strong>=12 ? "Close. Fix these and check again." : "Not ready to send");
+  // get to by
+  var gt = sp.f.gtb||"", gl = {};
+  ["get","to","by"].forEach(function(w){ var m = gt.match(new RegExp("(^|\\n)\\s*"+w+"\\b[:\\s]*([^\\n]*)","i")); gl[w] = m && m[2].trim() ? m[2].trim() : null; });
+  function gline(w,lab){ return '<div><b>'+lab+'</b>'+(gl[w]?esc(gl[w]):'<span class="gap">can\'t tell from this brief</span>')+'</div>'; }
+  var name = F.reduce(function(o,f){ o[f[1]]=f; return o; },{});
+  var open = F.filter(function(f){ return G[f[1]].s!=="g"; }).map(function(f){ return f[2]; });
+  LAST = "Brief check: "+strong+" of "+F.length+" fields strong. "+(open.length?"Still open: "+open.join(", ")+".":"Nothing open.");
+  var h = '<div class="card"><div class="score">'+ring(strong,F.length)+'<div><div class="verdict">'+verdict+'</div><div style="color:var(--sub);font-size:14px">'+strong+' of '+F.length+' fields strong'+(reds.length?', '+reds.length+' missing':'')+'</div></div></div></div>';
+  h += '<div class="card" style="margin-top:14px"><h3>The brief in three lines, as written</h3><div class="gtb">'+gline("get","Get")+gline("to","To")+gline("by","By")+'</div></div>';
+  if (fixes.length){
+    h += '<h3 style="margin:22px 0 10px">Fix these first</h3>';
+    fixes.forEach(function(k,i){
+      var f = name[k], fail = G[k].items.filter(function(x){ return !x[0]; })[0];
+      h += '<div class="fix"><div class="k">'+(i+1)+' · '+esc(f[2]).toUpperCase()+' · '+(G[k].s==="r"?"missing":esc(fail?fail[1].toLowerCase():"weak"))+'</div><p>'+esc(FIX[k])+'</p><p style="margin-top:8px;display:flex;gap:14px"><button class="link" data-coach="'+k+'">See a strong example</button>'+(f[8]?'<button class="link" data-ref="'+esc(f[8])+'">The rule</button>':'')+'</p></div>';
+    });
+  }
+  h += '<h3 style="margin:22px 0 10px">Every field</h3><div class="fgrid">'+F.map(function(f){ return '<button data-coach="'+f[1]+'"><span class="dot '+G[f[1]].s+'"></span>'+esc(f[2])+'</button>'; }).join("")+'</div>';
+  h += '<div class="legend"><span><span class="dot g"></span>Strong</span><span><span class="dot a"></span>There, needs work</span><span><span class="dot r"></span>Missing</span></div>';
+  h += '<div class="card" style="margin-top:22px"><h3>Send it</h3><p style="margin:0 0 10px;font-size:14px">Fix, paste again, check again. When nothing is red, send it Friday at noon to Jenny, Maureen and Andrea with this line at the top:</p><div class="ex" style="margin-top:0">'+esc(LAST)+'</div><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn primary" id="copysum">Copy the summary</button><button class="btn" id="coach2">Deeper check in Brief Coach</button><span class="toast" id="toast" role="status"></span></div><p class="note">Brief Coach copies your brief, then opens Copilot. Paste it there.</p></div>';
+  $("result").innerHTML = h;
+  $("copysum").addEventListener("click", function(){ copy(LAST); });
+  $("coach2").addEventListener("click", function(){ copy("Check this brief against the LPA brief rules. Give me the three fixes that matter most. Don't rewrite it.\n\n"+text); window.open(COPILOT,"_blank","noopener"); });
+}
+function copy(t){ var o=$("toast"); try{ navigator.clipboard.writeText(t).then(function(){ if(o) o.textContent="Copied."; }, function(){ if(o) o.textContent="Copy was blocked. Select and copy it."; }); }catch(e){ if(o) o.textContent="Copy was blocked. Select and copy it."; } }
+$("result").addEventListener("click", function(e){
+  var c = e.target.closest("[data-coach]"), r = e.target.closest("[data-ref]");
+  if (c){ F.forEach(function(f,i){ if(f[1]===c.dataset.coach) cur=i; }); show("start"); drawField(); $("coach").scrollIntoView(); }
+  if (r){ show("ref"); var el = document.querySelector('[data-card="'+r.dataset.ref+'"]'); if (el){ el.classList.add("hl"); el.scrollIntoView({block:"center"}); setTimeout(function(){ el.classList.remove("hl"); },2500); } }
+});
+var SAMPLE = "MEAL SIMPLE SPRING (sample draft)\n\nBackground\nMeal Simple sales have been flat. We want to remind shoppers it exists and drive more trial in the spring.\n\nDesired behavior\nIncrease Meal Simple purchases among busy families.\n\nObjectives\nGrow Meal Simple sales\nDrive awareness of Meal Simple\nMore people try it\n\nTarget\nW25-54, HHI $50K+, kids in the household\n\nInsight\nBusy moms don't have time to cook, so they want something quick and easy from H-E-B.\n\nBenefit\nMeal Simple is fresh, fast, affordable and delicious.\n\nReasons to believe\nReady in 20 minutes. Lots of options.\n\nMandatories\nH-E-B logo. Meal Simple logo. Spanish versions.\n\nHow we'll judge the work\nIt looks great.\n\nTiming\nStandard. Live in late January.";
+$("run").addEventListener("click", runCheck);
+$("sample").addEventListener("click", function(){ $("paste").value = SAMPLE; runCheck(); });
+$("clear").addEventListener("click", function(){ $("paste").value=""; store("bb3-paste",""); $("result").innerHTML='<div class="card"><p class="empty">Your grade, the brief in three lines, and the top fixes show up here.</p></div>'; });
+$("paste").value = store("bb3-paste")||"";
+
+/* ---------- REFERENCE ---------- */
 var REF = [
- ["Brief Coach","<p>An AI coach that knows this training. Paste your draft and it tells you the three fixes that matter most. It won't write the brief for you.</p><p style='margin-top:12px;display:flex;gap:8px;flex-wrap:wrap'><a class='btn' href='https://m365.cloud.microsoft/chat/?titleId=T_7ce09a41-97bb-7c67-d3f8-12c1f6e7a83c' target='_blank' rel='noopener'>Open in Copilot</a><a class='btn ghost' href='https://vertexaisearch.cloud.google.com/us/home/cid/ebeafb7e-ccd4-43fc-89d3-b08fbe970a20/r/agent/10616432050490371605/session/-' target='_blank' rel='noopener'>Open in Gemini</a></p>"],
- ["The weekly rhythm","<p>Briefs go out Friday at noon to Jenny, Maureen and Andrea. Kickoff is the following Thursday. There's no separate discovery meeting.</p>"],
- ["Work types","<dl><dt>Marquee</dt><dd>24 weeks</dd><dt>Extended</dt><dd>20 weeks, with TV</dd><dt>Standard</dt><dd>13 weeks</dd><dt>Express</dt><dd>11 weeks</dd><dt>Revision</dt><dd>7 weeks, no new shoot</dd><dt>Exact pickup</dt><dd>1 to 5 weeks</dd></dl><p style='margin-top:10px'>Some channels need longer: TV 20 weeks, signage prototype 18, OOH 13. The longest one sets the clock.</p>"],
- ["Objectives","<ul><li><b>Business:</b> the result. Sales, share, growth.</li><li><b>Marketing:</b> the lever. Trial, repeat, frequency, awareness.</li><li><b>Perception:</b> what people think. Moves in 6 to 12 months.</li></ul><p style='margin-top:10px'>Every objective gets a number and a date.</p>"],
- ["The insight formula","<ul><li><b>Truth:</b> what they believe, want or feel.</li><li><b>Motivation:</b> why it matters to them.</li><li><b>Tension:</b> what gets in the way. Usually a \"but.\"</li></ul><p style='margin-top:10px'>The strongest ones: take away the motivation and the problem goes away too.</p>"],
- ["Giving feedback","<ul><li>Listen, write your gut reaction, then check the brief.</li><li>Start with the option you prefer and why.</li><li>Three improvements at most, each tied to the brief.</li><li>Statements, not questions.</li><li>Say what needs to change, not how.</li></ul>"],
+ ["Brief Coach","<p>An AI coach that knows this training. Paste your draft and it gives you the three fixes that matter most. It won't write the brief for you.</p><p style='display:flex;gap:8px;flex-wrap:wrap'><a class='btn' href='"+COPILOT+"' target='_blank' rel='noopener'>Open in Copilot</a><a class='btn' href='"+GEMINI+"' target='_blank' rel='noopener'>Open in Gemini</a></p>"],
+ ["The weekly rhythm","<p>Briefs go out Friday at noon to Jenny, Maureen and Andrea. Kickoff is the following Thursday.</p><p>Get the 2027 brief template from Andrea.</p>"],
+ ["Get / To / By","<ul><li><b>Get:</b> the person.</li><li><b>To:</b> what you want them to believe or do.</li><li><b>By:</b> the one message that moves them.</li></ul><p style='margin-top:8px'>If you can't write it in three lines, the brief isn't done.</p>"],
+ ["Desired behavior","<p>A shift in belief, not a sales goal. \"From a shortcut to a way of taking care of my family\" is a behavior. \"Increase purchases\" is an objective.</p>"],
+ ["Objectives","<ul><li><b>Business:</b> the result. Sales, share, growth.</li><li><b>Marketing:</b> the lever. Trial, repeat, frequency, awareness.</li><li><b>Perception:</b> what people think. Moves in 6 to 12 months.</li></ul><p style='margin-top:8px'>Each one gets a number and a date. Mark one marketing objective primary. They get revisited at the post-mortem.</p>"],
+ ["Targets","<p><b>Strategic target:</b> one person you can picture, and what's on their mind. Name who's overhearing.</p><p><b>Media target:</b> who the plan reaches. It comes from media and it's a different thing.</p>"],
+ ["The insight formula","<ul><li><b>Truth:</b> what they believe, want or feel.</li><li><b>Motivation:</b> why it matters to them.</li><li><b>Tension:</b> what gets in the way. Usually a \"but.\"</li></ul><p style='margin-top:8px'>The strongest ones: take away the motivation and the problem goes away too. Keep the brand out of it.</p>"],
+ ["One benefit","<p>One message gets remembered. Every message you add cuts how much people recall. If there's an \"and,\" pick one and move the other to reasons to believe.</p>"],
+ ["Work types","<dl><dt>Marquee</dt><dd>24 weeks</dd><dt>Extended</dt><dd>20 weeks, with TV</dd><dt>Standard</dt><dd>13 weeks</dd><dt>Express</dt><dd>11 weeks</dd><dt>Revision</dt><dd>7 weeks, no new shoot</dd><dt>Exact pickup</dt><dd>1 to 5 weeks</dd></dl><p style='margin-top:8px'>Channel minimums: TV 20 weeks, signage prototype 18, OOH 13. The longest one sets the clock.</p>"],
+ ["Studio timing","<ul><li>Kitchen booked 7 to 9 weeks before the shoot. Add 4 for location or casting.</li><li>Crew booked 4 weeks before.</li><li>Pre-pro 2 weeks before.</li><li>Hold at kickoff, size it at concept review, confirm or release at approval.</li></ul>"],
  ["CARDS","<dl><dt>Connects</dt><dd>Reaches the target, not us.</dd><dt>Amplifiable</dt><dd>Travels across channels.</dd><dt>Recognizable</dt><dd>People know it's H-E-B.</dd><dt>Distinctive</dt><dd>Stands apart from the category.</dd><dt>Simple</dt><dd>Gets through in a split second.</dd></dl>"],
- ["RACI","<dl><dt>Responsible</dt><dd>Does the work. Speaks first in feedback.</dd><dt>Accountable</dt><dd>One person. Makes the call.</dd><dt>Consulted</dt><dd>Gives input before decisions.</dd><dt>Informed</dt><dd>Kept in the loop.</dd></dl><p style='margin-top:10px'>If the strategy changes, the brief gets rewritten and creative starts over.</p>"],
- ["Studio timing","<ul><li>Kitchen booked 7 to 9 weeks before the shoot. Add 4 for location or casting.</li><li>Crew booked 4 weeks before.</li><li>Pre-pro 2 weeks before.</li><li>Hold at kickoff, size at concept review, confirm or release at approval.</li></ul>"],
- ["When it slips","<ul><li><b>Scope down:</b> fewer items, one hero.</li><li><b>Pay:</b> overtime or outside crew.</li><li><b>Trade:</b> something else moves.</li><li><b>Flight it:</b> launch with what exists, add later.</li><li><b>Move the date.</b></li></ul><p style='margin-top:10px'>Name the cost in people's time, not just budget.</p>"],
- ["Words","<dl><dt>MSM</dt><dd>The marketing manager who writes the brief.</dd><dt>Platform</dt><dd>The one big idea.</dd><dt>Activation</dt><dd>How it shows up in a channel.</dd><dt>Execution</dt><dd>The specific asset.</dd><dt>Pre-pro</dt><dd>The meeting that locks the shoot.</dd><dt>Studio hold</dt><dd>Time held on the studio calendar.</dd></dl>"]
+ ["Giving feedback","<ul><li>Listen, write your gut reaction, then check the brief.</li><li>Start with the option you prefer and why.</li><li>Three improvements at most, each tied to the brief.</li><li>Say what needs to change, not how.</li></ul>"],
+ ["RACI","<dl><dt>Responsible</dt><dd>Does the work. Speaks first in feedback.</dd><dt>Accountable</dt><dd>One person. Makes the call.</dd><dt>Consulted</dt><dd>Gives input before decisions.</dd><dt>Informed</dt><dd>Kept in the loop.</dd></dl><p style='margin-top:8px'>If the strategy changes, the brief gets rewritten and creative starts over.</p>"],
+ ["When it slips","<ul><li><b>Scope down:</b> fewer items, one hero.</li><li><b>Pay:</b> overtime or outside crew.</li><li><b>Trade:</b> something else moves.</li><li><b>Flight it:</b> launch with what exists, add later.</li><li><b>Move the date.</b></li></ul>"],
+ ["Your turn","<p>Got a brief someone else wrote? Run it through Check before kickoff. For what each role does at each stage, see <a href='v2/'>the role guide</a>.</p>"],
+ ["Words","<dl><dt>MSM</dt><dd>The marketing manager who writes the brief.</dd><dt>Platform</dt><dd>The one big idea.</dd><dt>Activation</dt><dd>How it shows up in a channel.</dd><dt>Execution</dt><dd>The specific asset.</dd><dt>Pre-pro</dt><dd>The meeting that locks the shoot.</dd></dl>"]
 ];
-$("refList").innerHTML = REF.map(function(r){ return '<div class="rcard"><h3>'+esc(r[0])+'</h3>'+r[1]+'</div>'; }).join("");
+$("refgrid").innerHTML = REF.map(function(r){ return '<div class="card" data-card="'+esc(r[0])+'"><h3>'+esc(r[0])+'</h3>'+r[1]+'</div>'; }).join("");
 
-/* ---------------- Tabs ---------------- */
-var TABS = {turn:"tab-turn", write:"tab-write", ref:"tab-ref"};
-function show(v){
-  Object.keys(TABS).forEach(function(k){ $(TABS[k]).setAttribute("aria-selected", k===v); $("v-"+k).classList.toggle("on", k===v); });
-  if (v==="write") renderField();
-  window.scrollTo(0,0);
-}
-$("tab-turn").addEventListener("click", function(){ show("turn"); });
-$("tab-write").addEventListener("click", function(){ show("write"); });
-$("tab-ref").addEventListener("click", function(){ show("ref"); });
-
-renderTurn();
+/* ---------- tabs ---------- */
+var T = {start:"t-start",check:"t-check",ref:"t-ref"};
+function show(v){ Object.keys(T).forEach(function(k){ $(T[k]).setAttribute("aria-selected",k===v); $("v-"+k).classList.toggle("on",k===v); }); window.scrollTo(0,0); try{ history.replaceState(null,"","#"+v); }catch(e){} }
+Object.keys(T).forEach(function(k){ $(T[k]).addEventListener("click", function(){ show(k); }); });
+drawStart(); drawField();
+var h0 = (location.hash||"").slice(1); if (T[h0]) show(h0);
 })();
 </script>
 </body>
