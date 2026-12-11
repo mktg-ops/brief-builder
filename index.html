@@ -397,7 +397,7 @@ var GEMINI="https://vertexaisearch.cloud.google.com/us/home/cid/ebeafb7e-ccd4-43
    To change a rule, edit these two arrays. Holidays are in holiday() below. */
 var WT = [["marquee","Marquee",24,11,9],["extended","Extended (TV)",20,11,9],["standard","Standard",13,8,6],["express","Express",11,7,5],["revision","Revision",7,null,null]];
 var CH = [["tv","TV",20],["sign","Signage prototype",18],["ooh","OOH",13]];
-var KITCHEN_WEEKS = 7, CREW_WEEKS = 4, PREPRO_WEEKS = 2;
+var CALENDAR_WEEKS = 8, CREW_WEEKS = 4, PREPRO_WEEKS = 2; /* Liz Zorek, Dec 2026: get on the studio calendar 8 to 10 weeks before the shoot. The tool shows the latest, 8. */
 function parse(s){ if(!s) return null; var p=s.split("-"); if (p.length!==3) return null; var d=new Date(+p[0],+p[1]-1,+p[2]); return isNaN(d)?null:d; }
 function add(d,n){ var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()); x.setDate(x.getDate()+n); return x; }
 function thu(d){ return add(d,-((d.getDay()-4+7)%7)); }
@@ -428,13 +428,15 @@ function calc(){
   var shoot = null, flags = [];
   if (w[4] && P.shoot !== "none") {
     shoot = mon(add(live,-7*w[4]));
-    rows.push(["Book the kitchen by", workday(add(shoot,-7*KITCHEN_WEEKS)), "Studio"]);
+    rows.push(["On the studio calendar by", workday(add(shoot,-7*CALENDAR_WEEKS)), "Studio"]);
     rows.push(["Crew booked", workday(add(shoot,-7*CREW_WEEKS)), "Studio"]);
     rows.push(["Pre-pro", workday(add(shoot,-7*PREPRO_WEEKS)), "Studio"]);
     rows.push(["Direction locked", workday(add(live,-7*w[3])), ""]);
     rows.push(["Shoot, week of", shoot, "Studio"]);
     if (holidayWeek(shoot)) flags.push("The shoot lands in a holiday week. Check studio availability.");
-    if (add(shoot,-7*KITCHEN_WEEKS) <= add(kick,7)) flags.push("The kitchen gets booked around kickoff, so the brief has to say what the shoot needs.");
+    var cal = add(shoot,-7*CALENDAR_WEEKS);
+    if (cal < kick) flags.push("Ask the studio for a hold as soon as you know there will be a shoot, before kickoff. The studio needs 8 to 10 weeks before the shoot, and this work type leaves less than that after kickoff.");
+    else if (cal <= add(kick,7)) flags.push("The studio hold goes in around kickoff, so the brief has to say what the shoot needs.");
     if (need > w[2]) flags.push("The "+by+" moves kickoff earlier, but not the shoot. Confirm the shoot week with the PM team.");
   } else if (w[3]) rows.push(["Direction locked", workday(add(live,-7*w[3])), ""]);
   if (!w[4] && P.shoot !== "none") flags.push(w[1]+" work has no new shoot. If you need one, pick a different work type.");
@@ -936,7 +938,7 @@ function drawCoach(){
     }
     h += nextBtn()+'</div>';
     var ppl = [["Creative strategist","Before you write the desired behavior and insight."],["PM team","Tell them the work type"+(r?" ("+r.w[1]+")":"")+"."],["Media team","Media targets and media context."]];
-    if (P.shoot!=="none" && !(r && !r.w[4])) ppl.push(["Studio lead","Ask for a hold now. The kitchen books 7 to 9 weeks before the shoot."]);
+    if (P.shoot!=="none" && !(r && !r.w[4])) ppl.push(["Studio lead","Ask for a hold now. Get on the studio calendar 8 to 10 weeks before the shoot."]);
     ppl.push(["Legal, merchants, regions","Mandatories, before Friday."]);
     h += '<div class="card"><p class="eyebrow">Bring in now</p><ul class="people">'+ppl.map(function(p){ return '<li><b>'+esc(p[0])+'</b>'+esc(p[1])+'</li>'; }).join("")+'</ul></div>';
     c.innerHTML = h; return;
@@ -1092,7 +1094,7 @@ var CHAPS = [
   ["r-mand","Mandatories and considerations",TP,"<p><b>Mandatories:</b> what must be in the work. Don't repeat deliverables.</p><p><b>Considerations:</b> points to consider, not required.</p>"],
   ["r-types","Work types",L,"<dl><dt>Marquee</dt><dd>24 weeks</dd><dt>Extended (TV)</dt><dd>20 weeks</dd><dt>Standard</dt><dd>13 weeks</dd><dt>Express</dt><dd>11 weeks</dd><dt>Revision</dt><dd>7 weeks</dd><dt>Exact pickup</dt><dd>1 to 5 weeks</dd></dl><p>Weeks count back from the live date to kickoff. Exact pickup isn't in the date tool. Ask the PM team.</p>"],
   ["r-min","Channel minimums",HB,"<dl><dt>TV</dt><dd>20 weeks</dd><dt>Signage prototype</dt><dd>18 weeks</dd><dt>OOH</dt><dd>13 weeks</dd></dl><p>The longer one wins.</p>"],
-  ["r-studio","The studio line",PR,"<ul><li>Kitchen booked 7 to 9 weeks before the shoot. The date tool shows the latest, 7. Add 4 for location or casting.</li><li>Crew 4 weeks before. Pre-pro 2 weeks before.</li><li>Hold at kickoff, size it at concept review, confirm or release at approval.</li></ul><p>Put the Plan B in Executional considerations.</p>"],
+  ["r-studio","The studio line",HB,"<ul><li>Get on the studio calendar 8 to 10 weeks before the shoot. The calendar is usually booked 6 to 8 weeks out. The date tool shows the latest, 8.</li><li>You don't need full creative that early. A hold with the dates and photo, video or both is enough.</li><li>Ask earliest when the job needs both video and stills. Freelance crew is hard to book.</li><li>Add 4 weeks for location or casting. Crew 4 weeks before. Pre-pro 2 weeks before.</li><li>Hold early, size it at concept review, confirm or release at approval.</li></ul><p>Put the Plan B in Executional considerations.</p>"],
   ["r-raci","RACI",TP,"<dl><dt>Responsible</dt><dd>Project leader, typically an MSM. More than one allowed.</dd><dt>Accountable</dt><dd>Final approver, typically an MSM director. Exactly one per decision.</dd><dt>Consulted</dt><dd>Input before decisions. Jenny and Maureen get the brief before creative is briefed.</dd><dt>Informed</dt><dd>Status updates, not a default approver.</dd></dl>"],
   ["r-slip","Levers when it slips",PR,"<ul><li><b>Scope down:</b> fewer items, one hero.</li><li><b>Pay:</b> overtime or outside crew.</li><li><b>Trade:</b> something else moves.</li><li><b>Flight it:</b> launch with what exists.</li><li><b>Move the date.</b></li></ul>"]
  ]],

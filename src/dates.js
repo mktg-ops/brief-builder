@@ -4,7 +4,7 @@
    To change a rule, edit these two arrays. Holidays are in holiday() below. */
 var WT = [["marquee","Marquee",24,11,9],["extended","Extended (TV)",20,11,9],["standard","Standard",13,8,6],["express","Express",11,7,5],["revision","Revision",7,null,null]];
 var CH = [["tv","TV",20],["sign","Signage prototype",18],["ooh","OOH",13]];
-var KITCHEN_WEEKS = 7, CREW_WEEKS = 4, PREPRO_WEEKS = 2;
+var CALENDAR_WEEKS = 8, CREW_WEEKS = 4, PREPRO_WEEKS = 2; /* Liz Zorek, Dec 2026: get on the studio calendar 8 to 10 weeks before the shoot. The tool shows the latest, 8. */
 function parse(s){ if(!s) return null; var p=s.split("-"); if (p.length!==3) return null; var d=new Date(+p[0],+p[1]-1,+p[2]); return isNaN(d)?null:d; }
 function add(d,n){ var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()); x.setDate(x.getDate()+n); return x; }
 function thu(d){ return add(d,-((d.getDay()-4+7)%7)); }
@@ -35,13 +35,15 @@ function calc(){
   var shoot = null, flags = [];
   if (w[4] && P.shoot !== "none") {
     shoot = mon(add(live,-7*w[4]));
-    rows.push(["Book the kitchen by", workday(add(shoot,-7*KITCHEN_WEEKS)), "Studio"]);
+    rows.push(["On the studio calendar by", workday(add(shoot,-7*CALENDAR_WEEKS)), "Studio"]);
     rows.push(["Crew booked", workday(add(shoot,-7*CREW_WEEKS)), "Studio"]);
     rows.push(["Pre-pro", workday(add(shoot,-7*PREPRO_WEEKS)), "Studio"]);
     rows.push(["Direction locked", workday(add(live,-7*w[3])), ""]);
     rows.push(["Shoot, week of", shoot, "Studio"]);
     if (holidayWeek(shoot)) flags.push("The shoot lands in a holiday week. Check studio availability.");
-    if (add(shoot,-7*KITCHEN_WEEKS) <= add(kick,7)) flags.push("The kitchen gets booked around kickoff, so the brief has to say what the shoot needs.");
+    var cal = add(shoot,-7*CALENDAR_WEEKS);
+    if (cal < kick) flags.push("Ask the studio for a hold as soon as you know there will be a shoot, before kickoff. The studio needs 8 to 10 weeks before the shoot, and this work type leaves less than that after kickoff.");
+    else if (cal <= add(kick,7)) flags.push("The studio hold goes in around kickoff, so the brief has to say what the shoot needs.");
     if (need > w[2]) flags.push("The "+by+" moves kickoff earlier, but not the shoot. Confirm the shoot week with the PM team.");
   } else if (w[3]) rows.push(["Direction locked", workday(add(live,-7*w[3])), ""]);
   if (!w[4] && P.shoot !== "none") flags.push(w[1]+" work has no new shoot. If you need one, pick a different work type.");
