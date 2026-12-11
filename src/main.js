@@ -432,7 +432,7 @@ function drawCoach(){
     }
     h += nextBtn()+'</div>';
     var ppl = [["Creative strategist","Before you write the desired behavior and insight."],["PM team","Tell them the work type"+(r?" ("+r.w[1]+")":"")+"."],["Media team","Media targets and media context."]];
-    if (P.shoot!=="none" && !(r && !r.w[4])) ppl.push(["Studio lead","Ask for a hold now. The kitchen books 7 to 9 weeks before the shoot."]);
+    if (P.shoot!=="none" && !(r && !r.w[4])) ppl.push(["Studio lead","Ask for a hold now. Get on the studio calendar 8 to 10 weeks before the shoot."]);
     ppl.push(["Legal, merchants, regions","Mandatories, before Friday."]);
     h += '<div class="card"><p class="eyebrow">Bring in now</p><ul class="people">'+ppl.map(function(p){ return '<li><b>'+esc(p[0])+'</b>'+esc(p[1])+'</li>'; }).join("")+'</ul></div>';
     c.innerHTML = h; return;
